@@ -2040,5 +2040,55 @@ class App:
         return 0
 
 
+def _einzelinstanz_sperre():
+    """Sorgt dafür, daß nur EIN Programm läuft (5.12.2026).
+
+    Anlaß: Julius — »die app öffnet scheinbar doppelt wenn man aus versehen doppelt
+    auf icon tippt«. PyInstaller startet ohnehin zwei Prozesse (Starthilfe + Programm);
+    ein zweiter Klick kam als zweites Fenster dazu — und der Installer konnte die
+    Dateien danach nicht ersetzen.
+
+    Rückgabe: (halteschluessel, schon_da) — `schon_da` heißt: es läuft bereits eines.
+    Ist der Schlüssel None, konnte nichts gesperrt werden (dann läuft es wie bisher).
+    """
+    import os
+    import tempfile
+    ordner = os.path.join(tempfile.gettempdir(), "text-schwaerzen-plus")
+    try:
+        os.makedirs(ordner, exist_ok=True)
+        pfad = os.path.join(ordner, "laeuft.lock")
+        # Die Datei bleibt absichtlich offen: solange sie offen ist, hält sie die
+        # Sperre. Ein `with` würde sie beim Verlassen wieder freigeben.
+        datei = open(pfad, "a+b")  # noqa: SIM115
+    except OSError:
+        return None, False
+    try:
+        if os.name == "nt":
+            import msvcrt
+            datei.seek(0)
+            msvcrt.locking(datei.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(datei.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except (OSError, ImportError):
+        return datei, True
+    return datei, False
+
+
 def laufe() -> int:
+    _sperre, schon_da = _einzelinstanz_sperre()
+    if schon_da:
+        # Ein zweiter Klick soll kein zweites Fenster öffnen, sondern nur sagen, dass
+        # das Programm schon läuft.
+        try:
+            import tkinter as tk
+            from tkinter import messagebox
+            fenster = tk.Tk()
+            fenster.withdraw()
+            messagebox.showinfo("Text schwärzen Plus",
+                                "Das Programm läuft bereits.")
+            fenster.destroy()
+        except Exception:
+            print("Text schwärzen Plus läuft bereits.")
+        return 0
     return App(sprache_waehlen()).laufen()

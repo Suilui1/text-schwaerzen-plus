@@ -25,6 +25,12 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
+; 5.12.2026 (Julius: »konnte nicht alle Anwendungen automatisch schließen«): Der
+; Restart-Manager von Windows kann PyInstaller-Programme nicht beenden — die Meldung
+; kam deshalb bei jeder Installation mit laufendem Programm. Das Setup beendet die
+; App jetzt selbst (siehe [Code]/PrepareToInstall).
+CloseApplications=no
+RestartApplications=no
 
 [Languages]
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"
@@ -43,4 +49,19 @@ Name: "{autodesktop}\Text schwärzen Plus"; Filename: "{app}\Text schwärzen Plu
 
 [Run]
 Filename: "{app}\Text schwärzen Plus.exe"; Description: "Text schwärzen Plus jetzt starten"; \
-    Flags: nowait postinstall skipifsilent
+    WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent runascurrentuser
+
+[Code]
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Ergebnis: Integer;
+begin
+  { Laufende Instanzen selbst beenden (5.12.2026): Windows kann eine laufende EXE nicht
+    ersetzen, und der Restart-Manager schließt PyInstaller-Programme nicht. Ohne diesen
+    Schritt bleibt der Setup mit »Bitte auswählen« stehen oder bricht mit Code 5 ab. }
+  Exec('taskkill.exe', '/F /T /IM "Text schwärzen Plus.exe"', '',
+       SW_HIDE, ewWaitUntilTerminated, Ergebnis);
+  { Kurz warten, damit Windows die Datei freigibt. }
+  Sleep(1200);
+  Result := '';
+end;

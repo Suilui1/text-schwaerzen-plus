@@ -1,4 +1,4 @@
-ok    Fassung 2.10.75 (v2.10.0-beta.1)
+ok    Fassung 2.10.77 (v2.10.0-beta.1)
 ok    Bauart: Darwin · arm64 · Python 3.12.14
 ok    Texterkennung: Apple Vision (/Users/h.a.j.krause/Documents/deepseek-harness/default-workspace/text-schwaerzen-oeffentlich/vorlage/vision-ocr) — kein Tesseract nötig
 ok    Schwärzen: Textfläche 4 % → 52 % schwarz (code 1, gruss 1, iban 1, mail 1, plz 1, telefon 1 Treffer)
