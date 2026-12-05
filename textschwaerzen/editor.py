@@ -691,11 +691,16 @@ class Editor:
         fenster.title("Schließen")
         fenster.transient(self.fenster)
         fenster.grab_set()
-        rahmen = ttk.Frame(fenster, padding=18)
+        # Feste Hintergrundfarbe statt ttk-Vorgabe (5.12.2026): Im Tag-Modus zeigte der
+        # Dialog helle Kanten an den Knöpfen, weil ttk.Frame unter »clam« anders gefärbt ist.
+        fenster.configure(bg=g.FARBE_HINTERGRUND)
+        rahmen = tk.Frame(fenster, bg=g.FARBE_HINTERGRUND, padx=18, pady=18)
         rahmen.pack(fill="both", expand=True)
         tk.Label(rahmen, text="%d Markierung(en) sind noch nicht gespeichert."
-                 % offen, font=("Helvetica", 13), anchor="w").pack(fill="x")
-        tk.Label(rahmen, text="Trotzdem schließen?", anchor="w").pack(fill="x", pady=(2, 14))
+                 % offen, font=("Helvetica", 13), anchor="w",
+                 bg=g.FARBE_HINTERGRUND, fg=g.FARBE_SCHRIFT).pack(fill="x")
+        tk.Label(rahmen, text="Trotzdem schließen?", anchor="w",
+                 bg=g.FARBE_HINTERGRUND, fg=g.FARBE_SCHRIFT).pack(fill="x", pady=(2, 14))
         antwort = {"ja": False}
 
         def ja() -> None:

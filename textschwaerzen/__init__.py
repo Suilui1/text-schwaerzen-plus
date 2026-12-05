@@ -1,6 +1,6 @@
 """Text schwärzen — Text in Bildern und PDFs unkenntlich machen."""
 
-__fassung__ = "2.10.74"
+__fassung__ = "2.10.75"
 __version__ = __fassung__  # gui.py liest __version__
 
 # Kennzeichnung der Veröffentlichung, aus der dieses Paket stammt (z.B. "v2.9.0-alpha.2").

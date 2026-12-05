@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import tkinter as tk
 import tkinter.font as tkfont
+import tkinter.ttk as ttk
 
 RADIUS = 10
 HOEHE_MINDEST = 28
@@ -228,6 +229,32 @@ def flaeche_bild(breite, hoehe, fuellung, rand, staerke, aussen, master=None):
 
 
 # ---------------------------------------------------------------- Widgets
+def elternfarbe(widget, vorgabe=None):
+    """Die tatsächliche Hintergrundfarbe eines Elternteils (5.12.2026).
+
+    Nötig, weil ein Knopf seine Ecken mit der Farbe seines Untergrunds füllt: auf einem
+    ttk.Frame im Thema »clam« ist das nicht FARBE_HINTERGRUND, und der Unterschied
+    erscheint als helle Kante am Knopf.
+    """
+    if vorgabe:
+        return vorgabe
+    try:
+        farbe = str(widget.cget("bg"))
+        if farbe:
+            return farbe
+    except Exception:
+        pass
+    try:
+        stil = ttk.Style(widget)
+        for name in ("Palette.TFrame", "TFrame"):
+            farbe = stil.lookup(name, "background")
+            if farbe:
+                return str(farbe)
+    except Exception:
+        pass
+    return FARBE_HINTERGRUND
+
+
 class RunderKnopf:
     """Knopf mit runden Ecken und farbigem Rand; bildet die Schnittstelle von tk.Button nach."""
 
@@ -258,8 +285,13 @@ class RunderKnopf:
         if state == "disabled":
             self.schrift = FARBE_LEISE
 
+        # Die Ecken des Knopfes werden mit der Farbe des UNTERGRUNDS gefüllt. Stand hier
+        # immer FARBE_HINTERGRUND, zeigte der Knopf auf einem anders gefärbten Rahmen
+        # (etwa ttk.Frame im Thema »clam«) helle Kanten — im Tag-Modus sichtbar
+        # (Julius, 5.12.2026: »schau die kanten … im tag modus«).
+        self._hintergrund = elternfarbe(master)
         self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0,
-                                  bg=FARBE_HINTERGRUND, height=self._hoehe,
+                                  bg=self._hintergrund, height=self._hoehe,
                                   width=self._breite, takefocus=1)
         self.ist_knopf = True
         self.leinwand.ist_knopf = True
@@ -331,7 +363,7 @@ class RunderKnopf:
         rand = self.rand
         if self._state == "disabled":
             rand = FARBE_RAHMEN
-        bild = flaeche_bild(breite, hoehe, flaeche, rand, staerke, FARBE_HINTERGRUND,
+        bild = flaeche_bild(breite, hoehe, flaeche, rand, staerke, self._hintergrund,
                             master=c)
         c.create_image(0, 0, image=bild, anchor="nw")
         c._bild = bild                       # Referenz halten, sonst verschwindet es

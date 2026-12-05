@@ -257,6 +257,14 @@ jobs:
           else
             SYMBOL="vorlage/icon.png"
           fi
+          # Vision-Helfer NUR fuer macOS (6.12.2026): Ohne ihn findet das Programm auf
+          # dem Mac keine Texterkennung — "FEHL Texterkennung fehlt" im Selbsttest der
+          # ausgelieferten 2.10.74. Die Spec-Datei nennt ihn, die CI baute aber mit
+          # Einzelangaben; $EXTRA war bisher nirgends gesetzt.
+          EXTRA=""
+          if [ "$(uname -s)" = "Darwin" ] && [ -f vorlage/vision-ocr ]; then
+            EXTRA="--add-binary vorlage/vision-ocr:."
+          fi
           pyinstaller --noconfirm --onefile --windowed --name "Text-schwaerzen-Plus" \
             --icon "$SYMBOL" \
             --add-data "vorlage/icon.png:." \
