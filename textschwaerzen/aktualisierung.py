@@ -161,10 +161,20 @@ def installiere(datei: Path, ziel: Path) -> tuple[bool, str]:
         try:
             import tempfile
             skript = Path(tempfile.gettempdir()) / "text-schwaerzen-neustart.bat"
+            # Erst warten, bis DIESER Prozess beendet ist (5.12.2026): Windows kann eine
+            # laufende EXE nicht ersetzen. Stand das Programm noch offen, brach der
+            # Installer mit einer Meldung ab — beobachtet nach »jetzt öffnen«.
             skript.write_text(
                 '@echo off\r\n'
+                ':warten\r\n'
+                'tasklist /FI "PID eq %d" 2>nul | find "%d" >nul\r\n'
+                'if not errorlevel 1 (\r\n'
+                '  timeout /t 1 /nobreak >nul\r\n'
+                '  goto warten\r\n'
+                ')\r\n'
                 'start "" /wait "%s" /SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS\r\n'
-                'start "" "%s"\r\n' % (datei, ziel_start), encoding="utf-8")
+                'start "" "%s"\r\n' % (os.getpid(), os.getpid(), datei, ziel_start),
+                encoding="utf-8")
             subprocess.Popen(["cmd", "/c", str(skript)], close_fds=True)
             return True, "installer"
         except OSError:

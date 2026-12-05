@@ -1193,13 +1193,19 @@ class App:
                     knopf.pack(anchor="w", pady=(6, 0))
                     return
                 if weg == "installer":
+                    # Windows: Der Installer kann die laufende EXE nicht ersetzen. Das
+                    # Programm beendet sich deshalb SELBST (5.12.2026, nach Julius'
+                    # Meldung »Fehlermeldung nach ›jetzt öffnen‹«) — der Wächter startet
+                    # die neue Fassung, sobald der Installer fertig ist.
                     meldung.config(text=self.t.get(
-                        "update_neustart",
-                        "Fertig. Die neue Fassung ist installiert — das Programm startet neu."))
+                        "update_installer_laeuft",
+                        "Die neue Fassung wird jetzt eingesetzt. Das Programm schließt "
+                        "sich dafür und startet danach von selbst neu."))
                     knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
                                         lambda: (fenster.destroy(), self.wurzel.destroy()),
                                         haupt=True)
                     knopf.pack(anchor="w", pady=(6, 0))
+                    self.wurzel.after(1500, self.wurzel.destroy)
                     return
                 if weg == "finder":
                     meldung.config(text=self.t.get(
