@@ -1097,9 +1097,6 @@ jobs:
             # eigener Artefakt-Auftrag vor und kam deshalb nie an ein Release.
             pakete/Text-schwaerzen-Plus-windows-setup.exe
             # Funktionsbilder und die Ablauf-Animation für die Übersicht
-            notizen/bilder/beta1-fenster.png
-            notizen/bilder/beta1-ergebnis.png
-            notizen/bilder/beta1-ablauf.gif
           body_path: release-body.md
 
       # Nach der Veröffentlichung die Zwischenpakete löschen. Sie liegen jetzt am
