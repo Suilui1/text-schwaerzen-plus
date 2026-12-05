@@ -155,16 +155,165 @@ def installiere(datei: Path, ziel: Path) -> tuple[bool, str]:
     import subprocess
     name = datei.name.lower()
     if name.endswith("-setup.exe"):
-        subprocess.Popen([str(datei), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
-                          "/CLOSEAPPLICATIONS"])
-        return True, "installer"
+        # 5.12.2026: Der Installer schließt die App (/CLOSEAPPLICATIONS). Danach soll sie
+        # von selbst wieder starten — ein kleines Warteskript übernimmt das.
+        ziel_start = neustart_ziel()
+        try:
+            import tempfile
+            skript = Path(tempfile.gettempdir()) / "text-schwaerzen-neustart.bat"
+            skript.write_text(
+                '@echo off\r\n'
+                'start "" /wait "%s" /SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS\r\n'
+                'start "" "%s"\r\n' % (datei, ziel_start), encoding="utf-8")
+            subprocess.Popen(["cmd", "/c", str(skript)], close_fds=True)
+            return True, "installer"
+        except OSError:
+            subprocess.Popen([str(datei), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
+                              "/CLOSEAPPLICATIONS"])
+            return True, "installer"
     if name.endswith(".dmg"):
+        # Erst still installieren (5.12.2026): DMG einhängen, App kopieren, aushängen.
+        # Erst wenn das scheitert, wird die DMG wie bisher im Finder geöffnet.
+        erfolg, wohin = app_aus_dmg_installieren(datei, ziel_app())
+        if erfolg:
+            return True, "app-ersetzt:" + wohin
         subprocess.Popen(["open", str(datei)])
         return True, "finder"
     if name.endswith(".tar.gz"):
         entpacke(datei, ziel)
         return True, "entpackt"
     return False, "unbekannt"
+
+
+def neustart_ziel() -> str:
+    """Was nach dem Update gestartet wird (5.12.2026) — je System das Richtige."""
+    import sys
+    if sys.platform == "darwin":
+        app = ziel_app()
+        if app is not None:
+            return str(app)
+    if sys.platform.startswith("win"):
+        # PyInstaller-EXE oder der Python-Start
+        return sys.executable
+    start = Path(sys.argv[0]).resolve() if sys.argv and sys.argv[0] else None
+    if start is not None and start.exists() and start.suffix in (".py", ""):
+        return str(start)
+    return sys.executable
+
+
+def ziel_app() -> Path | None:
+    """Wo die laufende App liegt — sie wird beim Update ersetzt (5.12.2026)."""
+    import sys
+    if sys.platform != "darwin":
+        return None
+    # In einer .app liegt das Programm unter .../Inhalt/MacOS/… bzw. Contents/MacOS
+    lauf = Path(sys.executable).resolve()
+    for eltern in lauf.parents:
+        if eltern.suffix == ".app":
+            return eltern
+    return None
+
+
+def dmg_einbinden(dmg: Path) -> tuple[Path | None, str]:
+    """Eine DMG still einhängen (ohne Finder) und den Einhängepunkt zurückgeben.
+
+    Anlaß 5.12.2026 (Julius: »komfortables update verhalten«): Bisher wurde die DMG
+    nur mit »open« im Finder gezeigt, und der Nutzer mußte die App selbst in
+    »Programme« ziehen. Hier wird sie eingehängt, damit das Werkzeug sie kopieren kann.
+    """
+    import subprocess
+    try:
+        lauf = subprocess.run(["hdiutil", "attach", "-nobrowse", "-readonly", str(dmg)],
+                              capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError) as fehler:
+        return None, str(fehler)
+    if lauf.returncode != 0:
+        return None, (lauf.stderr or lauf.stdout).strip()
+    # Die letzte Spalte der Ausgabe ist der Einhängepunkt
+    for zeile in lauf.stdout.splitlines():
+        teile = zeile.split("\t")
+        if len(teile) >= 3 and teile[-1].startswith("/Volumes/"):
+            return Path(teile[-1].strip()), ""
+    return None, "Einhängepunkt nicht gefunden"
+
+
+def dmg_aushaengen(punkt: Path) -> None:
+    """Eine zuvor eingehängte DMG wieder lösen (Fehler sind hier folgenlos)."""
+    import subprocess
+    try:
+        subprocess.run(["hdiutil", "detach", str(punkt), "-quiet"],
+                       capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def app_aus_dmg_installieren(dmg: Path, ziel_app: Path | None = None) -> tuple[bool, str]:
+    """Die App aus einer DMG still nach »Programme« kopieren (5.12.2026).
+
+    Rückgabe: (erfolg, meldung) — meldung ist der Pfad der installierten App oder
+    ein Fehlertext. Scheitert etwas, bleibt es beim bisherigen Weg (Finder öffnen).
+    """
+    import subprocess
+    punkt, fehler = dmg_einbinden(Path(dmg))
+    if punkt is None:
+        return False, fehler or "DMG ließ sich nicht einbinden"
+    try:
+        apps = sorted(punkt.glob("*.app"))
+        if not apps:
+            return False, "In der DMG liegt keine App"
+        quelle = apps[0]
+        ziel = Path(ziel_app) if ziel_app else (Path("/Applications") / quelle.name)
+        if not os.access(ziel.parent, os.W_OK):
+            ziel = Path.home() / "Applications" / quelle.name
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+        zwischen = ziel.with_name(ziel.name + ".neu")
+        if zwischen.exists():
+            shutil.rmtree(zwischen, ignore_errors=True)
+        # ditto erhält Rechte und Symbol; -rsrc fuer erweiterte Angaben
+        lauf = subprocess.run(["ditto", str(quelle), str(zwischen)],
+                              capture_output=True, text=True, timeout=600)
+        if lauf.returncode != 0:
+            shutil.rmtree(zwischen, ignore_errors=True)
+            return False, (lauf.stderr or "ditto fehlgeschlagen").strip()
+        if ziel.exists():
+            # Erst danach die laufende App ersetzen: der Aufrufer beendet sie vorher.
+            alt = ziel.with_name(ziel.name + ".alt")
+            shutil.rmtree(alt, ignore_errors=True)
+            ziel.rename(alt)
+            zwischen.rename(ziel)
+            shutil.rmtree(alt, ignore_errors=True)
+        else:
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            zwischen.rename(ziel)
+        return True, str(ziel)
+    finally:
+        dmg_aushaengen(punkt)
+
+
+def starte_neu(pfad: str, verzoegerung: float = 1.2) -> bool:
+    """Das Programm nach dem Update selbst neu starten (5.12.2026).
+
+    Nutzt denselben Weg, den der Nutzer geht: auf macOS `open -a`, unter Windows die
+    Startdatei, unter Linux der Startbefehl. Nach `verzoegerung` Sekunden, damit sich
+    das alte Fenster erst schließen kann.
+    """
+    import subprocess
+    import sys
+    import threading
+
+    def los():
+        try:
+            if sys.platform == "darwin":
+                subprocess.Popen(["open", "-a", pfad])
+            elif sys.platform.startswith("win"):
+                os.startfile(pfad)          # startet dieselbe Datei wie ein Doppelklick
+            else:
+                subprocess.Popen([sys.executable, pfad])
+        except OSError:
+            pass
+
+    threading.Timer(verzoegerung, los).start()
+    return True
 
 
 def finde_archiv(assets: list[dict], hier: str | None = None) -> dict | None:

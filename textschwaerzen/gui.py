@@ -1179,6 +1179,28 @@ class App:
                 except Exception:
                     pass
                 weg = zustand.get("weg")
+                # 5.12.2026: Nach dem Ersetzen startet das Programm von selbst neu —
+                # kein Ziehen im Finder, kein Suchen nach dem Neustart.
+                if weg and weg.startswith("app-ersetzt:"):
+                    app = weg.split(":", 1)[1]
+                    meldung.config(text=self.t.get(
+                        "update_neustart",
+                        "Fertig. Die neue Fassung ist installiert — das Programm startet neu."))
+                    akt.starte_neu(app)
+                    knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
+                                        lambda: (fenster.destroy(), self.wurzel.destroy()),
+                                        haupt=True)
+                    knopf.pack(anchor="w", pady=(6, 0))
+                    return
+                if weg == "installer":
+                    meldung.config(text=self.t.get(
+                        "update_neustart",
+                        "Fertig. Die neue Fassung ist installiert — das Programm startet neu."))
+                    knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
+                                        lambda: (fenster.destroy(), self.wurzel.destroy()),
+                                        haupt=True)
+                    knopf.pack(anchor="w", pady=(6, 0))
+                    return
                 if weg == "finder":
                     meldung.config(text=self.t.get(
                         "update_finder",
@@ -1198,6 +1220,18 @@ class App:
                                         haupt=True)
                     knopf.pack(anchor="w", pady=(6, 0))
                 elif zustand["ziel"] is not None:
+                    neu_start = Path(zustand["ziel"]) / "start.py"
+                    if neu_start.exists():
+                        meldung.config(text=self.t.get(
+                            "update_neustart",
+                            "Fertig. Die neue Fassung ist installiert — das Programm "
+                            "startet neu."))
+                        akt.starte_neu(str(neu_start))
+                        knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
+                                            lambda: (fenster.destroy(), self.wurzel.destroy()),
+                                            haupt=True)
+                        knopf.pack(anchor="w", pady=(6, 0))
+                        return
                     meldung.config(text=self.t.get(
                         "update_fertig", "Fertig. Die neue Fassung liegt in: %s") % zustand["ziel"])
                     knopf = self._knopf(rahmen, self.t.get("update_ordner", "Ordner zeigen"),
