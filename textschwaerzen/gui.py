@@ -29,7 +29,7 @@ SPRACHNAMEN = {
 TEXTE = {
     "de": {
     'update_laden_frage': 'Jetzt herunterladen und installieren?',
-    'update_finder': 'Die neue Fassung liegt in »Downloads« und ist im Finder geöffnet. Ziehen Sie die App in den Ordner »Programme« und bestätigen Sie das Ersetzen. Danach dieses Fenster schließen.',
+    'update_finder': 'Die neue Fassung liegt in »Downloads« und ist im Finder geöffnet. Ziehen Sie die App in den Ordner »Programme« und bestätigen Sie das Ersetzen. Das Programm schließt sich dafür jetzt — starten Sie danach die neue Fassung.',
     'update_installer': 'Der Installer läuft jetzt und legt die neue Fassung über die alte. Das Programm schließt sich dafür.',
     "k_ja": "Ja",
     "k_nein": "Nein",
@@ -102,7 +102,7 @@ TEXTE = {
 },
     "en": {
     'update_laden_frage': 'Download and install now?',
-    'update_finder': 'The new version is in “Downloads” and has been opened in Finder. Drag the app into the “Applications” folder and confirm the replacement. Then close this window.',
+    'update_finder': 'The new version is in “Downloads” and has been opened in Finder. Drag the app into the “Applications” folder and confirm the replacement. The program closes for this now — start the new version afterwards.',
     'update_installer': 'The installer is running now and puts the new version over the old one. The program closes for that.',
     "k_ja": "Yes",
     "k_nein": "No",
@@ -178,7 +178,7 @@ TEXTE = {
 
 TEXTE["fr"] = {
     'update_laden_frage': 'Télécharger et installer maintenant ?',
-    'update_finder': "La nouvelle version est dans « Téléchargements » et a été ouverte dans le Finder. Faites glisser l'application dans le dossier « Applications » et confirmez le remplacement. Fermez ensuite cette fenêtre.",
+    'update_finder': "La nouvelle version est dans « Téléchargements » et a été ouverte dans le Finder. Faites glisser l'application dans le dossier « Applications » et confirmez le remplacement. Le programme se ferme maintenant pour cela — lancez ensuite la nouvelle version.",
     'update_installer': "L'installateur s'exécute maintenant et remplace l'ancienne version. Le programme se ferme pour cela.",
     "k_ja": "Oui",
     "k_nein": "Non",
@@ -252,7 +252,7 @@ TEXTE["fr"] = {
 
 TEXTE["es"] = {
     'update_laden_frage': '¿Descargar e instalar ahora?',
-    'update_finder': 'La nueva versión está en «Descargas» y se ha abierto en el Finder. Arrastre la aplicación a la carpeta «Aplicaciones» y confirme el reemplazo. Después cierre esta ventana.',
+    'update_finder': 'La nueva versión está en «Descargas» y se ha abierto en el Finder. Arrastre la aplicación a la carpeta «Aplicaciones» y confirme el reemplazo. El programa se cierra ahora para ello; después inicie la nueva versión.',
     'update_installer': 'El instalador se está ejecutando y coloca la nueva versión sobre la anterior. El programa se cierra para ello.',
     "k_ja": "Sí",
     "k_nein": "No",
@@ -326,7 +326,7 @@ TEXTE["es"] = {
 
 TEXTE["zh"] = {
     'update_laden_frage': '现在下载并安装？',
-    'update_finder': '新版本已存放在“下载”中，并已在 Finder 中打开。请将应用拖入“应用程序”文件夹并确认替换。然后关闭此窗口。',
+    'update_finder': '新版本已存放在“下载”中，并已在 Finder 中打开。请将应用拖入“应用程序”文件夹并确认替换。程序现在将为此关闭——之后请启动新版本。',
     'update_installer': '安装程序正在运行，会以新版本覆盖旧版本。程序将为此关闭。',
     "k_ja": "是",
     "k_nein": "否",
@@ -400,7 +400,7 @@ TEXTE["zh"] = {
 
 TEXTE["it"] = {
     'update_laden_frage': 'Scaricare e installare adesso?',
-    'update_finder': "La nuova versione è in «Download» ed è stata aperta nel Finder. Trascini l'app nella cartella «Applicazioni» e confermi la sostituzione. Poi chiuda questa finestra.",
+    'update_finder': "La nuova versione è in «Download» ed è stata aperta nel Finder. Trascini l'app nella cartella «Applicazioni» e confermi la sostituzione. Il programma si chiude ora per questo — avvii poi la nuova versione.",
     'update_installer': "L'installatore è in esecuzione e sovrascrive la versione precedente. Il programma si chiude per questo.",
     "k_ja": "Sì",
     "k_nein": "No",
@@ -474,7 +474,7 @@ TEXTE["it"] = {
 
 TEXTE["pt"] = {
     'update_laden_frage': 'Baixar e instalar agora?',
-    'update_finder': 'A nova versão está em «Downloads» e foi aberta no Finder. Arraste o aplicativo para a pasta «Aplicativos» e confirme a substituição. Depois feche esta janela.',
+    'update_finder': 'A nova versão está em «Downloads» e foi aberta no Finder. Arraste o aplicativo para a pasta «Aplicativos» e confirme a substituição. O programa fecha agora para isso — inicie depois a nova versão.',
     'update_installer': 'O instalador está em execução e coloca a nova versão sobre a antiga. O programa fecha para isso.',
     "k_ja": "Sim",
     "k_nein": "Não",
@@ -548,7 +548,7 @@ TEXTE["pt"] = {
 
 TEXTE["ja"] = {
     'update_laden_frage': '今すぐダウンロードしてインストールしますか？',
-    'update_finder': '新しいバージョンは「ダウンロード」にあり、Finder で開いています。アプリを「アプリケーション」フォルダーへドラッグし、置き換えを確認してください。その後このウィンドウを閉じてください。',
+    'update_finder': '新しいバージョンは「ダウンロード」にあり、Finder で開いています。アプリを「アプリケーション」フォルダーへドラッグし、置き換えを確認してください。そのためにプログラムはまもなく終了します。その後、新しいバージョンを起動してください。',
     'update_installer': 'インストーラーが実行中で、新しいバージョンを上書きします。そのためにプログラムを終了します。',
     "k_ja": "はい",
     "k_nein": "いいえ",
@@ -1099,12 +1099,12 @@ class App:
         self.update_knopf.pack(fill="x")
 
     def update_anspringen(self) -> None:
-        """Holt die neue Fassung und legt sie ab (Julius' Wahl „4b", 29.11.2026).
+        """Holt die neue Fassung und setzt sie ein.
 
-        Bis dahin wurde nur die Veröffentlichungsseite im Browser geöffnet. Jetzt lädt die App
-        das passende Paket herunter, entpackt es in einen Ordner und zeigt ihn. Die laufende
-        App wird NICHT ersetzt — getauscht wird von Hand (auf Windows läuft die Datei, auf dem
-        Mac bricht ein Ersetzen die Signatur).
+        Der Weg hängt am System: macOS hängt die DMG still ein und ersetzt die App, Windows
+        startet den Installer über den Wächter, Linux entpackt das neue Paket. Gelingt das
+        stille Einsetzen nicht, bleibt der alte Weg (DMG im Finder öffnen); das Programm
+        schließt sich dann selbst, damit die App nicht im Weg steht.
         """
         import threading
 
@@ -1208,24 +1208,24 @@ class App:
                     self.wurzel.after(1500, self.wurzel.destroy)
                     return
                 if weg == "finder":
+                    # Rückfallweg, wenn das stille Ersetzen nicht ging: die DMG ist im
+                    # Finder offen. Das Programm schließt sich auch hier (5.12.2026, Julius:
+                    # »nach update bestätigung, wenn das dmg offen ist die app schliessen«)
+                    # — sonst lief die alte Fassung weiter, während der Nutzer sie ersetzen
+                    # soll, und das Ersetzen scheiterte an der offenen App.
                     meldung.config(text=self.t.get(
                         "update_finder",
                         "Die neue Fassung liegt in »Downloads« und ist im Finder geöffnet. "
                         "Ziehen Sie die App in den Ordner »Programme« und bestätigen Sie "
-                        "das Ersetzen. Danach dieses Fenster schließen."))
-                    knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
-                                        fenster.destroy, haupt=True)
-                    knopf.pack(anchor="w", pady=(6, 0))
-                elif weg == "installer":
-                    meldung.config(text=self.t.get(
-                        "update_installer",
-                        "Der Installer läuft jetzt und legt die neue Fassung über die alte. "
-                        "Das Programm schließt sich dafür."))
+                        "das Ersetzen. Das Programm schließt sich dafür jetzt — starten "
+                        "Sie danach die neue Fassung."))
                     knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
                                         lambda: (fenster.destroy(), self.wurzel.destroy()),
                                         haupt=True)
                     knopf.pack(anchor="w", pady=(6, 0))
-                elif zustand["ziel"] is not None:
+                    self.wurzel.after(3000, self.wurzel.destroy)
+                    return
+                if zustand["ziel"] is not None:
                     neu_start = Path(zustand["ziel"]) / "start.py"
                     if neu_start.exists():
                         meldung.config(text=self.t.get(
@@ -1268,7 +1268,9 @@ class App:
     def update_beim_start(self) -> None:
         """Einmal am Tag im Hintergrund nachsehen und ggf. den Hinweis zeigen.
 
-        Der Hinweis ist ein Knopf: „Neu: <Fassung> — herunterladen". Nichts wird ersetzt.
+        Der Hinweis ist ein Knopf: „Neu: <Fassung> — herunterladen". Erst der Klick holt
+        und setzt die Fassung ein (seit 2.10.74 still: DMG einhängen, kopieren, neu
+        starten). Ohne Klick wird nichts ersetzt.
         """
         try:
             import datetime

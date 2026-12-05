@@ -1,14 +1,18 @@
-"""Neue Fassung holen und ablegen — ohne die laufende App anzufassen.
+"""Neue Fassung holen und einsetzen.
 
-Julius' Wahl am 29.11.2026: „4b" — die App lädt das neue Paket herunter und legt es in einen
-Ordner; getauscht wird von Hand. Das ist bewußt so:
+Julius' Wahl am 29.11.2026 war „4b": herunterladen und ablegen, von Hand tauschen. Am
+5.12.2026 hat er es geändert (»komfortables update verhalten«, »das baue so«): Seit 2.10.74
+setzt sich die Fassung selbst ein —
 
-  · Auf Windows läuft die Datei, die ersetzt werden müßte (Hilfsprogramm nötig).
-  · Auf dem Mac zerstört ein Ersetzen die Signatur; macOS blockt die App danach.
-  · Ein Selbst-Ersetzen („4c") wäre mehr Risiko als Nutzen.
+  · macOS: DMG still einhängen, App mit ditto kopieren, aushängen, neu starten.
+  · Windows: Warteskript beendet die App, startet den Installer, startet danach neu.
+  · Linux: das neue Paket entpacken, die neue Fassung startet aus ihrem Ordner.
+
+Der alte Weg (Finder/Installer öffnen, Nutzer zieht selbst) bleibt als Rückfallweg, wenn
+das stille Einsetzen scheitert.
 
 Die Bausteine hier sind absichtlich ohne Fenster und ohne Netz-Abfrage im Test prüfbar:
-`entpacke()`, `passt_zur_plattform()` und `ziel_ordner()`.
+`entpacke()`, `passt_zur_plattform()`, `ziel_ordner()` und `app_aus_dmg_installieren()`.
 """
 from __future__ import annotations
 

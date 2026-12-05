@@ -1,21 +1,16 @@
-# Text schwärzen Plus 2.10.73
+# Text schwärzen Plus 2.10.78
 
-## Rückgängig und Alles löschen arbeiten wieder verläßlich
+## Das Programm macht sich selbst Platz
 
-Wurde eine Markierung entfernt, verschwanden die übrigen Markierungen **vom Bildschirm**,
-blieben aber im Dokument. Wer danach speicherte, bekam ein anderes Bild als das, was zu
-sehen war. Jetzt bleibt die Anzeige bei dem, was gespeichert wird.
+Auf dem Mac holt das Programm die neue Fassung und setzt sie selbst ein: Es hängt die DMG
+still ein, kopiert die App an ihren Platz und startet neu. Gelingt das nicht — etwa weil
+sich die DMG nicht einhängen lässt —, öffnet sich die DMG im Finder. Bisher lief das
+Programm dabei weiter, und wer die neue Fassung dann nach »Programme« ziehen wollte, bekam
+ein Hindernis: die App war in Gebrauch.
 
-## Fehlende Datei wird klar gemeldet
-
-Ein Aufruf auf der Befehlszeile mit einer nicht vorhandenen Datei endete bisher mit einer
-Fehlermeldung aus dem Innern des Programms — unter Linux als langer Ablaufbericht, unter
-Windows als Dialog, der auf einen Klick wartete. Jetzt steht dort **eine** Zeile:
-
-    Fehler: Datei nicht gefunden: /pfad/zur/datei
-
-und das Programm endet mit der Rückgabe 2. Damit läßt es sich auch in Skripten verwenden,
-ohne daß jemand einen Dialog wegklicken muß.
+Jetzt schließt sich das Programm in diesem Fall von selbst und sagt es vorher. Die neue
+Fassung lässt sich danach ohne Hindernis einsetzen und aus »Programme« starten. Der stille
+Weg bleibt der erste; der Weg über den Finder ist nur der Rückfall.
 
 ## Unverändert
 
@@ -25,5 +20,6 @@ sowie die Paketquelle für Ubuntu (`apt update && apt upgrade`).
 
 ## Nicht geprüft
 
+- Der Rückfallweg über den Finder wurde nicht ausgelöst — er tritt nur auf, wenn das stille
+  Einhängen scheitert.
 - Android: nicht auf einem echten Gerät (nur Emulator).
-- Der Intel-MacBook wird nachgezogen, sobald er wieder läuft.
