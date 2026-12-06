@@ -24,7 +24,11 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=lowest
-PrivilegesRequiredOverridesAllowed=dialog
+; KEINE Auswahl »für alle Benutzer« (6.12.2026, Julius: »code5 zugriff verweigert«).
+; Die Abfrage führte auf den Weg mit Administratorrechten; ohne Zustimmung bricht Inno
+; mit »Zugriff verweigert« (Code 5) ab. Installiert wird — wie das Selbstupdate — für
+; den angemeldeten Benutzer; das braucht keine Rechte und keine Rückfrage.
+PrivilegesRequiredOverridesAllowed=
 ; 5.12.2026 (Julius: »konnte nicht alle Anwendungen automatisch schließen«): Der
 ; Restart-Manager von Windows kann PyInstaller-Programme nicht beenden — die Meldung
 ; kam deshalb bei jeder Installation mit laufendem Programm. Das Setup beendet die
