@@ -665,8 +665,12 @@ jobs:
 
           # PROBE: still installieren, Programmdatei und Verknüpfung nachsehen
           $ziel = Join-Path $env:TEMP "probe-install"
-          Start-Process -FilePath "dist-installer\Text-schwaerzen-Plus-windows-setup.exe" `
-            -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$ziel","/TASKS=desktopicon" -Wait
+          # KEIN -Wait: PowerShell wartet dabei auf den ganzen Prozeßbaum — und der
+          # Installer startet seit 6.12.2026 das Programm ([Run] ohne skipifsilent),
+          # das dann läuft und wartet. Also nur auf den Installer selbst warten.
+          $proc = Start-Process -FilePath "dist-installer\Text-schwaerzen-Plus-windows-setup.exe" `
+            -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$ziel","/TASKS=desktopicon" -PassThru
+          if (-not $proc.WaitForExit(180000)) { Write-Host "Hinweis: Installer lief länger als 3 Minuten" }
           # »Plus« gehört in den Namen (30.11.2026) — die Probe suchte die alte Datei
           # und meldete deshalb »Programmdatei fehlt nach der Installation«.
           $name = "Text schw" + [char]0xE4 + "rzen Plus.exe"
