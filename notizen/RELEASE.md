@@ -1,27 +1,28 @@
-# Text schwärzen Plus 2.10.80
+# Text schwärzen Plus 2.10.81
 
-## Beide Knöpfe tun dasselbe
+## Wieder zwei Apps im Mac-Paket — auch für Intel
 
-Im Info-Fenster gibt es »Auf Update prüfen«. Der Knopf fragte »Jetzt herunterladen und
-installieren?« — und öffnete dann nur die Veröffentlichungsseite im Browser. Wer »Ja«
-sagte, mußte also von Hand weitermachen: Datei herunterladen, App in den Ordner ziehen,
-alte ersetzen.
+Bis 2.10.73 lagen im DMG zwei Apps: eine für Macs mit M-Chip, eine für Macs mit Intel-
+Prozessor. Danach wurde nur noch auf einem Apple-Silicon-Rechner gebaut, und im Image lag
+eine einzige App — auf einem Intel-Mac ließ sich die Fassung damit nicht starten.
 
-Jetzt geht dieser Knopf denselben Weg wie der Hinweis oben im Fenster: Er holt die Fassung,
-setzt sie ein und startet das Programm neu. Der Browser bleibt nur der Ausweg, wenn die
-Abfrage bei GitHub scheitert.
+Jetzt sind wieder beide darin, im DMG wie im PKG:
 
-Damit gibt es zwei Wege zum selben Ziel — der eine oben im Fenster, wenn eine neue Fassung
-bereitliegt, der andere im Info-Fenster, wenn man selbst nachsehen will.
+    Text schwärzen Plus (Apple Silicon).app     für M1/M2/M3/M4
+    Text schwärzen Plus (Intel).app             für Intel-Macs
+
+Welcher Mac es ist: Apfelmenü → »Über diesen Mac«. Steht dort »Chip: Apple M…«, die erste;
+steht dort »Prozessor: Intel«, die zweite. Die Anleitung im Image sagt es noch einmal.
+
+## Geprüft
+
+Beide Apps wurden gebaut und einzeln gestartet: der Selbsttest meldet bei beiden
+»alles in Ordnung« (Fassung, Bauart, Texterkennung, Schwärzen, Bildbibliothek, PDF,
+Zertifikate). Dieselbe Testdatei ergibt bei beiden **dasselbe** geschwärzte Bild.
+Das DMG enthält nachweislich beide Apps mit den richtigen Architekturen (arm64 und
+x86_64), samt »Programme«-Verknüpfung und Anleitung.
 
 ## Unverändert
 
-Texterkennung (Apple Vision auf dem Mac, Tesseract auf Windows und Linux), das Werkzeug
-»Schwärzen« mit fester schwarzer Füllung, der Selbsttest als Knopf und über `--selbsttest`,
-die Paketquelle für Ubuntu (`apt update && apt upgrade`) und Android (unverändert).
-
-## Nicht geprüft
-
-- Der Klick im gebauten Programm wurde nicht ausgeführt. Geprüft ist die Verdrahtung in
-  drei Fällen (neue Fassung und »Ja«, neue Fassung und »Nein«, eigene Fassung) und der
-  Einbau mit dem Programmcode der 2.10.77 an einem neutralen Ziel.
+Alles andere: Texterkennung, das Schwärzen, der Selbsttest, die acht Sprachen und die
+Wege, sich selbst zu aktualisieren.
