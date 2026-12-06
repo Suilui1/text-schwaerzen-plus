@@ -8,7 +8,8 @@ Nummer als in der App.
 
 Geprüft wird:
   1. __fassung__ in textschwaerzen/__init__.py
-  2. versionName in android/app/build.gradle.kts
+  2. versionName in android/app/build.gradle.kts — nur als HINWEIS (6.12.2026:
+     Android wird getrennt geführt; Julius: »bleibt android unberührt«)
   3. versionCode ist eine Zahl ≥ 1 und steigt gegenüber notizen/android-versioncode.txt
   4. notizen/RELEASE.md nennt die Fassung (Ankündigung paßt)
 
@@ -34,6 +35,17 @@ try:
 except Exception:
     pass
 
+def hinweis(was: str) -> None:
+    """Etwas, das gemeldet, aber nicht als Fehler gezählt wird.
+
+    Anlaß 6.12.2026 (Julius: »bleibt android unberührt«): Die Android-Fassung wird
+    getrennt geführt — sie hat keine Update-Prüfung, die Nummer steht nur im
+    Absturzbericht. Ein Gleichstand mit der Rechner-Fassung ist deshalb nicht nötig;
+    ihn zu erzwingen machte JEDEN Bau rot, und ein immer roter Lauf sagt nichts mehr.
+    """
+    print("  %-5s %s" % ("Hinweis", was))
+
+
 def pruefe(ok: bool, was: str) -> None:
     print("  %-5s %s" % ("ok" if ok else "FEHLT", was))
     if not ok:
@@ -51,9 +63,16 @@ def main() -> int:
     code = re.search(r"versionCode\s*=\s*(\d+)", bau)
     android_name = name.group(1) if name else ""
     android_code = int(code.group(1)) if code else 0
-    pruefe(android_name == rechner,
-           "Android versionName ist gleich der Rechner-Fassung (%s / %s)"
-           % (android_name or "—", rechner or "—"))
+    # Eine LEERE Nummer ist ein Fehler (die Datei wurde dann nicht gelesen) — nur eine
+    # abweichende Nummer ist der getrennt geführte Stand. Sonst verdeckte der Hinweis
+    # einen kaputten Bauweg.
+    pruefe(bool(android_name), "Android versionName ist lesbar (%s)" % (android_name or "—"))
+    if android_name == rechner:
+        pruefe(True, "Android versionName ist gleich der Rechner-Fassung (%s)" % rechner)
+    else:
+        hinweis("Android steht auf %s, die Rechner-Fassung auf %s — getrennt geführt, "
+                "kein Fehler (Android hat keine Update-Prüfung; die Nummer steht nur im "
+                "Absturzbericht)" % (android_name or "—", rechner or "—"))
     pruefe(android_code >= 1, "versionCode ist gesetzt (%d)" % android_code)
 
     merker = WURZEL / "notizen" / "android-versioncode.txt"
