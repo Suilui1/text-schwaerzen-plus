@@ -165,19 +165,43 @@ def installiere(datei: Path, ziel: Path) -> tuple[bool, str]:
         try:
             import tempfile
             skript = Path(tempfile.gettempdir()) / "text-schwaerzen-neustart.bat"
-            # Erst warten, bis DIESER Prozess beendet ist (5.12.2026): Windows kann eine
-            # laufende EXE nicht ersetzen. Stand das Programm noch offen, brach der
-            # Installer mit einer Meldung ab — beobachtet nach »jetzt öffnen«.
+            # DREI LEHREN AUS DEM UPDATE 2.10.80 → 2.10.81 (6.12.2026, Julius' Bildschirmfoto):
+            #  1. cmd.exe liest Batchdateien in der ALTEN Windows-Codepage. Der Pfad enthält
+            #     »schwärzen« — als UTF-8 geschrieben wurde daraus »schwÃ¤rzen«, die Datei
+            #     war nicht auffindbar, und Windows zeigte »… konnte nicht gefunden werden«.
+            #     Deshalb: Datei bleibt UTF-8, aber erst `chcp 65001` — danach liest cmd
+            #     die folgenden Zeilen als UTF-8.
+            #  2. Nach dem Installer kann die EXE einen Moment fehlen. Jetzt wird bis zu
+            #     60 Sekunden gewartet, bis sie da ist.
+            #  3. Fehlt sie danach immer noch, passiert NICHTS — lieber kein Start als ein
+            #     Windows-Fehlerkasten.
+            vorlage = (
+                "@echo off\r\n"
+                "chcp 65001 >nul\r\n"
+                ":warten_pid\r\n"
+                'tasklist /FI "PID eq {{PID}}" 2>nul | find "{{PID}}" >nul\r\n'
+                "if not errorlevel 1 (\r\n"
+                "  timeout /t 1 /nobreak >nul\r\n"
+                "  goto warten_pid\r\n"
+                ")\r\n"
+                'start "" /wait "{{DATEI}}" /SILENT /SUPPRESSMSGBOXES /NORESTART '
+                "/CLOSEAPPLICATIONS\r\n"
+                "set /a versuche=0\r\n"
+                ":warten_datei\r\n"
+                'if exist "{{ZIEL}}" goto starten\r\n'
+                "set /a versuche+=1\r\n"
+                "if %versuche% GEQ 60 goto ende\r\n"
+                "timeout /t 1 /nobreak >nul\r\n"
+                "goto warten_datei\r\n"
+                ":starten\r\n"
+                'start "" "{{ZIEL}}"\r\n'
+                ":ende\r\n"
+                'del "%~f0" >nul 2>&1\r\n'
+            )
             skript.write_text(
-                '@echo off\r\n'
-                ':warten\r\n'
-                'tasklist /FI "PID eq %d" 2>nul | find "%d" >nul\r\n'
-                'if not errorlevel 1 (\r\n'
-                '  timeout /t 1 /nobreak >nul\r\n'
-                '  goto warten\r\n'
-                ')\r\n'
-                'start "" /wait "%s" /SILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS\r\n'
-                'start "" "%s"\r\n' % (os.getpid(), os.getpid(), datei, ziel_start),
+                vorlage.replace("{{PID}}", str(os.getpid()))
+                       .replace("{{DATEI}}", str(datei))
+                       .replace("{{ZIEL}}", str(ziel_start)),
                 encoding="utf-8")
             subprocess.Popen(["cmd", "/c", str(skript)], close_fds=True)
             return True, "installer"

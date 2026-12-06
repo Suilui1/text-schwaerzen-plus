@@ -1,28 +1,27 @@
-# Text schwärzen Plus 2.10.81
+# Text schwärzen Plus 2.10.82
 
-## Wieder zwei Apps im Mac-Paket — auch für Intel
+## Kein Windows-Fehlerkasten mehr nach dem Update
 
-Bis 2.10.73 lagen im DMG zwei Apps: eine für Macs mit M-Chip, eine für Macs mit Intel-
-Prozessor. Danach wurde nur noch auf einem Apple-Silicon-Rechner gebaut, und im Image lag
-eine einzige App — auf einem Intel-Mac ließ sich die Fassung damit nicht starten.
+Beim Update von 2.10.80 auf 2.10.81 erschien unter Windows ein Kasten:
 
-Jetzt sind wieder beide darin, im DMG wie im PKG:
+    "C:\…\Text schwärzen Plus\Text schwärzen Plus.exe" konnte nicht gefunden werden.
 
-    Text schwärzen Plus (Apple Silicon).app     für M1/M2/M3/M4
-    Text schwärzen Plus (Intel).app             für Intel-Macs
+Schuld war das kleine Warteskript, das nach dem Installer das Programm wieder startet.
+Darin steht der Pfad mit **ä** (»Text schwärzen«). Das Skript wurde als UTF-8 geschrieben,
+Windows liest Stapeldateien aber in seiner alten Zeichentabelle — aus »schwärzen« wurde
+»schwÃ¤rzen«, und diesen Pfad gibt es nicht.
 
-Welcher Mac es ist: Apfelmenü → »Über diesen Mac«. Steht dort »Chip: Apple M…«, die erste;
-steht dort »Prozessor: Intel«, die zweite. Die Anleitung im Image sagt es noch einmal.
+Jetzt schaltet das Skript zuerst auf UTF-8 (`chcp 65001`) und liest den Pfad damit richtig.
+Zusätzlich wartet es bis zu einer Minute, bis die Programmdatei nach der Installation
+wirklich da ist. Fehlt sie dann immer noch, passiert **nichts** — lieber kein Start als ein
+Fehlerkasten.
 
 ## Geprüft
 
-Beide Apps wurden gebaut und einzeln gestartet: der Selbsttest meldet bei beiden
-»alles in Ordnung« (Fassung, Bauart, Texterkennung, Schwärzen, Bildbibliothek, PDF,
-Zertifikate). Dieselbe Testdatei ergibt bei beiden **dasselbe** geschwärzte Bild.
-Das DMG enthält nachweislich beide Apps mit den richtigen Architekturen (arm64 und
-x86_64), samt »Programme«-Verknüpfung und Anleitung.
+Das Skript wurde erzeugt und gelesen: Es wartet auf das Programmende, startet den
+Installer, wartet auf die neue Datei und startet sie — mit richtigem Pfad und
+Selbstlöschung. Ausgeführt wurde es hier nicht (dafür braucht es Windows).
 
 ## Unverändert
 
-Alles andere: Texterkennung, das Schwärzen, der Selbsttest, die acht Sprachen und die
-Wege, sich selbst zu aktualisieren.
+Beide Mac-Apps (Apple Silicon und Intel), alles andere aus 2.10.81.
