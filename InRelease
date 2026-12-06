@@ -1,0 +1,33 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: Text schwärzen Plus
+Label: Text schwärzen Plus
+Date: Sun, 06 Dec 2026 07:54:34 GMT
+Suite: stable
+Codename: stable
+Architectures: all amd64 arm64
+Components: main
+Description: Paketquelle für Text schwärzen Plus
+MD5Sum:
+ d156447564e6115ec3940e6d68c1178d 581 Packages
+ 78d000509c8f7e12f817e503c8a6d432 426 Packages.gz
+SHA256:
+ d0f84b226e0d9669d421d15c680a985fd0d6a302228a1b527b139e9e71fbdc2e 581 Packages
+ 3af0acddc34920c03078788b7e5d47a65ecedf32b0a2b853655068bd84366e2a 426 Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE5CNe3tJZMzsXdo88gcjVO4yy0z0FAmsVFLoACgkQgcjVO4yy
+0z3BIw/8C747Y1FMNOStOdJdZlY9/grh9Sculhi1GddeLSTFjrRAj0y5dtCIB1I+
+g2Nlytu1qxKCNfo2efyD3PL5/N3d0QqjU6UXorRYnl52PzRVkgSkSYItF1tAP5Ca
+SadnSJ5Ng7kGYODgQOoUpUPt2/XeA3XijupgFJkKfkN+7N++zPoDKfb1m7fSWpnG
+YQLytvTnuxOFD7dgtTtfzjjTWGZilv5HFeZF15lJRIjzfczCCVqtZy2/zq7VjaXL
+ecjo8B+fv2eHG9F1E3Iw5CCmo0d8IvWFj2DR5fyu6MHm76NmJSH7H0s6GGQWN+b6
+ok/zOMevFNTemc7izcaTbt3ilk5wMDeJ4sgH9d5hBJ72UMdxnGu6VVthnVy+6dnU
+sQN+PCT0ctKxIrnE65kf3EYxx7eQOYgQ4vW2Ou0IpMpGmeepxV1itM6t9AlhDZFW
+MqXRX0ad8ox+UWFvkQOs8bd5o6IISbqpDo7fXcW+7vWnZeDP8hPpYqGEfiJcUUg3
+JtptOyXyYiLD802GDa0Tvvjk0Ci+ndUyGlklHTtVNillXDQhPo80+sEFmYBFI+s7
+3jUiIt9E7Me8Vap/2iPuHxtyRlbTQeynEW7jxhPOlqd59mcq0sXItpg2M/6FKkwz
+VwdnvA6xgI+an/CTB9mU5ieKd6HwP9w03WPGhVmKj9jrKKsovbU=
+=RC87
+-----END PGP SIGNATURE-----
