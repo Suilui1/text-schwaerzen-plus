@@ -754,6 +754,11 @@ jobs:
       - name: Dialoge (78 Prüfungen)
         run: xvfb-run -a python tests/pruefe_dialoge.py
 
+      - name: "Oberfläche — alles im Fenster, jeder Knopf verdrahtet"
+        # 6.12.2026: Der Update-Knopf war 4 px hoch (nicht klickbar), und der Info-Knopf
+        # öffnete nur den Browser. Beides hat keine Prüfung gesehen — jetzt diese.
+        run: xvfb-run -a python tests/pruefe_oberflaeche.py
+
       - name: Alle Knöpfe drücken (Ausnahmen finden)
         # Anlaß 1.12.2026 (Julius): »teste du alle versionen mit allen … tools auf
         # fehler«. Der Fehler vom 30.11.2026 (RundesFeld ohne get) blieb unsichtbar, weil
