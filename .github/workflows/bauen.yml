@@ -675,7 +675,11 @@ jobs:
           Write-Host "Probe: Programm und Sprachdatei installiert"
           $verkn = Join-Path ([Environment]::GetFolderPath("Desktop")) "Text schwärzen Plus.lnk"
           if (Test-Path $verkn) { Write-Host "Probe: Desktop-Verknüpfung vorhanden" } else { Write-Host "Hinweis: keine Desktop-Verknüpfung (Aufgabe evtl. nicht gesetzt)" }
-          # Aufräumen: wieder deinstallieren
+          # Aufräumen: wieder deinstallieren — VORHER das Programm beenden.
+          # Seit 6.12.2026 startet der Installer das Programm selbst ([Run] ohne
+          # skipifsilent); der Deinstaller wartet sonst auf dessen Ende und der Bau hängt.
+          Get-Process | Where-Object { $_.ProcessName -like "Text schw*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 2
           $uninst = Join-Path $ziel "unins000.exe"
           if (Test-Path $uninst) { Start-Process -FilePath $uninst -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES" -Wait }
 
