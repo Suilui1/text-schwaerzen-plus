@@ -1,0 +1,17 @@
+name: Läuferprobe (Intel)
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    strategy:
+      matrix:
+        runner: [macos-15-intel, macos-13, macos-13-large]
+      fail-fast: false
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: true
+    steps:
+      - name: Wer bin ich?
+        run: |
+          echo "Runner: ${{ matrix.runner }}"
+          uname -m
+          sw_vers
