@@ -130,7 +130,11 @@ jobs:
           python -m pip install --upgrade pip
           # certifi: bringt die Zertifikatsliste mit, sonst scheitert die HTTPS-Abfrage der
           # Update-Prüfung im gepackten Programm (CERTIFICATE_VERIFY_FAILED, 26.11.2026).
-          python -m pip install pillow pymupdf pytesseract pyinstaller certifi
+          # PyMuPDF auf <2 festlegen (6.12.2026): Seit 2.0 gibt es für Intel-Macs KEIN
+          # fertiges Paket mehr; pip baute es aus dem Quelltext, und der Intel-Bau hing
+          # dadurch 20+ Minuten bei »Abhängigkeiten« (gemessen im Lauf v2.10.81).
+          # Mit 1.28.2 liegt ein macosx_10_15_x86_64-Wheel bereit.
+          python -m pip install pillow "pymupdf<2" pytesseract pyinstaller certifi
 
       # Tesseract mit deutscher Sprachdatei mitliefern, damit der Nutzer nichts
       # nachinstallieren muß. Windows: Chocolatey, Linux: apt, macOS: brew.
