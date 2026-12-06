@@ -1341,7 +1341,14 @@ class App:
             pass
 
     def update_pruefen(self) -> None:
-        """Fragt bei GitHub nach der neuesten Fassung und bietet den Weg dorthin an."""
+        """Fragt bei GitHub nach der neuesten Fassung und setzt sie auf Wunsch ein.
+
+        Anlaß 6.12.2026 (Julius: »warum nicht gleich«): Der Knopf im Info-Fenster fragte
+        »Jetzt herunterladen und installieren?« und öffnete bei »Ja« nur die
+        Veröffentlichungsseite im Browser. Jetzt geht er denselben Weg wie der Hinweis:
+        herunterladen, einsetzen, neu starten. Der Browser bleibt nur der Ausweg, wenn
+        die Abfrage bei GitHub scheitert.
+        """
         import webbrowser
 
         from . import __fassung__
@@ -1381,7 +1388,9 @@ class App:
                  + "\n\n" + self.t.get("update_laden_frage",
                                         "Jetzt herunterladen und installieren?"))
         if antwort == "ja":
-            webbrowser.open("https://github.com/Suilui1/text-schwaerzen-plus/releases")
+            # Derselbe Weg wie der Hinweis: holen, einsetzen, neu starten.
+            self._update_gezeigt = neueste
+            self.update_anspringen()
 
     def groesse_nachziehen(self) -> None:
         try:

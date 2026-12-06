@@ -1,35 +1,27 @@
-# Text schwärzen Plus 2.10.79
+# Text schwärzen Plus 2.10.80
 
-## Der Update-Knopf war nicht zu sehen
+## Beide Knöpfe tun dasselbe
 
-Wenn eine neue Fassung bereitliegt, zeigt das Programm oben einen Knopf: »Neu: … —
-herunterladen«. Der Knopf wurde eingeblendet, aber das Fenster wuchs nicht mit — er lag
-unter dem unteren Rand, und von ihm war nur eine dünne Linie zu sehen. Man konnte ihn
-nicht anklicken, also auch nicht aktualisieren.
+Im Info-Fenster gibt es »Auf Update prüfen«. Der Knopf fragte »Jetzt herunterladen und
+installieren?« — und öffnete dann nur die Veröffentlichungsseite im Browser. Wer »Ja«
+sagte, mußte also von Hand weitermachen: Datei herunterladen, App in den Ordner ziehen,
+alte ersetzen.
 
-Jetzt zieht das Programm die Fenstergröße nach, sobald der Knopf erscheint. Er steht
-vollständig da und läßt sich anklicken.
+Jetzt geht dieser Knopf denselben Weg wie der Hinweis oben im Fenster: Er holt die Fassung,
+setzt sie ein und startet das Programm neu. Der Browser bleibt nur der Ausweg, wenn die
+Abfrage bei GitHub scheitert.
 
-Gemessen: mit der alten Fassung war der Knopf 4 Pixel hoch (nur die Oberkante) und das
-Fenster blieb bei seiner alten Höhe; mit dieser Fassung ist er 28 Pixel hoch und das
-Fenster wird um seine Höhe größer.
-
-## Eine frische Fassung bot sich selbst an
-
-Das Programm verglich die neueste Veröffentlichung mit einer fest eingetragenen Kennung,
-die sich nie ändert. Deshalb konnte eine gerade installierte Fassung melden, es gebe eine
-neuere — und zwar sich selbst. Jetzt vergleicht das Programm mit der Fassung, die wirklich
-läuft.
+Damit gibt es zwei Wege zum selben Ziel — der eine oben im Fenster, wenn eine neue Fassung
+bereitliegt, der andere im Info-Fenster, wenn man selbst nachsehen will.
 
 ## Unverändert
 
 Texterkennung (Apple Vision auf dem Mac, Tesseract auf Windows und Linux), das Werkzeug
 »Schwärzen« mit fester schwarzer Füllung, der Selbsttest als Knopf und über `--selbsttest`,
-die Paketquelle für Ubuntu (`apt update && apt upgrade`) und der Weg, den eine neue Fassung
-sich selbst einsetzt.
+die Paketquelle für Ubuntu (`apt update && apt upgrade`) und Android (unverändert).
 
 ## Nicht geprüft
 
-- Der Klick auf den Knopf in einer installierten Fassung wurde nicht durchgeführt; geprüft
-  ist der Einbau mit dem Programmcode der 2.10.77 an einem neutralen Ziel.
-- Android: bleibt unverändert; nicht auf einem echten Gerät geprüft.
+- Der Klick im gebauten Programm wurde nicht ausgeführt. Geprüft ist die Verdrahtung in
+  drei Fällen (neue Fassung und »Ja«, neue Fassung und »Nein«, eigene Fassung) und der
+  Einbau mit dem Programmcode der 2.10.77 an einem neutralen Ziel.
