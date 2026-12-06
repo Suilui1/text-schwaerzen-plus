@@ -91,6 +91,26 @@ def entpacke(datei: Path, ziel: Path) -> Path:
     return ziel
 
 
+def _oeffner():
+    """Ein Öffner mit der MITGELIEFERTEN Zertifikatsliste (certifi).
+
+    Anlaß 6.12.2026 (Julius' Bildschirmfoto vom Mac): »Das Holen ist gescheitert:
+    <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to
+    get local issuer certificate>«. Die Abfrage der Veröffentlichungen benutzte certifi,
+    das HERUNTERLADEN nicht — im gepackten Programm fehlt der Zertifikatsspeicher des
+    Systems, deshalb scheiterte der Download. Geprüft wird weiter streng: es wird nur ein
+    anderer Speicher benutzt, keine Prüfung abgeschaltet.
+    """
+    import ssl
+    import urllib.request
+    try:
+        import certifi
+        kontext = ssl.create_default_context(cafile=certifi.where())
+    except Exception:  # ohne certifi gilt der System-Speicher
+        kontext = ssl.create_default_context()
+    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=kontext))
+
+
 def lade(url: str, ziel: Path, fortschritt=None) -> Path:
     """Lädt eine Datei mit Fortschrittsmeldung (0…1) herunter."""
     import urllib.request
@@ -98,7 +118,7 @@ def lade(url: str, ziel: Path, fortschritt=None) -> Path:
     ziel = Path(ziel)
     ziel.parent.mkdir(parents=True, exist_ok=True)
     anfrage = urllib.request.Request(url, headers={"User-Agent": "text-schwaerzen"})
-    with urllib.request.urlopen(anfrage, timeout=60) as antwort:
+    with _oeffner().open(anfrage, timeout=60) as antwort:
         gesamt = int(antwort.headers.get("Content-Length") or 0)
         gelesen = 0
         with open(ziel, "wb") as datei:
