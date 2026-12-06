@@ -48,8 +48,12 @@ Name: "{group}\Text schwärzen Plus entfernen"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\Text schwärzen Plus"; Filename: "{app}\Text schwärzen Plus.exe"; Tasks: desktopicon
 
 [Run]
+; OHNE skipifsilent (6.12.2026): Beim Selbstupdate läuft der Installer still (/SILENT).
+; Mit skipifsilent startete danach NIEMAND das Programm — das sollte die Batchdatei tun,
+; und die scheiterte am Umlaut-Pfad (»…exe konnte nicht gefunden werden«). Jetzt startet
+; der Installer das Programm selbst; er kennt den Pfad, es gibt keine Codepage-Falle.
 Filename: "{app}\Text schwärzen Plus.exe"; Description: "Text schwärzen Plus jetzt starten"; \
-    WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent runascurrentuser
+    WorkingDir: "{app}"; Flags: nowait postinstall runascurrentuser
 
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;

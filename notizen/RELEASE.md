@@ -1,34 +1,29 @@
-# Text schwärzen Plus 2.10.83
+# Text schwärzen Plus 2.10.84
 
-## Das Herunterladen einer neuen Fassung ging nicht
+## Das Update unter Windows läuft jetzt ohne Fehlerkasten und ohne schwarzes Fenster
 
-Beim Prüfen auf eine neue Fassung erschien auf dem Mac:
+Beim Update von 2.10.82 auf 2.10.83 erschien wieder:
 
-    Das Holen ist gescheitert: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED]
-    certificate verify failed: unable to get local issuer certificate>
+    "…\Text schwärzen Plus\Text schwärzen Plus.exe" konnte nicht gefunden werden.
 
-Die **Abfrage** nach der neuesten Fassung hatte die mitgelieferte Zertifikatsliste
-benutzt, das **Herunterladen** nicht. Im gepackten Programm fehlt der Zertifikatsspeicher
-des Systems — deshalb brach der Download ab, und das Programm bot nur noch »Seite im
-Browser« an.
+Der Grund: In der kleinen Warteschleife, die nach dem Installer das Programm wieder
+startet, stand der Pfad mit **ä**. Windows liest solche Stapeldateien in seiner alten
+Zeichencodepage — aus „schwärzen" wurde „schwÃ¤rzen", und diesen Pfad gibt es nicht. Ein
+Umschalten der Codepage *innerhalb* der Datei half nicht.
 
-Jetzt benutzt auch der Download die mitgelieferte Liste (`certifi`). Geprüft wird weiter
-streng — es wird nur ein anderer Speicher benutzt, keine Prüfung abgeschaltet.
+Jetzt steht der Pfad **gar nicht mehr** in der Datei: Sie führt nur noch den Installer
+aus, und der Installer startet das Programm selbst — er kennt seinen Pfad.
 
-## Was das für Sie bedeutet
-
-Wer noch eine ältere Fassung hat, bekommt das Update möglicherweise **nicht** über den
-Knopf im Programm, sondern muß einmal die Datei von der Veröffentlichungsseite nehmen und
-installieren. Danach läuft das Aktualisieren wieder wie gewohnt.
+Außerdem lief diese Datei in einem **schwarzen Konsolenfenster**, das während des ganzen
+Updates offen blieb. Sie wird jetzt unsichtbar gestartet.
 
 ## Geprüft
 
-Ein echter Download über den neuen Weg im Quelltext-Lauf: 84 952 Bytes, vollständig.
-Im Paket liegt die Zertifikatsliste bei (der Selbsttest meldet »Zertifikate vorhanden«).
-Der Klick auf »Aktualisieren« in einer installierten Fassung wurde nicht ausgeführt — dafür
-müßte eine neuere Fassung bereitliegen.
+Die Datei enthält keinen Pfad mit Umlaut mehr (nur den Installer-Aufruf), und der
+Startbefehl blendet das Fenster aus. Auf einem echten Windows-Rechner wird das mit dieser
+Fassung nachgeprüft.
 
 ## Unverändert
 
-Beide Mac-Apps (Apple Silicon und Intel), die Windows-Korrektur aus 2.10.82 und alles
+Beide Mac-Apps (Apple Silicon und Intel), die Zertifikatskorrektur aus 2.10.83 und alles
 andere.
