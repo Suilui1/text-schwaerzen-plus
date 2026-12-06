@@ -33,6 +33,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       mit_bauen: ${{ steps.plan.outputs.mit_bauen }}
       mit_android: ${{ steps.plan.outputs.mit_android }}
+      mit_macos: ${{ steps.plan.outputs.mit_macos }}
     steps:
       - name: Auswahl in eine Matrix übersetzen
         id: plan
@@ -42,6 +43,11 @@ jobs:
           [ -z "$A" ] && A="alle"
           echo "Bauumfang: $A"
           MAC='{"system":"macos","runner":"macos-latest","paket":"Text-schwaerzen-Plus-macos-rechner.zip"}'
+          # ZWEI Mac-Bauten (6.12.2026, Julius: »es gibt keine intel version«): macos-latest
+          # ist inzwischen ein Apple-Silicon-Läufer; der Intel-Bau läuft auf macos-15-intel
+          # (der letzte x86_64-Läufer; macos-13 ist seit 4.12.2025 abgeschaltet). Beide Apps
+          # kommen in EIN DMG — wie bis 2.10.73.
+          MACINTEL='{"system":"macos-intel","runner":"macos-15-intel","paket":"Text-schwaerzen-Plus-macos-intel.zip"}'
           WIN='{"system":"windows","runner":"windows-latest","paket":"Text-schwaerzen-Plus-windows.zip"}'
           # LINUX auf ubuntu-24.04 festlegen (2.12.2026). Anlaß: ubuntu-latest ist inzwischen
           # Ubuntu 26.04 mit Python 3.14 — und DESSEN libpython ist für x86-64-v3 übersetzt.
@@ -53,7 +59,7 @@ jobs:
           for S in macos windows linux; do
             if [ "$A" = "alle" ] || [ "$A" = "$S" ]; then
               case "$S" in
-                macos) E="$MAC";; windows) E="$WIN";; linux) E="$LIN";;
+                macos) E="$MAC,$MACINTEL";; windows) E="$WIN";; linux) E="$LIN";;
               esac
               LISTE="${LISTE}${LISTE:+,}$E"
             fi
@@ -70,6 +76,11 @@ jobs:
           else
             echo "mit_android=nein" >> "$GITHUB_OUTPUT"
           fi
+          if [ "$A" = "alle" ] || [ "$A" = "macos" ]; then
+            echo "mit_macos=ja" >> "$GITHUB_OUTPUT"
+          else
+            echo "mit_macos=nein" >> "$GITHUB_OUTPUT"
+          fi
 
   bauen:
     name: ${{ matrix.system }}
@@ -78,7 +89,7 @@ jobs:
     # macOS-Runner sind knapp (heute dreimal nach 15 Minuten Warteschlange abgebrochen).
     # Bei einem ausdrücklichen Start darf das den Lauf nicht rot machen; bei einem
     # Kennzeichen (Tag) bleibt es streng.
-    continue-on-error: ${{ matrix.system == 'macos' && github.event_name == 'workflow_dispatch' }}
+    continue-on-error: ${{ startsWith(matrix.system, 'macos') && github.event_name == 'workflow_dispatch' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -197,7 +208,7 @@ jobs:
             curl -L -o tessdata/deu.traineddata "https://github.com/tesseract-ocr/tessdata_fast/raw/main/deu.traineddata"
 
       - name: Tesseract und Sprachdatei (macOS)
-        if: matrix.system == 'macos'
+        if: startsWith(matrix.system, 'macos')
         run: |
           brew install tesseract
           mkdir -p tessdata
@@ -463,7 +474,7 @@ jobs:
           Write-Host "Windows: Schwärzung nachgewiesen"
 
       - name: macOS-App kennzeichnen (Fassung und Buendelkennung)
-        if: matrix.system == 'macos'
+        if: startsWith(matrix.system, 'macos')
         # Im Buendel stand 0.0.0 und die Kennung »Text-schwaerzen« (PyInstaller-Vorgabe).
         # Gemessen am 29.11.2026 im gebauten DMG: PlistBuddy zeigte
         # CFBundleShortVersionString 0.0.0 — Fassung im Finder und im PKG passte nicht zur App.
@@ -498,7 +509,7 @@ jobs:
       # signiert, NIE gestartet. Hier läuft sie headless (die CLI braucht keinen Bildschirm)
       # und muß nachweislich Bildpunkte ändern.
       - name: macOS-App wirklich laufen lassen
-        if: matrix.system == 'macos'
+        if: startsWith(matrix.system, 'macos')
         run: |
           set -e
           APP="dist/Text schwärzen Plus.app/Contents/MacOS/Text-schwaerzen-Plus"
@@ -508,7 +519,7 @@ jobs:
           echo "macOS-Rauchtest: geschwärzt"
 
       - name: macOS-App ad-hoc signieren
-        if: matrix.system == 'macos'
+        if: startsWith(matrix.system, 'macos')
         # Ohne Signatur meckert Gatekeeper beim ersten Start („unbekannter Entwickler").
         # Eine ad-hoc-Signatur (--) hilft gegen die härtesten Fälle; eine echte Signatur
         # und Notarisierung brauchen das Apple-Entwicklerkonto von Julius.
@@ -520,7 +531,7 @@ jobs:
           codesign --verify --deep --strict "dist/Text schwärzen Plus.app" || true
 
       - name: Zusammenpacken (macOS)
-        if: matrix.system == 'macos'
+        if: startsWith(matrix.system, 'macos')
         run: |
           mkdir -p paket && cp -R "dist/Text schwärzen Plus.app" paket/
           # Die Sprachdateien stecken im Programm (--add-data). Ein zweiter Ordner daneben
@@ -536,16 +547,10 @@ jobs:
           # »Text schw├ñrzen.app«, beim Entpacken also wieder kaputt. Dieselbe Lehre wie
           # beim Windows-ZIP (Compress-Archive).
           python3 tools/zip_utf8.py paket "${{ matrix.paket }}"
-          # DMG und PKG aus dem BEWÄHRTEN Skript (29.11.2026): Es gab schon eines
-          # (werkzeuge/baue_mac_installer.sh, 26.11.2026) mit „Programme"-Verknüpfung,
-          # „So installieren.txt" und der Umlaut-Lösung im PKG. Ich hatte es beim Neubau
-          # übersehen — Julius fragte zu Recht nach. Jetzt ist es hier die einzige Quelle.
-          FASSUNG=$(python3 -c "import re,pathlib; print(re.search(r'__fassung__ = \"([^\"]+)\"', pathlib.Path('textschwaerzen/__init__.py').read_text(encoding='utf-8')).group(1))")
-          echo "Fassung: $FASSUNG"
-          # Nutzlast ohne Umlaut (pkgbuild kann keine), nach der Installation „Text schwärzen.app"
-          # — Julius: „die app soll text schwärzen heissen, mit umlaut". Eine App, ein Name.
-          bash tools/baue_mac_installer.sh "dist/Text schwärzen Plus.app" "$GITHUB_WORKSPACE" \
-            "$FASSUNG" "Text schwaerzen Plus.app" "Text schwärzen Plus.app"
+          # DMG und PKG entstehen NICHT hier, sondern im Auftrag »macos_paket«: Dort
+          # werden beide Apps (Apple Silicon und Intel) zu EINEM Image gepackt
+          # (6.12.2026 — vorher lag nur eine App im DMG, und Intel-Macs gingen leer aus).
+          echo "App gebaut: $(ls -d dist/*.app)"
 
       # Linux wird hier auch AUSGEFÜHRT, nicht nur gebaut (24.11.2026). Bisher galt die
       # Fassung als „gebaut, aber nie gelaufen" — Julius fragte zu Recht nach Win und Linux.
@@ -600,14 +605,12 @@ jobs:
           cat /tmp/linux-int.txt || true
 
       - uses: actions/upload-artifact@v4
-        if: matrix.system == 'macos'
+        if: startsWith(matrix.system, 'macos')
         with:
-          # Das DMG muß als eigenes Artefakt bereitliegen, sonst kommt es nicht in die
-          # Veröffentlichung (der Auftrag „veroeffentlichen" sammelt alle Artefakte ein).
-          name: Text-schwaerzen-macos-pakete
-          path: |
-            Text-schwaerzen-macos.dmg
-            Text-schwaerzen-macos.pkg
+          # Die App selbst — der Auftrag »macos_paket« sammelt BEIDE Architekturen ein
+          # und baut daraus DMG und PKG.
+          name: app-${{ matrix.system }}
+          path: dist/Text schwärzen Plus.app
           retention-days: 1
 
       - uses: actions/upload-artifact@v4
@@ -670,6 +673,45 @@ jobs:
         with:
           name: Text-schwaerzen-Plus-windows-setup
           path: dist-installer/Text-schwaerzen-Plus-windows-setup.exe
+          retention-days: 1
+
+  macos_paket:
+    name: Mac-Pakete (Apple Silicon + Intel)
+    needs: [planen, bauen]
+    if: needs.planen.outputs.mit_macos == 'ja'
+    runs-on: macos-latest
+    steps:
+      # Anlaß 6.12.2026 (Julius: »es gibt keine intel version im text dmg und pkg«):
+      # Bis 2.10.73 lagen im DMG ZWEI Apps. Danach baute der Mac-Auftrag nur noch auf
+      # einem Apple-Silicon-Läufer und packte eine — auf Intel-Macs lief nichts mehr.
+      # Hier werden beide Bauten eingesammelt und zu EINEM DMG und EINEM PKG gepackt.
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-macos
+          path: arm
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-macos-intel
+          path: intel
+      - name: Beide Apps zu DMG und PKG
+        run: |
+          set -e
+          ARM="$(ls -d arm/*.app | head -1)"
+          INTEL="$(ls -d intel/*.app | head -1)"
+          test -d "$ARM" || { echo "Apple-Silicon-App fehlt"; exit 1; }
+          test -d "$INTEL" || { echo "Intel-App fehlt"; exit 1; }
+          echo "Apple Silicon: $(lipo -archs "$ARM/Contents/MacOS/Text-schwaerzen-Plus" 2>/dev/null || echo '?')"
+          echo "Intel:         $(lipo -archs "$INTEL/Contents/MacOS/Text-schwaerzen-Plus" 2>/dev/null || echo '?')"
+          FASSUNG=$(python3 -c "import re,pathlib; print(re.search(r'__fassung__ = \"([^\"]+)\"', pathlib.Path('textschwaerzen/__init__.py').read_text(encoding='utf-8')).group(1))")
+          echo "Fassung: $FASSUNG"
+          bash tools/baue_mac_installer_zwei.sh "$ARM" "$INTEL" "$GITHUB_WORKSPACE" "$FASSUNG"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Text-schwaerzen-macos-pakete
+          path: |
+            Text-schwaerzen-macos.dmg
+            Text-schwaerzen-macos.pkg
           retention-days: 1
 
   pruefen:
@@ -1006,7 +1048,7 @@ jobs:
   # und danach wird die Veröffentlichung nachgeholt (viermal so geschehen).
 
   veroeffentlichen:
-    needs: [bauen, android]
+    needs: [bauen, android, macos_paket]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
