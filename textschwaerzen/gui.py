@@ -622,6 +622,21 @@ TEXTE["ja"] = {
 
 
 
+def _ist_eigene_fassung(kennzeichnung: str) -> bool:
+    """Ist diese Kennzeichnung die Fassung, die hier läuft?
+
+    Anlaß 6.12.2026 (beim Prüfen der Veröffentlichung 2.10.78 gefunden): Verglichen
+    wurde mit `__kennung__` — das ist ein FESTER Wert (»v2.10.0-beta.1«) und ändert
+    sich nie. Folge: Eine frisch installierte 2.10.78 sah die Veröffentlichung
+    »v2.10.78«, hielt sie für etwas anderes und bot sich selbst als Neuheit an.
+    """
+    from . import __fassung__, __kennung__
+    if not kennzeichnung:
+        return True
+    eigene = {"v" + __fassung__, __fassung__, __kennung__}
+    return kennzeichnung.strip() in eigene
+
+
 def update_abfrage(adresse: str = "", zeitgrenze: float = 10.0) -> tuple[str, str]:
     """Fragt GitHub nach der neuesten Veröffentlichung.
 
@@ -1275,8 +1290,6 @@ class App:
         try:
             import datetime
 
-            from . import __kennung__
-
             daten = lade_einstellungen()
             if daten.get("update_sehen") is False:
                 return
@@ -1308,7 +1321,7 @@ class App:
                         self.wurzel.after(500, lambda: nachsehen(versuche - 1))
                     return
                 neueste, _grund = ergebnis["stand"]
-                if not neueste or neueste == __kennung__:
+                if _ist_eigene_fassung(neueste):
                     return
                 if daten.get("update_angesehen") == neueste:
                     return
@@ -1317,6 +1330,11 @@ class App:
                 self.update_knopf.config(
                     text=self.t.get("update_knopf", "Neu: %s — herunterladen") % neueste)
                 self.update_rahmen.pack(fill="x", pady=(8, 0))
+                # Fenstergröße nachziehen (6.12.2026): Ohne das blieb der Knopf am
+                # unteren Rand ABGESCHNITTEN — gemessen an 2.10.77: Fenster 1232x270,
+                # vom Knopf war nur die Oberkante zu sehen, anklickbar war er nicht.
+                # Die Größe wurde bisher nur beim Start und beim Sprachwechsel gesetzt.
+                self.wurzel.after(60, self.groesse_nachziehen)
 
             self.wurzel.after(900, nachsehen)
         except Exception:
@@ -1326,7 +1344,7 @@ class App:
         """Fragt bei GitHub nach der neuesten Fassung und bietet den Weg dorthin an."""
         import webbrowser
 
-        from . import __kennung__
+        from . import __fassung__
 
         neueste, grund = update_abfrage()
         if not neueste:
@@ -1343,7 +1361,7 @@ class App:
             if frage == "ja":
                 webbrowser.open("https://github.com/Suilui1/text-schwaerzen-plus/releases")
             return
-        if neueste == __kennung__:
+        if _ist_eigene_fassung(neueste):
             messagebox.showinfo(self.t.get("update_titel", "Update-Prüfung"),
                                 self.t.get("update_aktuell", "Das ist die neueste Fassung (%s).")
                                 % neueste)
@@ -1359,7 +1377,7 @@ class App:
             self.t.get("update_titel", "Update-Prüfung"),
             [("ja", self.t.get("k_ja", "Ja")),
              ("nein", self.t.get("k_nein", "Nein"))],
-            text=frage_text % (neueste, __kennung__)
+            text=frage_text % (neueste, "v" + __fassung__)
                  + "\n\n" + self.t.get("update_laden_frage",
                                         "Jetzt herunterladen und installieren?"))
         if antwort == "ja":
