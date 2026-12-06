@@ -57,7 +57,7 @@ Name: "{autodesktop}\Text schwärzen Plus"; Filename: "{app}\Text schwärzen Plu
 ; und die scheiterte am Umlaut-Pfad (»…exe konnte nicht gefunden werden«). Jetzt startet
 ; der Installer das Programm selbst; er kennt den Pfad, es gibt keine Codepage-Falle.
 Filename: "{app}\Text schwärzen Plus.exe"; Description: "Text schwärzen Plus jetzt starten"; \
-    WorkingDir: "{app}"; Flags: nowait postinstall runascurrentuser
+    WorkingDir: "{app}"; Flags: nowait postinstall runasoriginaluser
 
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;
@@ -71,5 +71,14 @@ begin
        SW_HIDE, ewWaitUntilTerminated, Ergebnis);
   { Kurz warten, damit Windows die Datei freigibt. }
   Sleep(1200);
-  Result := '';
+  { LÄUFT ES NOCH? (6.12.2026, Julius: »einfache installation nicht möglich, als admin
+    geöffnet hat funktioniert«.) War das Programm erhöht gestartet, darf ein normales
+    Setup es nicht beenden; Inno meldete dann nur »Code 5 — Zugriff verweigert«.
+    Jetzt wird das VORHER geprüft und in einem Satz gesagt, was zu tun ist. }
+  if Exec('cmd.exe', '/c tasklist /FI "IMAGENAME eq Text schwärzen Plus.exe" | find /I "Text schwärzen"',
+          '', SW_HIDE, ewWaitUntilTerminated, Ergebnis) and (Ergebnis = 0) then
+    Result := 'Das Programm »Text schwärzen Plus« läuft noch und läßt sich nicht beenden. ' +
+              'Bitte schließen Sie es von Hand (Fenster schließen) und starten Sie das Setup erneut.'
+  else
+    Result := '';
 end;
