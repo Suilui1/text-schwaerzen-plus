@@ -608,13 +608,20 @@ jobs:
             --aus /tmp/pruef-int.png --bericht /tmp/linux-int.txt || true
           cat /tmp/linux-int.txt || true
 
+      - name: App für die Paketierung als ZIP
+        if: startsWith(matrix.system, 'macos')
+        # Als ZIP, nicht als Ordner (6.12.2026): Ein hochgeladenes .app-Bündel kommt beim
+        # Herunterladen OHNE seinen Ordnernamen an (nur »Contents/…«) — der Paket-Auftrag
+        # fand die App deshalb nicht. ditto erhält Rechte und Symbol.
+        run: ditto -c -k --keepParent "dist/Text schwärzen Plus.app" "app-${{ matrix.system }}.zip"
+
       - uses: actions/upload-artifact@v4
         if: startsWith(matrix.system, 'macos')
         with:
           # Die App selbst — der Auftrag »macos_paket« sammelt BEIDE Architekturen ein
           # und baut daraus DMG und PKG.
           name: app-${{ matrix.system }}
-          path: dist/Text schwärzen Plus.app
+          path: app-${{ matrix.system }}.zip
           retention-days: 1
 
       - uses: actions/upload-artifact@v4
@@ -698,6 +705,11 @@ jobs:
         with:
           name: app-macos-intel
           path: intel
+      - name: Beide App-ZIPs entpacken
+        run: |
+          set -e
+          unzip -q arm/app-macos.zip -d arm
+          unzip -q intel/app-macos-intel.zip -d intel
       - name: Beide Apps zu DMG und PKG
         run: |
           set -e
