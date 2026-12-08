@@ -66,7 +66,6 @@ def main() -> int:
             fenster = probeneditor.fenster
             fenster.update()
             probeneditor.setze_werkzeug("pfeil")
-            leinwand = probeneditor.leinwand
 
             def leeren() -> None:
                 for formen in probeneditor.dokument.formen:
@@ -111,7 +110,6 @@ def main() -> int:
             probeneditor.zoom = 0.07
             probeneditor.zeichne()
             fenster.update()
-            mitte = leinwand.winfo_height() // 2
             ziehen(300 * 0.07, 300 * 0.07, 900 * 0.07, 700 * 0.07)
             form = probeneditor.dokument.formen[0][0]
             vorher_mitte = ((form.x1 + form.x2) / 2, (form.y1 + form.y2) / 2)

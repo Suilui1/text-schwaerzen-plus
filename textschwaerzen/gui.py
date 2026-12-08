@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import json
 import queue
+import ssl
+import urllib.request
 import threading
 import tkinter as tk
 from pathlib import Path
@@ -651,9 +653,6 @@ def update_abfrage(adresse: str = "", zeitgrenze: float = 10.0) -> tuple[str, st
     Warum die LISTE und nicht /releases/latest: letzteres antwortet mit 404, solange alle
     Fassungen Vorab-Fassungen sind (26.11.2026 gemessen).
     """
-    import json
-    import ssl
-    import urllib.request
 
     adresse = adresse or ("https://api.github.com/repos/Suilui1/text-schwaerzen-plus/releases")
     anfrage = urllib.request.Request(adresse, headers={
@@ -692,9 +691,6 @@ def update_assets(adresse: str = "", zeitgrenze: float = 15.0) -> list[dict]:
     Gleiche Vorsichtsmaßnahmen wie in update_abfrage: Zertifikatsliste (certifi), klare
     Fehlermeldung statt Absturz. Rückgabe: Liste mit name und browser_download_url.
     """
-    import json
-    import ssl
-    import urllib.request
 
     adresse = adresse or ("https://api.github.com/repos/Suilui1/text-schwaerzen-plus/releases")
     anfrage = urllib.request.Request(adresse, headers={
@@ -873,7 +869,7 @@ class App:
         # Deshalb erst das Feld, dann die Beschriftung — sonst stand „Deutsch  Sprache".
         sprach_wahl = g.RundeAuswahl(leiste, tk.StringVar(value=SPRACHNAMEN[self.sprache]),
                                      *SPRACHNAMEN.values(),
-                                     command=lambda n: self.sprache_wechseln(n),
+                                     command=self.sprache_wechseln,
                                      breite=140)
         sprach_wahl.pack(side="right", padx=(0, 6))
         tk.Label(leiste, text=self.t.get("k_sprache", "Sprache"),
@@ -1145,7 +1141,6 @@ class App:
         threading.Thread(target=hole_liste, daemon=True).start()
 
         # Kleines Fenster mit Fortschritt und klaren Meldungen.
-        from . import gestaltung as g
         fenster, rahmen = self._dialog(self.t.get("update_titel", "Update-Prüfung"))
         meldung = self._klein(rahmen, self.t.get("update_holt",
                                                  "Neue Fassung %s wird geholt …") % fassung)
@@ -1436,7 +1431,6 @@ class App:
 
     def merke_datei(self, datei: Path) -> None:
         """Hält die letzten acht Dateien fest (wie der Android-Verlauf)."""
-        import json
         ziel = self._letzte_datei()
         try:
             liste = json.loads(ziel.read_text(encoding="utf-8"))
@@ -1452,7 +1446,6 @@ class App:
 
     def letzte_zeigen(self) -> None:
         """Zeigt die zuletzt geöffneten Dateien; ein Klick öffnet sie."""
-        import json
         try:
             liste = json.loads(self._letzte_datei().read_text(encoding="utf-8"))
         except Exception:
@@ -1492,7 +1485,6 @@ class App:
 
     def aus_liste_entfernen(self, datei: Path, zeile) -> None:
         """Nimmt den Eintrag aus der Merkliste — die Datei wird nicht angefaßt."""
-        import json
         ziel = self._letzte_datei()
         try:
             liste = json.loads(ziel.read_text(encoding="utf-8"))

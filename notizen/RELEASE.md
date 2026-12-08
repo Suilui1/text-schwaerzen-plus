@@ -1,13 +1,15 @@
-# Text schwärzen Plus 2.10.87
+# Text schwärzen Plus 2.10.88
 
-## Zwei Korrekturen, die in 2.10.86 fehlten
+## Aufgeräumt, nichts Neues
 
-Die Fassung 2.10.86 trug zwei Korrekturen — im Paket steckte aber noch der Stand
-von 2.10.84. Jetzt sind beide wirklich enthalten:
+Diese Fassung bringt das Programm auf denselben Stand wie 2.10.87 — nur sauberer:
 
-**Android meldet wieder die eigene Fassung.** Obtainium bot dasselbe Update
-immer wieder an, weil die App eine falsche Fassung nannte.
-
-**Das Windows-Setup installiert in den eigenen Benutzerordner.** Vorher brach es
-mit einem Zugriffsfehler ab; es schrieb an eine Stelle, die nur ein
-Administrator darf. Eine Rückfrage nach Administratorrechten gibt es nicht mehr.
+- **Fünfzehn Stilbefunde der Code-Analyse behoben:** unbenutzte Importe und Variablen,
+  doppelt eingebundene Module, ein unnötiges Lambda, eine Rückgabe mit wechselnder
+  Länge und eine mißverständliche Schreibweise in der Android-App.
+- **Achtundfünfzig bewußt stille Ausnahmen wurden einzeln angesehen** und mit
+  Begründung als gewollt abgewiesen. Dort wird zum Beispiel geprüft, ob ein
+  Fenster eine Farbe hat, oder ein Prozess beim Aufräumen beendet — ein Fehler
+  hat dort keine Folge, und lautes Melden wäre nur Lärm.
+- **Vier zyklische Importe bleiben offen.** Sie funktionieren, sind aber ein
+  Umbau für einen eigenen Tag — nicht für eine Aufräumfassung.

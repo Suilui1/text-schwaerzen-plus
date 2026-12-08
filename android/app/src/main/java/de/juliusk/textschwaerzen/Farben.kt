@@ -21,8 +21,8 @@ object Farben {
 
     /** Gut lesbare Schrift auf hellem wie dunklem Grund. */
     fun lesbar(hintergrund: Int): Int {
-        val helligkeit = (0.299 * Color.red(hintergrund) + 0.587 * Color.green(hintergrund)
-            + 0.114 * Color.blue(hintergrund))
+        val helligkeit = (0.299 * Color.red(hintergrund) + 0.587 * Color.green(hintergrund) +
+            0.114 * Color.blue(hintergrund))
         return if (helligkeit > 160) Color.BLACK else Color.WHITE
     }
 }

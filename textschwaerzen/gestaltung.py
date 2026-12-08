@@ -111,10 +111,14 @@ def farbsatz_nach_uhrzeit() -> str:
 
 
 def schrift(groesse: int, fest: bool = False, titel: bool = False):
-    """Schriftstaffel: feste Breite für Listen, sonst Helvetica; Größe nach SKALA."""
+    """Schriftstaffel: feste Breite für Listen, sonst Helvetica; Größe nach SKALA.
+
+    Gibt IMMER drei Elemente zurück (8.12.2026, CodeQL-Befund »mixed tuple returns«):
+    vorher zwei oder drei, je nach »fest«. Tk versteht für den Stil auch »normal«.
+    """
     name = _FEST
     groesse = max(7, round(groesse * SKALA))
-    return (name, groesse, "bold") if fest else (name, groesse)
+    return (name, groesse, "bold" if fest else "normal")
 
 
 def hoehe_bei_skala(skala: float) -> float:

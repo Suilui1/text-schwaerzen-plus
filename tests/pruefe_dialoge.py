@@ -16,9 +16,7 @@ wie es angeordnet ist, nicht was ein Klick auslöst (dafür gibt es `pruefe_tk_a
 """
 from __future__ import annotations
 
-import json
 import sys
-import tempfile
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[1]   # Wurzel dieses Repositories
@@ -75,7 +73,7 @@ def main() -> int:
     import tkinter as tk
 
     sys.path.insert(0, str(REPO))
-    import textschwaerzen.gui as gui
+    from textschwaerzen import gui
 
     gui.update_abfrage = lambda adresse="", zeitgrenze=10.0: ("", "")
     tk.Toplevel.grab_set = lambda self: None           # Dialoge nicht modal machen

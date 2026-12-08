@@ -407,7 +407,6 @@ class Pruefung:
         tippe(markieren)
         time.sleep(1.5)
         dialog = ui()
-        rot = None
         farbe_label = finde(dialog, "Farbe")
         if farbe_label:
             # Farbknöpfe liegen rund 66 Punkte unter der Überschrift

@@ -9,9 +9,7 @@ Rückgabe: 0 = in Ordnung, 1 = Befund.
 """
 from __future__ import annotations
 
-import os
 import platform
-import shutil
 import sys
 import tempfile
 from pathlib import Path
