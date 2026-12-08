@@ -1149,6 +1149,22 @@ jobs:
             if [ -f "$K" ]; then cp "$K" release-body.md; echo "Ankündigung: $K"; ls -l release-body.md; break; fi
           done
 
+      - name: Sammel-ZIP ausdrücklich anhängen
+        # Anlaß 8.12.2026: Das ZIP »Alle Fassungen« wurde im Schritt davor gebaut, kam
+        # aber nie an die Veröffentlichung — die Dateimaske von action-gh-release hat es
+        # nicht erfaßt. Folge: pruefen.sh Abschnitt 18 stand dauerhaft auf rot
+        # (»Text-schwaerzen-alle-systeme.zip liegt am Release«), auch für das
+        # JamMan-Werkzeug. Jetzt wird es ausdrücklich angehängt und nachgesehen.
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          ls -l pakete/Text-schwaerzen-alle-systeme.zip
+          gh release upload "$GITHUB_REF_NAME" pakete/Text-schwaerzen-alle-systeme.zip \
+            --clobber --repo "$GITHUB_REPOSITORY"
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '[.assets[].name] | join(", ")'
+
       - uses: softprops/action-gh-release@v2
         with:
           # Vorab-Fassungen (beta/alpha) werden als VORAB gekennzeichnet und NICHT
