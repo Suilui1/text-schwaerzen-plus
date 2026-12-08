@@ -1,10 +1,13 @@
-# Text schwärzen Plus 2.10.86
+# Text schwärzen Plus 2.10.87
 
-## Windows: Installation ohne Zugriffsprobleme
+## Zwei Korrekturen, die in 2.10.86 fehlten
 
-Das Setup brach beim Installieren mit einem Zugriffsfehler ab. Es versuchte,
-einen Ordner zu benutzen, in den nur ein Administrator schreiben darf.
+Die Fassung 2.10.86 trug zwei Korrekturen — im Paket steckte aber noch der Stand
+von 2.10.84. Jetzt sind beide wirklich enthalten:
 
-Jetzt installiert es ausdrücklich im Benutzerprofil (%LOCALAPPDATA%\Programs) —
-das braucht keine besonderen Rechte und keine Rückfrage. Das Entfernen läuft
-über denselben Weg.
+**Android meldet wieder die eigene Fassung.** Obtainium bot dasselbe Update
+immer wieder an, weil die App eine falsche Fassung nannte.
+
+**Das Windows-Setup installiert in den eigenen Benutzerordner.** Vorher brach es
+mit einem Zugriffsfehler ab; es schrieb an eine Stelle, die nur ein
+Administrator darf. Eine Rückfrage nach Administratorrechten gibt es nicht mehr.
