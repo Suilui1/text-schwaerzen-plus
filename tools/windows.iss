@@ -1,4 +1,4 @@
-﻿; Inno-Setup-Skript für Text schwärzen (Windows)
+; Inno-Setup-Skript für Text schwärzen (Windows)
 ; Anlaß 30.11.2026: Julius — „der installer von 2.10.15 hat komfortabel mit desktop symbol
 ; installiert". Es gab nie einen Installer; das ZIP enthielt nur die EXE. Dieses Skript
 ; baut einen echten Setup mit Startmenü-Eintrag, optionaler Desktop-Verknüpfung,
@@ -11,7 +11,11 @@ AppName=Text schwärzen Plus
 AppVersion={#AppVersion}
 AppVerName=Text schwärzen Plus {#AppVersion}
 AppPublisher=Julius Krause
-DefaultDirName={autopf}\Text schwärzen Plus
+DefaultDirName={userpf}\Text schwärzen Plus
+; AUSDRÜCKLICH {userpf} (7.12.2026, Julius: »die installation ist immer mit
+; zugriffs problemen abgebrochen«): {autopf} blieb bei thislowest« in manchen
+; Inno-Fassungen auf Program Files — dorthin darf ein normaler Benutzer nicht schreiben.
+; {userpf} ist %LOCALAPPDATA%\Programs und braucht keine Rechte.
 DefaultGroupName=Text schwärzen Plus
 DisableProgramGroupPage=yes
 OutputDir=..\dist-installer

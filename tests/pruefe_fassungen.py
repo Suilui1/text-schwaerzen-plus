@@ -70,9 +70,12 @@ def main() -> int:
     if android_name == rechner:
         pruefe(True, "Android versionName ist gleich der Rechner-Fassung (%s)" % rechner)
     else:
-        hinweis("Android steht auf %s, die Rechner-Fassung auf %s — getrennt geführt, "
-                "kein Fehler (Android hat keine Update-Prüfung; die Nummer steht nur im "
-                "Absturzbericht)" % (android_name or "—", rechner or "—"))
+        # FEHLER, kein Hinweis (7.12.2026, Julius: »obtainium aktualisiert es ständig,
+        # wegen der versionen abweichung«): Obtainium vergleicht den Release-Tag mit der
+        # versionName IN der APK. Weicht sie ab, bietet es das Update endlos an.
+        pruefe(False, "Android versionName (%s) weicht von der Rechner-Fassung (%s) ab — "
+                      "Obtainium würde endlos aktualisieren"
+               % (android_name or "—", rechner or "—"))
     pruefe(android_code >= 1, "versionCode ist gesetzt (%d)" % android_code)
 
     merker = WURZEL / "notizen" / "android-versioncode.txt"
