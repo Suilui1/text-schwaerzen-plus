@@ -122,6 +122,7 @@ def schrift(groesse: int, fest: bool = False, titel: bool = False):
 
 
 def hoehe_bei_skala(skala: float) -> float:
+    """Rechnet eine Fensterhöhe aus der Skala (Grund + Steigung mal Skala)."""
     return SKALA_STEIGUNG * skala + SKALA_GRUND
 
 
@@ -143,6 +144,7 @@ def waehle_skala(dpi, bildschirm_hoehe: int, rand: int = 90) -> float:
 def mischen(a: str, b: str, anteil: float) -> str:
     """Mischt zwei Farben (#rrggbb) — für „aus" in hellen und dunklen Farbsätzen."""
     def teile(farbe):
+        """Zerlegt »#rrggbb« in drei Zahlen (0–255)."""
         farbe = farbe.lstrip("#")
         return [int(farbe[i:i + 2], 16) for i in (0, 2, 4)]
 
@@ -181,6 +183,7 @@ def flaeche_bild(breite, hoehe, fuellung, rand, staerke, aussen, master=None):
         return _FLAECHEN_CACHE[schluessel]
 
     def zerlege(farbe):
+        """Zerlegt »#rrggbb« in drei Zahlen (0–255)."""
         return [int(farbe.lstrip("#")[k:k + 2], 16) for k in (0, 2, 4)]
 
     innen_rgb, rand_rgb, aussen_rgb = zerlege(fuellung), zerlege(rand), zerlege(aussen)
@@ -192,6 +195,7 @@ def flaeche_bild(breite, hoehe, fuellung, rand, staerke, aussen, master=None):
     bild.put(fuellung, to=(0, 0, breite, hoehe))
 
     def farbe_fuer(x, y):
+        """Farbe eines Bildpunktes der Fläche; None heißt durchsichtig."""
         d = _abstand(x + 0.5, y + 0.5, breite, hoehe, r, 1)
         if d < -(band):
             return None
@@ -211,6 +215,7 @@ def flaeche_bild(breite, hoehe, fuellung, rand, staerke, aussen, master=None):
         return "#{:02x}{:02x}{:02x}".format(*rgb)
 
     def setze(x, y):
+        """Setzt einen Bildpunkt, wenn die Fläche dort eine Farbe hat."""
         farbe = farbe_fuer(x, y)
         if farbe:
             bild.put(farbe, (x, y))
@@ -264,6 +269,7 @@ class RunderKnopf:
 
     def __init__(self, master, text="", command=None, state="normal", haupt=False,
                  breite=None, hoehe=None, **rest):
+        """Zeichnet einen runden Knopf (kein tk.Button) auf eigener Leinwand."""
         self._text = text
         self._command = command
         self._state = state
@@ -306,6 +312,7 @@ class RunderKnopf:
 
     # ---- Schnittstelle wie bei tk.Button
     def cget(self, schluessel):
+        """Liest einen Wert wie bei einem tk-Widget (text, state)."""
         if schluessel == "text":
             return self._text
         if schluessel == "state":
@@ -313,6 +320,7 @@ class RunderKnopf:
         raise KeyError(schluessel)
 
     def configure(self, **kw):
+        """Setzt Werte wie bei einem tk-Widget (text, state, command)."""
         if "text" in kw:
             self._text = kw["text"]
         if "state" in kw:
@@ -323,23 +331,29 @@ class RunderKnopf:
     config = configure
 
     def invoke(self):
+        """Löst den Befehl aus wie ein Klick; gesperrt bleibt gesperrt."""
         if self._state != "disabled" and self._command:
             self._command()
 
     def pack(self, *a, **k):
+        """Legt den Knopf ins Fenster (wie tk.Widget.pack)."""
         self.leinwand.pack(*a, **k)
 
     def grid(self, *a, **k):
+        """Setzt den Knopf ins Raster (wie tk.Widget.grid)."""
         self.leinwand.grid(*a, **k)
 
     def pack_forget(self):
+        """Nimmt den Knopf aus dem Fenster."""
         self.leinwand.pack_forget()
 
     def winfo_manager(self):
+        """Meldet, wie der Knopf gerade liegt (pack/grid/leer)."""
         return self.leinwand.winfo_manager()
 
     # ---- Zeichnen
     def _plane_zeichnen(self):
+        """Zeichnet im Leerlauf neu, nicht mitten im Ereignis."""
         if self._plan is not None:
             try:
                 self.leinwand.after_cancel(self._plan)
@@ -348,6 +362,7 @@ class RunderKnopf:
         self._plan = self.leinwand.after(60, self._zeichne)
 
     def _zeichne(self):
+        """Zeichnet Fläche, Rahmen und Beschriftung des Knopfes."""
         self._plan = None
         try:
             if not self.leinwand.winfo_exists():
@@ -380,6 +395,7 @@ class RunderKnopf:
         # (Retina) sieht man den Rahmen sofort.
 
     def _binden(self):
+        """Bindet Maus und Tastatur; ein gesperrter Knopf reagiert nicht."""
         c = self.leinwand
         if self._state == "disabled":
             return
@@ -412,16 +428,19 @@ class RunderKnopf:
         self._plane_zeichnen()
 
     def _fokus_setzen(self, an: bool) -> None:
+        """Merkt den Fokus und zeichnet nur bei Änderung neu."""
         if self._fokus == an:
             return
         self._fokus = an
         self._plane_zeichnen()
 
     def _hover(self, an):
+        """Merkt Zeiger darüber/darunter und zeichnet neu."""
         self._ueber = an
         self._plane_zeichnen()
 
     def _druck(self, an):
+        """Merkt gedrückt/losgelassen und zeichnet neu."""
         if an:
             try:
                 self.leinwand.focus_set()
@@ -437,6 +456,7 @@ class RundesFeld:
     """Eingabefeld mit gerundetem Rand — bildet die Schnittstelle von tk.Entry nach."""
 
     def __init__(self, master, textvariable=None, breite=200, **rest):
+        """Textfeld mit runder Umrandung; die Variable bleibt ein tk.StringVar."""
         self.variable = textvariable or tk.StringVar()
         self._breite = breite
         self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0,
@@ -461,9 +481,11 @@ class RundesFeld:
     # Julius sah nur: »suchen findet in pdf nichts«. Gefunden hat es die neue Prüfung
     # tests/pruefe_pdf_editor.py.
     def get(self) -> str:
+        """Liest den Text des Feldes."""
         return self.variable.get()
 
     def set(self, wert: str) -> None:
+        """Setzt den Text des Feldes."""
         self.variable.set(wert)
 
     def setze(self, wert: str) -> None:
@@ -471,12 +493,14 @@ class RundesFeld:
         self.variable.set(wert)
 
     def fokus(self) -> None:
+        """Setzt den Eingabefokus ins Feld."""
         try:
             self.eingabe.focus_set()
         except Exception:
             pass
 
     def _lege(self):
+        """Paßt die Zeichenfläche an die Feldbreite an."""
         try:
             breite = self.leinwand.winfo_width() or self._breite
             hoehe = self.leinwand.winfo_height() or (HOEHE_MINDEST + 4)
@@ -486,6 +510,7 @@ class RundesFeld:
         self._zeichne()
 
     def _zeichne(self):
+        """Zeichnet Umrandung und Text des Feldes."""
         c = self.leinwand
         try:
             if not c.winfo_exists():
@@ -513,14 +538,17 @@ class RundesFeld:
         self._zeichne()
 
     def pack(self, *a, **k):
+        """Legt das Feld ins Fenster (wie tk.Widget.pack)."""
         self.leinwand.pack(*a, **k)
 
     def cget(self, schluessel):
+        """Liest einen Wert wie bei einem tk-Widget (text)."""
         if schluessel == "text":
             return self.variable.get()
         raise KeyError(schluessel)
 
     def configure(self, **kw):
+        """Setzt Werte wie bei einem tk-Widget (text, state)."""
         if "text" in kw:
             self.variable.set(kw["text"])
 
@@ -536,6 +564,7 @@ class RundeAuswahl:
 
     def __init__(self, master, variable, *werte, command=None, breite=None,
                  state="normal"):
+        """Auswahlfeld mit runder Umrandung; zeigt den gewählten Wert."""
         self.variable = variable
         self.werte = list(werte)
         self._command = command
@@ -565,6 +594,7 @@ class RundeAuswahl:
         self._zeichne()
 
     def _menue(self):
+        """Öffnet das Auswahlmenü an der Stelle des Feldes."""
         if not self.werte or self._state == "disabled":
             return
         menue = tk.Menu(self.leinwand, tearoff=0, bg=FARBE_KARTE, fg=FARBE_SCHRIFT,
@@ -578,12 +608,14 @@ class RundeAuswahl:
             menue.grab_release()
 
     def _waehle(self, wert):
+        """Setzt den gewählten Wert und meldet ihn über command."""
         self.variable.set(str(wert))
         self._zeichne()
         if self._command:
             self._command(str(wert))
 
     def cget(self, schluessel):
+        """Liest einen Wert wie bei einem tk-Widget (text)."""
         if schluessel == "text":
             return self.variable.get()
         if schluessel == "values":
@@ -598,6 +630,7 @@ class RundeAuswahl:
         raise KeyError(schluessel)
 
     def configure(self, **kw):
+        """Setzt Werte wie bei einem tk-Widget (text, state)."""
         if "text" in kw:
             self.variable.set(kw["text"])
         if "state" in kw:
@@ -610,15 +643,19 @@ class RundeAuswahl:
     config = configure
 
     def farben_erneuern(self):
+        """Zeichnet nach einem Farbwechsel neu."""
         self._zeichne()
 
     def pack(self, *a, **k):
+        """Legt die Auswahl ins Fenster (wie tk.Widget.pack)."""
         self.leinwand.pack(*a, **k)
 
     def grid(self, *a, **k):
+        """Setzt die Auswahl ins Raster (wie tk.Widget.grid)."""
         self.leinwand.grid(*a, **k)
 
     def _zeichne(self):
+        """Zeichnet Umrandung, Text und Pfeil der Auswahl."""
         c = self.leinwand
         try:
             if not c.winfo_exists():
@@ -655,6 +692,7 @@ def farbsatz_anwenden(fenster):
     aufdringlich schwarz").
     """
     def lauf(w):
+        """Färbt Fenster und Widgets um, ohne sie neu zu bauen."""
         for kind in w.winfo_children():
             objekt = None
             for merkmal in ("knopf_objekt", "auswahl_objekt", "feld_objekt"):
@@ -699,6 +737,7 @@ class Rolllbalken:
     BREITE = 14
 
     def __init__(self, master, command=None):
+        """Schmaler Rollbalken, selbst gezeichnet (runde Enden, kein tk.Scrollbar)."""
         self.command = command or (lambda *a: None)
         self._erster = 0.0
         self._letzter = 1.0
@@ -715,12 +754,15 @@ class Rolllbalken:
 
     # ---- Schnittstelle wie ttk.Scrollbar
     def pack(self, *a, **k):
+        """Legt den Rollbalken ins Fenster."""
         self.leinwand.pack(*a, **k)
 
     def grid(self, *a, **k):
+        """Setzt den Rollbalken ins Raster."""
         self.leinwand.grid(*a, **k)
 
     def set(self, erster, letzter):
+        """Setzt den sichtbaren Bereich (0 bis 1), wie tk.Scrollbar.set."""
         try:
             self._erster, self._letzter = float(erster), float(letzter)
         except (TypeError, ValueError):
@@ -728,6 +770,7 @@ class Rolllbalken:
         self._zeichne()
 
     def configure(self, **kw):
+        """Setzt den Befehl (command) neu."""
         if "command" in kw:
             self.command = kw["command"]
         if "yscrollcommand" in kw:
@@ -736,11 +779,13 @@ class Rolllbalken:
     config = configure
 
     def farben_erneuern(self):
+        """Zeichnet nach einem Farbwechsel neu."""
         self.leinwand.configure(bg=FARBE_HINTERGRUND)
         self._zeichne()
 
     # ---- Zeichnen
     def _masse(self):
+        """Rechnet Lauf, Griff und Dicke aus dem sichtbaren Anteil."""
         hoehe = max(1, self.leinwand.winfo_height())
         sichtbar = max(0.02, self._letzter - self._erster)
         dicke = max(24, int(hoehe * sichtbar))
@@ -749,6 +794,7 @@ class Rolllbalken:
         return hoehe, oben, dicke
 
     def _zeichne(self):
+        """Zeichnet Lauf und Griff des Rollbalkens."""
         c = self.leinwand
         try:
             if not c.winfo_exists():
@@ -767,10 +813,12 @@ class Rolllbalken:
 
     # ---- Maus
     def _rad(self, ereignis):
+        """Mausrad scrollt eine Einheit."""
         self.command("scroll", -1 if ereignis.delta > 0 else 1, "units")
         return "break"
 
     def _druck(self, ereignis):
+        """Beginnt das Ziehen am Griff, sonst Sprung dorthin."""
         hoehe, oben, dicke = self._masse()
         if oben <= ereignis.y <= oben + dicke:
             self._ziehen = True
@@ -780,6 +828,7 @@ class Rolllbalken:
             self.command("moveto", max(0.0, min(1.0, anteil - (self._letzter - self._erster) / 2)))
 
     def _bewegung(self, ereignis):
+        """Zieht den Griff mit der Maus."""
         if not self._ziehen:
             return
         hoehe = max(1, self.leinwand.winfo_height())
@@ -787,5 +836,6 @@ class Rolllbalken:
         self.command("moveto", max(0.0, min(1.0, oberkante)))
 
     def _ende(self):
+        """Beendet das Ziehen."""
         self._ziehen = False
 

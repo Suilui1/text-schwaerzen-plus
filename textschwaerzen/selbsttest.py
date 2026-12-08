@@ -42,6 +42,7 @@ def _probebild(pfad: Path) -> None:
 
 
 def _dunkelanteil(bild, kaesten) -> float:
+    """Anteil dunkler Bildpunkte in den Kästen — mißt, ob wirklich geschwärzt wurde."""
     gesamt = treffer = 0
     for (x0, y0, x1, y1) in kaesten:
         for x in range(x0, x1, 3):
@@ -61,9 +62,11 @@ def pruefe() -> list[str]:
     befunde = 0
 
     def ok(text: str) -> None:
+        """Vermerkt eine bestandene Prüfung."""
         zeilen.append("ok    " + text)
 
     def fehl(text: str) -> None:
+        """Vermerkt einen Befund und zählt ihn."""
         nonlocal befunde
         befunde += 1
         zeilen.append("FEHL  " + text)
@@ -141,6 +144,7 @@ def bericht_pfad() -> Path:
 
 
 def haupt() -> int:
+    """Führt den Selbsttest aus und gibt die Zeilen aus, sofern eine Konsole vorhanden ist."""
     zeilen = pruefe()
     # Auf Windows läuft das Fensterprogramm OHNE Konsole: sys.stdout ist dort None und
     # print() würde eine Ausnahme auslösen. Deshalb nur ausgeben, wenn es eine Konsole gibt.

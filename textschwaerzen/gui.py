@@ -787,7 +787,9 @@ def sprache_waehlen() -> str:
 
 
 class App:
+    """Das Fenster: Zustand, Oberfläche und die Wege zum Schwärzen."""
     def __init__(self, sprache: str = "de"):
+        """Baut das Hauptfenster: Sprache, Farben, Leisten und die Dateiliste."""
         self.sprache = sprache
         self.t = TEXTE.get(sprache, TEXTE["de"])
         self.wurzel = tk.Tk()
@@ -832,6 +834,7 @@ class App:
         leiste.pack(fill="x", padx=14, pady=(12, 6))
 
         def knopf(eltern, text, befehl, haupt=False, breite=None):
+            """Legt einen runden Knopf rechts in eine Leiste."""
             k = g.RunderKnopf(eltern, text=text, command=befehl, haupt=haupt, breite=breite)
             k.pack(side="right", padx=(8, 0))
             return k
@@ -1010,6 +1013,7 @@ class App:
                         justify="left", wraplength=460)
 
     def _knopf(self, rahmen, text: str, befehl, haupt: bool = False, breite=None):
+        """Legt einen runden Knopf mit der gewohnten Beschriftung an."""
         from . import gestaltung as g
         return g.RunderKnopf(rahmen, text=text, command=befehl, haupt=haupt, breite=breite)
 
@@ -1133,6 +1137,7 @@ class App:
         stand = {"assets": [], "fehler": ""}
 
         def hole_liste():
+            """Holt die Liste der Fassungen in einem eigenen Faden."""
             try:
                 stand["assets"] = update_assets()
             except Exception as fehler:  # noqa: BLE001
@@ -1150,12 +1155,14 @@ class App:
         zustand = {"archiv": None, "ziel": None, "weg": None}
 
         def fortschritt(anteil: float) -> None:
+            """Setzt den Fortschrittsbalken (aus dem Faden sicher über after)."""
             try:
                 fenster.after(0, lambda: balken.configure(value=int(anteil * 100)))
             except Exception:
                 pass
 
         def arbeite():
+            """Läuft im Hintergrund und trägt das Ergebnis in stand ein."""
             import time
             fehlertext = ""
             while not stand["assets"] and not stand["fehler"]:
@@ -1184,6 +1191,7 @@ class App:
                 fehlertext = str(fehler)
 
             def fertig():
+                """Setzt den Balken auf 100 Prozent, wenn die Arbeit durch ist."""
                 try:
                     balken.configure(value=100)
                 except Exception:
@@ -1297,6 +1305,7 @@ class App:
             ergebnis = {"stand": None}
 
             def lauf():
+                """Fragt die Fassungen ab (im Hintergrund)."""
                 try:
                     ergebnis["stand"] = update_abfrage()
                 except Exception:
@@ -1306,6 +1315,7 @@ class App:
 
             def nachsehen(versuche=20):
                 # Fenster kann inzwischen geschlossen sein (nach dem Test oder Beenden).
+                """Prüft, ob die Abfrage fertig ist, und trägt das Ergebnis ein."""
                 try:
                     if not self.wurzel.winfo_exists():
                         return
@@ -1388,6 +1398,7 @@ class App:
             self.update_anspringen()
 
     def groesse_nachziehen(self) -> None:
+        """Vergrößert das Fenster, wenn der Inhalt nicht hineinpaßt."""
         try:
             self.wurzel.update_idletasks()
             breite = max(460, self.wurzel.winfo_reqwidth())
@@ -1400,10 +1411,12 @@ class App:
     # ---------------------------------------------------------------- Ablage
 
     def ablage_text(self) -> str:
+        """Meldet den eingestellten Ablageordner oder bittet, einen zu wählen."""
         ablage = lade_einstellungen().get("ablage")
         return ("Ablage: " + str(ablage)) if ablage else self.t["ablage_original"]
 
     def ablage_waehlen(self) -> None:
+        """Fragt nach dem Ablageordner und merkt ihn in den Einstellungen."""
         ordner = filedialog.askdirectory(title=self.t["k_ablage"])
         if ordner:
             daten = lade_einstellungen()
@@ -1414,6 +1427,7 @@ class App:
     # ---------------------------------------------------------------- Ablauf
 
     def datei_waehlen(self) -> None:
+        """Fragt nach einer Bild- oder PDF-Datei und öffnet sie."""
         datei = filedialog.askopenfilename(
             title=self.t.get("k_datei", "Datei wählen"),
             filetypes=[("Bilder, PDF und Text",
@@ -1425,6 +1439,7 @@ class App:
         self.datei_oeffnen(Path(datei))
 
     def _letzte_datei(self) -> Path:
+        """Pfad der Merkliste mit den zuletzt geöffneten Dateien."""
         ordner = Path.home() / ".config" / "text-schwaerzen"
         ordner.mkdir(parents=True, exist_ok=True)
         return ordner / "letzte.json"
@@ -1462,6 +1477,7 @@ class App:
             pfad = Path(eintrag)
 
             def oeffne(p: Path = pfad) -> None:
+                """Öffnet die Datei aus der Merkliste und schließt das kleine Fenster."""
                 fenster.destroy()
                 self.datei_oeffnen(p)
 
@@ -1618,6 +1634,7 @@ class App:
             messagebox.showerror(self.t.get("k_oeffnen", "Öffnen"), str(fehler))
 
     def oeffne_extern(self, datei: Path) -> None:
+        """Öffnet eine Datei im Standardprogramm des Systems."""
         import subprocess
         import sys
         try:
@@ -1632,6 +1649,7 @@ class App:
             messagebox.showinfo(self.t.get("k_oeffnen", "Öffnen"), str(datei))
 
     def loesche_datei(self, datei: Path, zeile) -> None:
+        """Löscht eine Datei nach Rückfrage."""
         if self.frage_knopf(
                 self.t.get("k_loeschen", "Löschen"),
                 [("ja", self.t.get("k_ja", "Ja")),
@@ -1726,6 +1744,7 @@ class App:
         text.tag_configure("treffer", background="#ffe27a")
 
         def suchen() -> None:
+            """Markiert alle Treffer des Suchbegriffs im Text."""
             text.configure(state="normal")
             text.tag_remove("treffer", "1.0", "end")
             wort = begriff.get()
@@ -1787,6 +1806,7 @@ class App:
             self._klein(rahmen, dateiname, leise=True).pack(anchor="w", pady=(0, 8))
 
         def setze(wert: str) -> None:
+            """Merkt den gewählten Wert und schließt den Dialog."""
             wahl[0] = wert
             fenster.destroy()
 
@@ -1824,6 +1844,7 @@ class App:
         return self.frage_knopf(self.t["was_schwaerzen"], optionen, dateiname)
 
     def frage_worte(self, bildpfad: Path) -> set[str] | None:
+        """Zeigt die erkannten Wörter zum Ankreuzen und gibt die Auswahl zurück."""
         woerter = erkenne_worte(bildpfad)
         zaehler: dict[str, int] = {}
         for wort in woerter:
@@ -1864,6 +1885,7 @@ class App:
         ergebnis: list[set[str] | None] = [None]
 
         def alle(wert: bool) -> None:
+            """Setzt alle Kästchen auf einmal."""
             for var, _ in kaestchen:
                 var.set(wert)
 
@@ -1873,6 +1895,7 @@ class App:
         self._knopf(knoepfe, self.t["k_keine"], lambda: alle(False)).pack(side="left", padx=6)
 
         def uebernehmen() -> None:
+            """Übernimmt die angekreuzten Wörter und schließt den Dialog."""
             gewaehlt = {text for var, text in kaestchen if var.get()}
             ergebnis[0] = gewaehlt or None
             fenster.destroy()
@@ -1883,6 +1906,7 @@ class App:
         return ergebnis[0]
 
     def frage_rahmen(self, bildpfad: Path) -> tuple[int, int, int, int] | None:
+        """Läßt einen Rahmen im Bild ziehen und gibt seine Koordinaten zurück."""
         with Image.open(bildpfad) as bild:
             anzeige = bild.convert("RGB").copy()
         breite, hoehe = anzeige.size
@@ -1905,10 +1929,12 @@ class App:
         rechteck: list[int] = [0]
 
         def starten(event) -> None:
+            """Merkt den Anfangspunkt beim Ziehen."""
             zustand["x"] = event.x
             zustand["y"] = event.y
 
         def ziehen(event) -> None:
+            """Zeichnet den Rahmen während des Ziehens."""
             if "x" not in zustand:
                 return
             if rechteck[0]:
@@ -1922,6 +1948,7 @@ class App:
         ergebnis: list[tuple[int, int, int, int] | None] = [None]
 
         def uebernehmen(_event=None) -> None:
+            """Übernimmt den gezogenen Rahmen und schließt das Fenster."""
             kasten = leinwand.coords(rechteck[0]) if rechteck[0] else None
             if not kasten:
                 ergebnis[0] = None
@@ -1955,6 +1982,7 @@ class App:
                                  "%s\n\n%s" % (quelle.name, fehler))
 
     def verarbeite(self, quelle: Path) -> None:
+        """Führt eine Datei durch den gewählten Weg (Bild oder PDF, Stärke, Wörter)."""
         ist_pdf = quelle.suffix.lower() == ".pdf"
         modus = self.frage_modus(ist_pdf, quelle.name)
         if not modus:
@@ -2002,6 +2030,7 @@ class App:
             messagebox.showinfo(self.t["fertig"], self.berichts_text(ziel, zahlen))
 
     def berichts_text(self, ziel: Path, zahlen: dict) -> str:
+        """Formuliert den Schlußbericht aus den gefundenen Arten."""
         if not zahlen:
             return "nichts Sensibles gefunden\n\n" + str(ziel)
         teile = ", ".join("%s %d" % (regeln.bezeichnung(art, self.sprache), n)
@@ -2010,6 +2039,7 @@ class App:
 
     def zeige_fortschritt(self, quelle: Path, ziel: Path, modus: str,
                           worte: set[str], behalten) -> None:
+        """Zeigt den Fortschritt beim Schwärzen und fragt nach der Stärke."""
         fenster = tk.Toplevel(self.wurzel)
         # Vorher stand hier „Wie stark schwärzen?" — die Frage ist aber längst
         # beantwortet, das Fenster zeigt den Fortschritt.
@@ -2023,11 +2053,13 @@ class App:
         meldungen: queue.Queue = queue.Queue()
 
         def stand(fertig: int, gesamt: int) -> None:
+            """Meldet den Fortschritt aus dem Arbeitsfaden an die Oberfläche."""
             meldungen.put((fertig, gesamt))
 
         ergebnis: dict = {}
 
         def arbeit() -> None:
+            """Schwärzt das PDF im Hintergrund."""
             ergebnis["wert"] = schwaeze_pdf(quelle, ziel, modus, worte, behalten,
                                             sprache="deu", stand=stand)
 
@@ -2035,6 +2067,7 @@ class App:
         faden.start()
 
         def nachsehen() -> None:
+            """Holt Fortschrittsmeldungen ab und zeichnet den Balken."""
             try:
                 while True:
                     fertig, gesamt = meldungen.get_nowait()
@@ -2057,6 +2090,7 @@ class App:
         self.wurzel.wait_window(fenster)
 
     def laufen(self) -> int:
+        """Läuft, bis das Fenster geschlossen wird (mainloop)."""
         self.wurzel.mainloop()
         return 0
 
@@ -2097,6 +2131,7 @@ def _einzelinstanz_sperre():
 
 
 def laufe() -> int:
+    """Startet das Fensterprogramm (nur eine Instanz) und liefert den Rückgabewert."""
     _sperre, schon_da = _einzelinstanz_sperre()
     if schon_da:
         # Ein zweiter Klick soll kein zweites Fenster öffnen, sondern nur sagen, dass

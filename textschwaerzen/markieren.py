@@ -64,6 +64,7 @@ class Form:
 
 
 def _schrift(groesse: int):
+    """Lädt die erste vorhandene Systemschrift für die Beschriftung."""
     for pfad in ("/System/Library/Fonts/Supplemental/Arial.ttf",
                  "/Library/Fonts/Arial.ttf",
                  "C:/Windows/Fonts/arial.ttf",

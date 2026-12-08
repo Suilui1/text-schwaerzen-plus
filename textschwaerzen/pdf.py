@@ -26,6 +26,7 @@ def _fitz():
 
 
 def seitenzahl(pdf: Path) -> int:
+    """Anzahl der Seiten eines PDFs."""
     with _fitz().open(pdf) as dokument:
         return dokument.page_count
 

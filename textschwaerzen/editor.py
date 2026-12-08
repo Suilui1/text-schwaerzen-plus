@@ -39,6 +39,7 @@ def begrenze(form: "Form", breite: int, hoehe: int) -> "Form":
     gespeicherte Form bleibt, wie sie gezogen wurde; gezeichnet wird nur der Teil im Bild.
     """
     def k(x: float, grenze: int) -> int:
+        """Begrenzt einen Wert auf 0 bis zur Grenze (Bildpunkte)."""
         return max(0, min(grenze, int(x)))
 
     return Form(form.art, k(form.x1, breite), k(form.y1, hoehe),
@@ -50,6 +51,7 @@ class Dokument:
     """Bild oder PDF, seitenweise als Bild — plus die Formen je Seite."""
 
     def __init__(self, pfad: Path):
+        """Legt eine Form mit ihren Grenzen an."""
         self.pfad = pfad
         self.ist_pdf = pfad.suffix.lower() == ".pdf"
         self.seiten: list[Image.Image] = []
@@ -76,11 +78,13 @@ class Dokument:
 
 
 class Editor:
+    """Der Bild- und PDF-Editor: Seiten, Formen, Werkzeuge und Auswahl."""
     def __init__(self, pfad: Path, sprache: str = "de"):
         # Die Sprache wird für den Dateinamen gebraucht (-bearbeitet / -edited).
         # Sie fehlte hier (27.11.2026): der Speichern-Knopf warf eine Ausnahme, und im
         # Windows-Paket ohne Konsole blieb „kein Speicherdialog sichtbar" — ohne Meldung,
         # weil stderr ins Leere schreibt.
+        """Lädt das Bild oder PDF und baut das Fenster."""
         self.sprache = sprache
         self.dokument = Dokument(pfad)
         self.seite = 0
@@ -337,6 +341,7 @@ class Editor:
                 pass
 
     def setze_werkzeug(self, wert: str) -> None:
+        """Wählt das Werkzeug und macht sichtbar, welches gilt."""
         self.werkzeug = wert
         self.felder_schalten()
         # Sichtbar machen, welches Werkzeug gilt.
@@ -371,6 +376,7 @@ class Editor:
         self.zeichne()
 
     def zoome(self, faktor: float) -> None:
+        """Vergrößert oder verkleinert die Ansicht um den Faktor."""
         self.zoom = max(0.05, min(5.0, self.zoom * faktor))
         self.zeichne()
 
@@ -428,6 +434,7 @@ class Editor:
         return max(14, min(90, round(10 / self.zoom)))
 
     def starten(self, ereignis) -> None:
+        """Beginnt eine Form oder greift eine vorhandene an der Ecke."""
         x, y = self.bildpunkt(ereignis.x, ereignis.y)
         # GRIFFE nur an der AUSGEWÄHLTEN Form (30.11.2026). Vorher lagen die Griffe ALLER
         # Formen unter dem Zeiger: Julius — „das objekt springt in der grösse wenn der
@@ -458,6 +465,7 @@ class Editor:
         self.start = (x, y)
 
     def ziehen(self, ereignis) -> None:
+        """Zieht die Form oder den Griff mit der Maus."""
         if self.auswahl is not None and self.griff is not None:
             x, y = self.bildpunkt(ereignis.x, ereignis.y)
             form = self.dokument.formen[self.seite][self.auswahl]
@@ -492,6 +500,7 @@ class Editor:
         # damit verschwanden auch die Griffe, und an einem Griff ziehen war praktisch
         # unmöglich („das objekt springt in der grösse"). Jetzt: Auswahl und Griffe
         # bleiben; abgewählt wird mit einem Klick auf freie Fläche.
+        """Beendet das Ziehen; die Auswahl bleibt stehen."""
         if self.griff is not None:
             self.griff = None   # type: ignore[assignment]
             self.zeichne()
@@ -545,12 +554,14 @@ class Editor:
         self.zeichne()
 
     def entferne_auswahl(self, _ereignis=None) -> None:
+        """Löscht die ausgewählte Form."""
         if self.auswahl is not None:
             del self.dokument.formen[self.seite][self.auswahl]
             self.auswahl = None
             self.zeichne()
 
     def rueckgaengig(self) -> None:
+        """Nimmt die letzte Form auf dieser Seite zurück."""
         if self.dokument.formen[self.seite]:
             self.dokument.formen[self.seite].pop()
             # Die Auswahl mit aufheben: sie zeigte auf die entfernte Form. Ohne das
@@ -560,6 +571,7 @@ class Editor:
             self.zeichne()
 
     def leeren(self) -> None:
+        """Löscht alle Formen auf dieser Seite."""
         self.dokument.formen[self.seite].clear()
         self.auswahl = None
         self.zeichne()
@@ -567,6 +579,7 @@ class Editor:
     # ---------------------------------------------------------------- Suche
 
     def suchen(self) -> None:
+        """Markiert alle Treffer des Suchbegriffs im Dokumenttext."""
         begriff = self.suchfeld.get().strip()
         if not begriff:
             return
@@ -623,10 +636,12 @@ class Editor:
         self.leinwand.after_idle(self._zeichne_jetzt)
 
     def _zeichne_jetzt(self) -> None:
+        """Führt das geplante Zeichnen aus."""
         self._zeichnen_geplant = False
         self.zeichne()
 
     def zeichne(self) -> None:
+        """Zeichnet Seite, Formen und Zoom-Anzeige neu."""
         if getattr(self, "zoom_text", None) is not None:
             self.zoom_text.set("%d %%" % round(self.zoom * 100))
         bild = self.dokument.seiten[self.seite]
@@ -704,6 +719,7 @@ class Editor:
         antwort = {"ja": False}
 
         def ja() -> None:
+            """Merkt die Bestätigung und schließt den Dialog."""
             antwort["ja"] = True
             fenster.destroy()
 
@@ -721,6 +737,7 @@ class Editor:
     # ---------------------------------------------------------------- Speichern
 
     def speichern(self) -> None:
+        """Speichert die bearbeitete Fassung neben dem Original."""
         endung = ".pdf" if self.dokument.ist_pdf else ".png"
         # Bei Bildern drei Formate zur Wahl (Julius, 27.11.2026). Bei PDFs bleibt es PDF —
         # eine mehrseitige Markierung als JPEG wäre keine Markierung mehr.
@@ -748,6 +765,7 @@ class Editor:
 
 
 def oeffne(pfad: Path, sprache: str = "de") -> None:
+    """Öffnet den Editor für eine Datei (Bild oder PDF)."""
     Editor(pfad, sprache)
 
 

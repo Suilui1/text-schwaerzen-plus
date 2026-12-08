@@ -90,6 +90,7 @@ FUNKTIONSWOERTER = {
 
 
 def sieht_nach_kleinem_namen_aus(text: str) -> bool:
+    """Prüft, ob ein Ausdruck wie ein Personenname aussieht (keine Ziffern, kein Sonderzeichen)."""
     roh = text.strip()
     if not roh or any(zeichen.isdigit() for zeichen in roh):
         return False
@@ -113,6 +114,7 @@ KLEINER_NAME = re.compile(r"\b[a-zäöüß]{3,}\s+[a-zäöüß]{3,}(?:\s+[a-zä�
 
 
 def enthaelt_kleinen_namen(text: str) -> bool:
+    """Sucht im Text nach Namen, die kein Funktionswort enthalten."""
     for treffer in KLEINER_NAME.finditer(text):
         woerter = treffer.group(0).split()
         if all(w not in FUNKTIONSWOERTER for w in woerter):
@@ -191,4 +193,5 @@ BEZEICHNUNGEN = {
 
 
 def bezeichnung(schluessel: str, sprache: str = "de") -> str:
+    """Name einer Fundart für den Bericht, in der gewählten Sprache."""
     return BEZEICHNUNGEN.get(sprache, BEZEICHNUNGEN["de"]).get(schluessel, schluessel)

@@ -371,6 +371,7 @@ def starte_neu(pfad: str, verzoegerung: float = 1.2) -> bool:
     import threading
 
     def los():
+        """Startet das Programm nach dem Austausch neu — je System mit dem passenden Befehl."""
         try:
             if sys.platform == "darwin":
                 subprocess.Popen(["open", "-a", pfad])

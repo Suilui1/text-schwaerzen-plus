@@ -20,6 +20,7 @@ from PIL import Image
 
 @dataclass
 class Wort:
+    """Ein erkanntes Wort mit seiner Lage im Bild (Ursprung links oben, Bildpunkte)."""
     text: str
     links: int
     oben: int
@@ -29,14 +30,17 @@ class Wort:
 
     @property
     def rechts(self) -> int:
+        """Rechter Rand des Wortes in Bildpunkten."""
         return self.links + self.breite
 
     @property
     def unten(self) -> int:
+        """Unterer Rand des Wortes in Bildpunkten."""
         return self.oben + self.hoehe
 
 
 class TesseractFehlt(RuntimeError):
+    """Die Texterkennung (tesseract) fehlt oder läßt sich nicht starten."""
     pass
 
 
@@ -296,5 +300,6 @@ def erkenne_zeilen(bildpfad: Path | str, sprache: str = "deu") -> list[Wort]:
 
 
 def bildgroesse(bildpfad: Path | str) -> tuple[int, int]:
+    """Breite und Höhe eines Bildes in Bildpunkten."""
     with Image.open(bildpfad) as bild:
         return bild.size

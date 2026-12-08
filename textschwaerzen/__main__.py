@@ -12,10 +12,12 @@ from .pdf import schwaeze_pdf
 
 
 def einstellungen_pfad() -> Path:
+    """Pfad der Einstellungsdatei im Benutzerordner (~/.text-schwaerzen.json)."""
     return Path.home() / ".text-schwaerzen.json"
 
 
 def lade_einstellungen() -> dict:
+    """Liest die Einstellungen; fehlt die Datei oder ist sie kaputt, kommt {}. """
     try:
         return json.loads(einstellungen_pfad().read_text(encoding="utf-8"))
     except Exception:
@@ -23,6 +25,7 @@ def lade_einstellungen() -> dict:
 
 
 def speichere_einstellungen(daten: dict) -> None:
+    """Schreibt die Einstellungen als JSON; Schreibfehler werden still übergangen."""
     try:
         einstellungen_pfad().write_text(json.dumps(daten, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
@@ -55,6 +58,7 @@ BERICHTZIEL: list[str] = []
 
 
 def schreibe_bericht(zeile: str) -> None:
+    """Gibt eine Zeile aus und schreibt sie zusätzlich in die Berichtsdatei."""
     print(zeile)
     if BERICHTZIEL:
         try:
@@ -65,6 +69,7 @@ def schreibe_bericht(zeile: str) -> None:
 
 
 def bericht(ziel: Path, zahlen: dict, sprache: str = "de") -> None:
+    """Schreibt den Schlußbericht: was gefunden und was geschwärzt wurde."""
     if not zahlen:
         schreibe_bericht("  nichts Sensibles gefunden — Datei geschrieben: " + str(ziel))
         return
@@ -103,6 +108,7 @@ def befehlszeile_sicher(argumente: list[str]) -> int:
 
 
 def befehlszeile(argumente: list[str]) -> int:
+    """Führt den Aufruf ohne Fenster aus (Bild, PDF, Ordner) und liefert den Rückgabewert."""
     p = argparse.ArgumentParser(prog="textschwaerzen",
                                 description="Text in Bildern und PDFs schwärzen")
     p.add_argument("--bild", help="Bilddatei")
@@ -209,6 +215,7 @@ def befehlszeile(argumente: list[str]) -> int:
 
 
 def starte_oberflaeche() -> int:
+    """Startet das Fensterprogramm."""
     from .gui import laufe
     return laufe()
 
