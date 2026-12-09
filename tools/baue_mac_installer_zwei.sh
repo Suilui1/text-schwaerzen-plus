@@ -98,6 +98,22 @@ umbenennen() {
 umbenennen "$ARM_ASCII" "$ARM_NAME"
 umbenennen "$INTEL_ASCII" "$INTEL_NAME"
 
+# ALTE APP ENTFERNEN (9.12.2026): Neben den beiden neuen Apps blieb die alte
+# »Text schwärzen Plus.app« (ohne Architektur-Namen) liegen — drei Icons für
+# ein Programm. Sie wandert in den Papierkorb des angemeldeten Nutzers.
+NUTZER_ALT="\$(/usr/bin/stat -f%Su /dev/console 2>/dev/null)"
+PAPIER="\$ZIEL/Users/\$NUTZER_ALT/.Trash"
+for ALT in "\$ZIEL/Applications/Text schwärzen Plus.app" "\$ZIEL/Applications/Text-schwaerzen-Plus.app"; do
+  if [ -d "\$ALT" ]; then
+    /bin/mkdir -p "\$PAPIER" 2>/dev/null
+    if /bin/mv "\$ALT" "\$PAPIER/" 2>/dev/null; then
+      /usr/sbin/chown -R "\$NUTZER_ALT" "\$PAPIER/\$(basename "\$ALT")" 2>/dev/null
+    else
+      /bin/rm -rf "\$ALT" 2>/dev/null
+    fi
+  fi
+done
+
 # Besitz an den angemeldeten Nutzer (2.12.2026): Das Installationsprogramm läuft als root,
 # sonst gehörte die App root:wheel und ließe sich nur mit Paßwort ersetzen.
 NUTZER="\$(/usr/bin/stat -f%Su /dev/console 2>/dev/null)"
