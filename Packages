@@ -1,0 +1,14 @@
+Package: text-schwaerzen-plus
+Version: 2.10.90
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-tk, python3-pil, tesseract-ocr
+Recommends: python3-pymupdf, tesseract-ocr-deu
+Maintainer: Julius Krause <suilui@julius-k.de>
+Description: Text in Bildern, PDFs und Textdateien unkenntlich machen
+ Schwärzt erkannten Text auf dem Gerät, ohne Netz und ohne Konto.
+ PDFs werden seitenweise als Bild neu geschrieben.
+Filename: pool/Text-schwaerzen-Plus-linux.deb
+Size: 400556
+SHA256: c11f71fa2a786def0a9e3409952179d3d928503840c417e26551c2d45c671bc9
