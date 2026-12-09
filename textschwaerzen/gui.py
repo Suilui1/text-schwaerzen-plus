@@ -16,8 +16,9 @@ from tkinter import filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
-from . import namen, regeln
-from .__main__ import lade_einstellungen, speichere_einstellungen, ziel_pfad
+from . import einstellungen, namen, regeln
+from .einstellungen import (lade_einstellungen, speichere_einstellungen,
+                           ziel_pfad)
 from .erkennung import erkenne_worte
 from .masken import schwaeze_datei
 from .pdf import schwaeze_pdf
@@ -784,6 +785,9 @@ def sprache_waehlen() -> str:
             if text.startswith(anf):
                 return sprache
     return "en"
+
+
+einstellungen.setze_sprachquelle(sprache_waehlen)
 
 
 class App:

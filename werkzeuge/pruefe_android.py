@@ -94,13 +94,24 @@ def finde_genau(elemente: list[dict], name: str) -> dict | None:
 
 
 def leiste_rollen(richtung: str = "links") -> None:
-    """Rollt die waagerechte Werkzeugleiste (y ≈ 190).
+    """Rollt die waagerechte Werkzeugleiste.
 
     Anlaß 1.12.2026: »Stempel« und »Verwischen« liegen rechts außerhalb des Bildschirms —
     ohne Rollen findet sie kein Test und kein Nutzer ohne Wischen.
+    NACHTRAG 9.12.2026: Die Höhe stand fest auf 190. Auf Julius' Handy (Samsung,
+    1080×2280) liegt die Leiste bei y≈233 — der Wisch ging darüber hinweg, die
+    Leiste rollte nicht, und der Test meldete »Stempel nicht erreichbar«, obwohl
+    das Werkzeug da ist. Die Höhe kommt jetzt aus der Lage eines SICHTBAREN
+    Werkzeugs; 190 bleibt nur der Rückfall.
     """
+    y = "190"
+    for name in ("Schwärzen", "Markieren", "Pfeil", "Text"):
+        treffer = finde(ui(), name)
+        if treffer is not None and treffer.get("y"):
+            y = str(treffer["y"])
+            break
     von, bis = ("900", "150") if richtung == "links" else ("150", "900")
-    adb("shell", "input", "swipe", von, "190", bis, "190", "300")
+    adb("shell", "input", "swipe", von, y, bis, y, "300")
     time.sleep(0.8)
 
 
@@ -330,6 +341,25 @@ class Pruefung:
         schuss("06-ergebnisse")
         zurueck()
 
+    def _a4_anlegen(self) -> None:
+        """Legt eine A4-Seite mit Text als /sdcard/Download/a4.pdf ab."""
+        from PIL import Image, ImageDraw
+        ziel = Path("/tmp/a4.pdf")
+        bild = Image.new("RGB", (1240, 1754), "white")     # A4 bei 150 dpi
+        zeichner = ImageDraw.Draw(bild)
+        for i, zeile in enumerate((
+                "Beispiel Handel GmbH",
+                "Ansprechpartner: Erika Mustermann",
+                "Musterweg 1, 12345 Musterstadt",
+                "Telefon 0123 456789",
+                "Ihr Login-Code: 186734")):
+            zeichner.text((90, 120 + i * 70), zeile, fill="black")
+        bild.save(ziel, "PDF", resolution=150.0)
+        adb("push", str(ziel), "/sdcard/Download/a4.pdf", warten=False)
+        adb("shell", "am", "broadcast", "-a",
+            "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
+            "-d", "file:///sdcard/Download/a4.pdf", warten=False)
+
     def pdf_weg(self) -> None:
         self.heim()
         print("\n7) PDF schwärzen")
@@ -351,6 +381,14 @@ class Pruefung:
             tippe(finde(ui(), "Downloads"))
             time.sleep(2)
         pdf = finde_genau(ui(), "a4.pdf")
+        if pdf is None:
+            # SELBST MITBRINGEN (9.12.2026): Der Test erwartete ein »a4.pdf« in
+            # Downloads, das niemand dorthin legt. Auf Julius' Handy lag keines,
+            # also meldete er »PDF nicht gefunden« — ein Befund über den Test, nicht
+            # über die App. Jetzt wird eine A4-Seite mit Text erzeugt und abgelegt.
+            self._a4_anlegen()
+            time.sleep(1.5)
+            pdf = finde_genau(ui(), "a4.pdf")
         if pdf is None:
             self.pruefe(False, "PDF in Downloads gefunden")
             return
@@ -397,7 +435,10 @@ class Pruefung:
         text = " ".join(e["text"] for e in elemente)
         self.pruefe("Fertig" in text, "Editor ist offen")
         schuss("08-editor")
-        for werkzeug in ("Farbe", "Schwärzen", "Markieren", "Pfeil", "Text"):
+        # »Farbe« ist KEIN Werkzeug der Leiste (9.12.2026 am Gerät nachgezählt): Die
+        # Farbe wird im Dialog jedes Werkzeugs gewählt. Der Test verlangte sie auf der
+        # Leiste und meldete deshalb einen Fehler, den es nicht gab.
+        for werkzeug in ("Schwärzen", "Markieren", "Pfeil", "Text"):
             self.pruefe(finde(elemente, werkzeug) is not None,
                         "Werkzeug »%s« vorhanden" % werkzeug)
         # Markieren: Rot wählen und ziehen
@@ -408,6 +449,8 @@ class Pruefung:
         time.sleep(1.5)
         dialog = ui()
         farbe_label = finde(dialog, "Farbe")
+        self.pruefe(farbe_label is not None,
+                    "Werkzeug-Dialog läßt die Farbe wählen")
         if farbe_label:
             # Farbknöpfe liegen rund 66 Punkte unter der Überschrift
             adb("shell", "input", "tap", "250", str(farbe_label["y"] + 66))
@@ -576,10 +619,17 @@ class Pruefung:
         # FERTIG: Ergebnis wird geschrieben und gemeldet
         tippe(finde(ui(), "Fertig"))
         time.sleep(8)
+        # ZWEI WEGE (9.12.2026): Die Meldung ist auf Android ein Toast — der steht
+        # NICHT im Bedienbaum, deshalb meldete der Test »Fertig meldet kein Ergebnis«,
+        # obwohl die Datei geschrieben war. Jetzt zählt zuerst die DATEI, dann der Text.
+        dateien = adb("shell", "ls", "/sdcard/Download") or ""
+        geschrieben = [z for z in dateien.splitlines() if "bearbeitet" in z.lower()]
         meldung = ui()
         text = " ".join(e["text"] for e in meldung)
-        self.pruefe("gespeichert" in text.lower() or "gesichert" in text.lower()
-                    or "geschw" in text.lower(), "»Fertig« meldet ein Ergebnis", text[:70])
+        self.pruefe(bool(geschrieben) or "gespeichert" in text.lower()
+                    or "gesichert" in text.lower() or "geschw" in text.lower(),
+                    "»Fertig« schreibt ein Ergebnis",
+                    (geschrieben[0] if geschrieben else text[:70]))
         schuss("15-fertig")
         zurueck()
         zurueck()
@@ -630,7 +680,11 @@ class Pruefung:
                            "语言", "言語")):
             return False
         time.sleep(1.5)
-        gewaehlt = tippe(finde(ui(), name))
+        # GENAU den Namen treffen (9.12.2026): Die Teilstringsuche fand zuerst die
+        # ZEILE »Sprache: Deutsch« statt des Eintrags in der Auswahlliste — der Tipp
+        # öffnete nur wieder die Liste, die Sprache blieb stehen, und der Test
+        # meldete »Sprache nicht einstellbar«. Sein Telefon zeigte alle acht Namen.
+        gewaehlt = tippe(finde_genau(ui(), name) or finde(ui(), name))
         time.sleep(2.5)
         if gewaehlt:
             dialog_zu()

@@ -2,59 +2,13 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 from . import namen, regeln
+from .einstellungen import oberflaechen_sprache, ziel_pfad
 from .masken import schwaeze_datei
 from .pdf import schwaeze_pdf
-
-
-def einstellungen_pfad() -> Path:
-    """Pfad der Einstellungsdatei im Benutzerordner (~/.text-schwaerzen.json)."""
-    return Path.home() / ".text-schwaerzen.json"
-
-
-def lade_einstellungen() -> dict:
-    """Liest die Einstellungen; fehlt die Datei oder ist sie kaputt, kommt {}. """
-    try:
-        return json.loads(einstellungen_pfad().read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-
-
-def speichere_einstellungen(daten: dict) -> None:
-    """Schreibt die Einstellungen als JSON; Schreibfehler werden still übergangen."""
-    try:
-        einstellungen_pfad().write_text(json.dumps(daten, ensure_ascii=False, indent=1),
-                                        encoding="utf-8")
-    except Exception:
-        pass
-
-
-def oberflaechen_sprache() -> str:
-    """Deutsch oder Englisch — für Namen wie „-bearbeitet" / „-edited".
-
-    Nicht zu verwechseln mit `--sprache` (Tesseract, „deu"/„eng").
-    """
-    from .gui import sprache_waehlen
-    return sprache_waehlen()
-
-
-def ziel_pfad(quelle: Path, endung: str | None = None) -> Path:
-    """Ergebnis neben dem Original oder im gewählten Ablageordner."""
-    endung = endung or ("pdf" if quelle.suffix.lower() == ".pdf" else "png")
-    name = quelle.stem + namen.zusatz(oberflaechen_sprache()) + "." + endung
-    ablage = lade_einstellungen().get("ablage")
-    if ablage:
-        ordner = Path(ablage)
-        if ordner.is_dir():
-            return ordner / name
-    return quelle.with_name(name)
-
-
-BERICHTZIEL: list[str] = []
 
 
 def schreibe_bericht(zeile: str) -> None:
