@@ -8,17 +8,16 @@ from __future__ import annotations
 import json
 import queue
 import ssl
-import urllib.request
 import threading
 import tkinter as tk
+import urllib.request
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 from PIL import Image, ImageTk
 
 from . import einstellungen, namen, regeln
-from .einstellungen import (lade_einstellungen, speichere_einstellungen,
-                           ziel_pfad)
+from .einstellungen import lade_einstellungen, speichere_einstellungen, ziel_pfad
 from .erkennung import erkenne_worte
 from .masken import schwaeze_datei
 from .pdf import schwaeze_pdf
@@ -1027,7 +1026,7 @@ class App:
         from .selbsttest import pruefe
         try:
             zeilen = pruefe()
-        except Exception as fehler:  # noqa: BLE001 — ein Selbsttest darf nie abstürzen
+        except Exception as fehler:
             zeilen = ["FEHL  Selbsttest nicht ausführbar: %s" % fehler]
         fenster, rahmen = self._dialog(self.t.get("k_selbsttest", "Selbsttest…"))
         tk.Label(rahmen, text="\n".join(zeilen), bg=g.FARBE_HINTERGRUND,
@@ -1144,7 +1143,7 @@ class App:
             """Holt die Liste der Fassungen in einem eigenen Faden."""
             try:
                 stand["assets"] = update_assets()
-            except Exception as fehler:  # noqa: BLE001
+            except Exception as fehler:
                 stand["fehler"] = "%s: %s" % (type(fehler).__name__, fehler)
 
         threading.Thread(target=hole_liste, daemon=True).start()
@@ -1191,7 +1190,7 @@ class App:
                     except OSError:
                         pass
                     zustand["ziel"] = ziel
-            except Exception as fehler:  # noqa: BLE001
+            except Exception as fehler:
                 fehlertext = str(fehler)
 
             def fertig():
@@ -1713,8 +1712,9 @@ class App:
 
     def text_ansehen(self, dateiname: str) -> None:
         """Textdatei in einem eigenen Fenster zeigen und darin suchen."""
-        from . import gestaltung as g
         from pathlib import Path as _Pfad
+
+        from . import gestaltung as g
         pfad = _Pfad(dateiname)
         if not pfad.is_file():
             messagebox.showerror("Ansehen", "Datei nicht gefunden: " + str(pfad),

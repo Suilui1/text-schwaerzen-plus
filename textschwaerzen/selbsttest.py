@@ -117,7 +117,7 @@ def pruefe() -> list[str]:
                               ", ".join("%s %d" % (k, v) for k, v in sorted(zahlen.items())) or "keine"))
                     else:
                         fehl("Schwärzen hat nichts geschwärzt (%.0f %% dunkel)" % (nachher * 100))
-            except Exception as fehler:  # noqa: BLE001 — der Selbsttest darf nie abstürzen
+            except Exception as fehler:
                 fehl("Schwärzen scheiterte: %s" % fehler)
 
     # Abhängigkeiten, die im Paket fehlen könnten

@@ -10,6 +10,10 @@ from .einstellungen import oberflaechen_sprache, ziel_pfad
 from .masken import schwaeze_datei
 from .pdf import schwaeze_pdf
 
+# Zieldateien für Berichte (--bericht). Beim Umbau am 9.12.2026 ging diese
+# Zeile verloren — jeder Bericht wäre mit NameError abgestürzt.
+BERICHTZIEL: list[str] = []
+
 
 def schreibe_bericht(zeile: str) -> None:
     """Gibt eine Zeile aus und schreibt sie zusätzlich in die Berichtsdatei."""
@@ -56,7 +60,7 @@ def befehlszeile_sicher(argumente: list[str]) -> int:
     except (PermissionError, IsADirectoryError) as fehler:
         _melde("%s: %s" % (type(fehler).__name__, fehler))
         return 2
-    except Exception as fehler:  # noqa: BLE001 — jede Ursache soll lesbar werden
+    except Exception as fehler:  # jede Ursache soll lesbar werden
         _melde("%s: %s" % (type(fehler).__name__, fehler))
         return 2
 

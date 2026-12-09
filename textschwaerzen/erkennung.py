@@ -7,10 +7,10 @@ Fußgänger, süß, natürlich …) und liefert über die TSV-Ausgabe die Lage j
 """
 from __future__ import annotations
 
-import os
-import shutil
 import json
+import os
 import platform
+import shutil
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -166,10 +166,10 @@ def _erkenne_mit_vision(helfer: str, bildpfad: Path) -> list[Wort]:
         w = float(daten.get("w", 0)); h = float(daten.get("h", 0))
         woerter.append(Wort(
             text=text,
-            links=int(round(x * breite)),
-            oben=int(round((1.0 - y - h) * hoehe)),
-            breite=max(1, int(round(w * breite))),
-            hoehe=max(1, int(round(h * hoehe))),
+            links=round(x * breite),
+            oben=round((1.0 - y - h) * hoehe),
+            breite=max(1, round(w * breite)),
+            hoehe=max(1, round(h * hoehe)),
             sicherheit=1.0,
         ))
     return woerter

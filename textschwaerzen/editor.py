@@ -31,7 +31,7 @@ ANZEIGE = {"kasten": "#000000", "markieren": "#ffeb00", "unterstreichen": "#0000
 SKALIERUNG = 2.0
 
 
-def begrenze(form: "Form", breite: int, hoehe: int) -> "Form":
+def begrenze(form: Form, breite: int, hoehe: int) -> Form:
     """Schneidet eine Markierung am Bildrand ab — nur für Anzeige und Ergebnis.
 
     Anlaß 30.11.2026: Julius konnte unter Windows einen Pfeil »weit ausserhalb des
