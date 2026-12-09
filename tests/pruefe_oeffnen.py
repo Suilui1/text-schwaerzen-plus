@@ -38,13 +38,13 @@ def pruefe(ok: bool, was: str) -> bool:
 
 
 def main() -> int:
-    from textschwaerzen import __main__ as haupt
     from textschwaerzen import gui
 
     with tempfile.TemporaryDirectory() as ordner:
         echt = Path(ordner) / "e.json"
-        haupt.einstellungen_pfad = lambda: echt
-        gui.einstellungen_pfad = lambda: echt
+        # Nach dem Umbau vom 9.12.2026 liegt der Pfad im eigenen Modul.
+        from textschwaerzen import einstellungen
+        einstellungen.einstellungen_pfad = lambda: echt
 
         print("Symbolpfad")
         pfad = gui.App.symbol_pfad()

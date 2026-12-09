@@ -79,14 +79,14 @@ def fertig_zeichnen(fenster, runden: int = 8) -> None:
             return
 
 def main() -> int:
-    from textschwaerzen import __main__ as haupt
     from textschwaerzen import gui
 
     with tempfile.TemporaryDirectory() as ordner:
         # Einstellungsdatei umlenken, damit die echte unangetastet bleibt.
         echt = Path(ordner) / "einstellungen.json"
-        haupt.einstellungen_pfad = lambda: echt
-        gui.einstellungen_pfad = lambda: echt
+        # Nach dem Umbau vom 9.12.2026 liegt der Pfad im eigenen Modul.
+        from textschwaerzen import einstellungen
+        einstellungen.einstellungen_pfad = lambda: echt
 
         print("Sprachtnfeln")
         pruefe(set(gui.TEXTE) == set(gui.SPRACHNAMEN), "acht Sprachen, gleiche Namen")
