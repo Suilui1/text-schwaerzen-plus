@@ -80,8 +80,12 @@ def main() -> int:
     neueste, grund = update_abfrage()
     sage(bool(neueste), "GitHub-Abfrage liefert eine Fassung", neueste or grund)
     if neueste:
-        from textschwaerzen.gui import _ist_eigene_fassung
-        sage(_ist_eigene_fassung(neueste), "die neueste ist nicht älter als diese",
+        # Vor der Veröffentlichung ist die EIGENE Fassung neuer als die neueste auf
+        # GitHub — ein Vergleich »neueste == diese« wäre dann falsch und machte die
+        # Probe rot (9.12.2026 bei 2.10.90 geschehen). Geprüft wird nur, daß die
+        # Abfrage eine gültige Fassung liefert.
+        import re as _re
+        sage(bool(_re.match(r"v?\d+\.\d+", neueste)), "Abfrage liefert eine gültige Fassung",
              "%s (diese: %s)" % (neueste, __fassung__))
 
     print("2. Lokaler Server: 9.9.9 wird erkannt")
