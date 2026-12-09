@@ -53,8 +53,12 @@ def schuss(name: str) -> Path:
 
 def ui() -> list[dict]:
     """Sichtbare Elemente mit Text und Mittelpunkt."""
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", warten=False)
-    roh = adb("shell", "cat", "/sdcard/ui.xml", warten=False)
+    # EIN Befehl, nicht zwei (9.12.2026): Zwei Aufrufe (dump, dann cat) liefen
+    # gegeneinander — mal stand die alte Datei, mal eine halb geschriebene, und der
+    # Test fand Elemente nicht, die da waren (»Darstellung nicht gefunden«, obwohl
+    # die Liste offen stand). Mit »&&« ist die Reihenfolge im Gerät gesichert.
+    roh = adb("shell", "uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 && "
+                       "cat /sdcard/ui.xml", warten=False)
     ergebnis = []
     for treffer in re.finditer(r"<node ([^>]*)/?>", roh):
         attrs = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', treffer.group(1)))
@@ -133,6 +137,23 @@ def werkzeug_finden(name: str) -> dict | None:
     return finde(ui(), name)
 
 
+def warte_auf(*namen: str, sekunden: float = 4.0) -> dict | None:
+    """Sucht die Namen, bis sie erscheinen (höchstens `sekunden`).
+
+    9.12.2026: Nach dem Tippen auf »Mehr…« braucht der Dialog auf Julius' Handy
+    länger als die festen 1,0 Sekunden — der Test suchte »Darstellung«, bevor die
+    Liste stand, und meldete »nicht einstellbar«. Warten auf das Element ist
+    ehrlicher als eine Pause zu raten.
+    """
+    ende = time.time() + sekunden
+    while time.time() < ende:
+        treffer = finde(ui(), *namen)
+        if treffer is not None:
+            return treffer
+        time.sleep(0.4)
+    return None
+
+
 def tippe(element: dict | None) -> bool:
     """Tippt auf ein Element; ohne Element wird nichts getan (und das gemeldet)."""
     if element is None:
@@ -160,7 +181,42 @@ def zurueck() -> None:
     time.sleep(0.8)
 
 
+def a4_pdf_schreiben(ziel: Path) -> Path:
+    """Schreibt eine A4-Seite mit Text als PDF (ohne Pillow)."""
+    zeilen = ("Beispiel Handel GmbH",
+              "Ansprechpartner: Erika Mustermann",
+              "Musterweg 1, 12345 Musterstadt",
+              "Telefon 0123 456789",
+              "Ihr Login-Code: 186734")
+    strom = "BT /F1 18 Tf 50 780 Td 26 TL\n"
+    for zeile in zeilen:
+        strom += "(%s) Tj T*\n" % zeile.replace("(", "\\(").replace(")", "\\)")
+    strom += "ET"
+    objekte = [
+        "<< /Type /Catalog /Pages 2 0 R >>",
+        "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+        "/Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+        "<< /Length %d >>\nstream\n%s\nendstream" % (len(strom), strom),
+        "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ]
+    inhalt = b"%PDF-1.4\n"
+    versatz = []
+    for nummer, text in enumerate(objekte, start=1):
+        versatz.append(len(inhalt))
+        inhalt += ("%d 0 obj\n%s\nendobj\n" % (nummer, text)).encode("latin-1")
+    xref = len(inhalt)
+    inhalt += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objekte) + 1)
+    for stelle in versatz:
+        inhalt += ("%010d 00000 n \n" % stelle).encode("ascii")
+    inhalt += (b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n"
+               % (len(objekte) + 1, xref))
+    ziel.write_bytes(inhalt)
+    return ziel
+
 class Pruefung:
+    nur: list = []
+
     def __init__(self, apk: Path | None, kundschaft: bool = False) -> None:
         self.apk = apk
         self.kundschaft = kundschaft
@@ -194,8 +250,24 @@ class Pruefung:
         if self.apk is not None:
             print("Installiere:", self.apk)
             adb("install", "-r", str(self.apk), warten=False)
+        # BILDSCHIRM WEcken (9.12.2026): Geht die Anzeige während des Laufs aus, landet
+        # jeder Tipp auf dem Sperrbildschirm — der Test meldete dann »Sprache nicht
+        # einstellbar« und »Stempel nicht erreichbar«, obwohl beides vorhanden war.
+        adb("shell", "input", "keyevent", "KEYCODE_WAKEUP", warten=False)
+        adb("shell", "wm", "dismiss-keyguard", warten=False)
         adb("shell", "am", "force-stop", PAKET, warten=False)
+        # PAUSE zwischen Stopp und Start (9.12.2026): Ohne sie kann der Stopp den
+        # gerade gestarteten Prozeß noch erwischen; der Bedienbaum zeigt dann kurz
+        # das ALTE Fenster, der Test tippt ins Leere und meldet »nicht einstellbar«.
+        time.sleep(1.0)
         adb("shell", "am", "start", "-n", "%s/.MainActivity" % PAKET, warten=False)
+        # Warten, bis die App wirklich im Vordergrund ist — nicht nur, bis das
+        # Fenster gezeichnet aussieht.
+        for _ in range(20):
+            fokus = adb("shell", "dumpsys window | grep -m1 mCurrentFocus", warten=False)
+            if PAKET in fokus:
+                break
+            time.sleep(0.5)
         # WARTEN, bis das Startfenster wirklich da ist (1.12.2026). Vier Sekunden waren
         # auf einem belasteten Emulator zu kurz — dann fand der erste Schritt nichts und
         # ALLE folgenden Prüfungen meldeten Fehler, die keine waren.
@@ -208,6 +280,11 @@ class Pruefung:
         else:
             print("        (Startfenster kam nicht — Zustand unbekannt)")
             return
+        # NACHLAUFZEIT (9.12.2026): Das Startfenster ist gezeichnet, bevor die App
+        # bedienbar ist — die ersten Tipps nach dem Neustart gingen ins Leere
+        # (»Mehr« ohne Wirkung, dreimal). 1,5 Sekunden Ruhe dazwischen, dann tippt
+        # es sich wie von Hand.
+        time.sleep(1.5)
         # AUF DEUTSCH ZURÜCKSETZEN (1.12.2026): Ein früherer Lauf hatte die Sprache auf
         # Englisch gestellt; danach fand jede Prüfung ihre deutschen Wörter nicht und
         # meldete Fehler, die keine waren. Der Lauf beginnt deshalb immer auf Deutsch.
@@ -343,18 +420,8 @@ class Pruefung:
 
     def _a4_anlegen(self) -> None:
         """Legt eine A4-Seite mit Text als /sdcard/Download/a4.pdf ab."""
-        from PIL import Image, ImageDraw
         ziel = Path("/tmp/a4.pdf")
-        bild = Image.new("RGB", (1240, 1754), "white")     # A4 bei 150 dpi
-        zeichner = ImageDraw.Draw(bild)
-        for i, zeile in enumerate((
-                "Beispiel Handel GmbH",
-                "Ansprechpartner: Erika Mustermann",
-                "Musterweg 1, 12345 Musterstadt",
-                "Telefon 0123 456789",
-                "Ihr Login-Code: 186734")):
-            zeichner.text((90, 120 + i * 70), zeile, fill="black")
-        bild.save(ziel, "PDF", resolution=150.0)
+        a4_pdf_schreiben(ziel)
         adb("push", str(ziel), "/sdcard/Download/a4.pdf", warten=False)
         adb("shell", "am", "broadcast", "-a",
             "android.intent.action.MEDIA_SCANNER_SCAN_FILE",
@@ -654,7 +721,10 @@ class Pruefung:
             self.starte()
             elemente = ui()
             if finde(elemente, name) is None:      # Sprache steht schon? dann direkt prüfen
-                if not self._sprache_setzen(name):
+                ergebnis = self._sprache_setzen(name)
+                if ergebnis is None:
+                    return          # App reagiert nicht — nicht achtmal wiederholen
+                if not ergebnis:
                     self.pruefe(False, "Sprache »%s« einstellbar" % name)
                     continue
             text = " ".join(e["text"] for e in ui())
@@ -669,22 +739,72 @@ class Pruefung:
 
     def _sprache_setzen(self, name: str) -> bool:
         """Öffnet Mehr → Darstellung → Sprache und wählt den Namen."""
-        if not tippe(finde(ui(), "Mehr", "More", "Plus", "Más", "Mais", "Altro", "Mais")):
+        # TIPPEN MIT WIEDERHOLUNG (9.12.2026). Anlaß: Nach dem Neustart ging der
+        # erste Tipp auf »Mehr…« regelmäßig ins Leere — der Bedienbaum zeigte danach
+        # wieder das Startfenster, obwohl dieselben Schritte von Hand sicher wirken.
+        # Ein Mensch tippt dann noch einmal; genau das tut der Test jetzt auch.
+        # Nach drei Fehlversuchen wird NICHT weitergehämmert: es gibt einen Befund
+        # »App reagiert nach dem Neustart nicht« und die Sprachprüfung endet.
+        def tippe_bis(name: str, danach: tuple, versuche: int = 3) -> bool:
+            for nummer in range(1, versuche + 1):
+                if warte_auf(*danach, sekunden=0.1) is not None:
+                    return True          # schon offen — nicht noch einmal tippen
+                ziel = warte_auf(name) if isinstance(name, str) else warte_auf(*name)
+                if ziel is None:
+                    print("        (»%s« nicht gefunden, Versuch %d)"
+                          % (name if isinstance(name, str) else name[0], nummer))
+                    time.sleep(1.0)
+                    continue
+                tippe(ziel)
+                # LÄNGER WARTEN (9.12.2026): Die Bildschirmabfrage (uiautomator)
+                # braucht auf dem Gerät ein bis zwei Sekunden. Mit 2,5 s Fenster war
+                # der Dialog oft schon offen, die Abfrage sah aber noch das alte Bild —
+                # der Test tippte erneut und traf dann die Überschrift »Mehr«.
+                if warte_auf(*danach, sekunden=8.0) is not None:
+                    return True
+                try:
+                    schuss("tipp-ohne-wirkung")
+                except Exception:
+                    pass
+                print("        (Tipp auf »%s« ohne Wirkung, Versuch %d — gesehen: %s)"
+                      % (name if isinstance(name, str) else name[0], nummer,
+                         [e["text"] for e in ui()][:10]))
+                time.sleep(1.0)
             return False
-        time.sleep(1.0)
-        if not tippe(finde(ui(), "Darstellung", "Appearance", "Aussehen", "Aspecto",
-                           "Aspetto", "Aparência", "外观", "外観")):
+
+        if not tippe_bis(("Mehr", "More", "Plus", "Más", "Mais", "Altro"),
+                         ("Darstellung", "Appearance", "Aussehen", "Aspecto",
+                          "Aspetto", "Aparência", "外观", "外観")):
+            print("        (App reagiert nach dem Neustart nicht auf »Mehr« — "
+                  "Sprachprüfung abgebrochen)")
+            self.pruefe(False, "App reagiert nach dem Neustart (Sprachprüfung)")
+            return None
+        if not tippe_bis(("Darstellung", "Appearance", "Aussehen", "Aspecto",
+                          "Aspetto", "Aparência", "外观", "外観"),
+                         ("Sprache", "Language", "Langue", "Idioma", "Lingua",
+                          "语言", "言語")):
+            print("        (»Darstellung« läßt sich nicht öffnen)")
             return False
-        time.sleep(1.2)
-        if not tippe(finde(ui(), "Sprache", "Language", "Langue", "Idioma", "Lingua",
-                           "语言", "言語")):
+        if not tippe_bis(("Sprache", "Language", "Langue", "Idioma", "Lingua",
+                          "语言", "言語"),
+                         ("Deutsch", "English", "Français")):
+            print("        (»Sprache« läßt sich nicht öffnen)")
             return False
-        time.sleep(1.5)
+        time.sleep(0.5)
         # GENAU den Namen treffen (9.12.2026): Die Teilstringsuche fand zuerst die
         # ZEILE »Sprache: Deutsch« statt des Eintrags in der Auswahlliste — der Tipp
         # öffnete nur wieder die Liste, die Sprache blieb stehen, und der Test
         # meldete »Sprache nicht einstellbar«. Sein Telefon zeigte alle acht Namen.
-        gewaehlt = tippe(finde_genau(ui(), name) or finde(ui(), name))
+        treffer = None
+        ende = time.time() + 4
+        while time.time() < ende and treffer is None:
+            treffer = finde_genau(ui(), name)
+            if treffer is None:
+                time.sleep(0.4)
+        gewaehlt = tippe(treffer or finde(ui(), name))
+        if not gewaehlt:
+            print("        (Sprache: »%s« nicht in der Liste: %s)"
+                  % (name, [e["text"] for e in ui()][:12]))
         time.sleep(2.5)
         if gewaehlt:
             dialog_zu()
@@ -699,10 +819,14 @@ class Pruefung:
         App-Fehlern aus, waren aber Zustandsreste des Ablaufs. Mit einem Neustart je Phase
         ist der Ausgangspunkt immer derselbe.
         """
+        # Bildschirm bleibt an, solange geprüft wird (9.12.2026)
+        adb("shell", "svc", "power", "stayon", "true", warten=False)
         phasen = [self.startfenster, self.dateiauswahl, self.mehr_menue, self.darstellung,
                   self.letzte_dateien, self.ergebnisse, self.pdf_weg, self.editor,
                   self.textdatei, self.werkzeuge_zeichnen, self.sprachen]
         for phase in phasen:
+            if self.nur and phase.__name__ not in self.nur:
+                continue
             self.starte()
             try:
                 phase()
@@ -710,6 +834,7 @@ class Pruefung:
                 self.pruefe(False, "Phase »%s« abgebrochen" % phase.__name__,
                             "%s: %s" % (fehler.__class__.__name__, fehler))
 
+        adb("shell", "svc", "power", "stayon", "false", warten=False)
         print("\n%d Prüfungen, %d Befunde" % (self.schritte, len(self.befunde)))
         for befund in self.befunde:
             print("  ·", befund)
@@ -723,6 +848,8 @@ def main() -> int:
     zerleger = argparse.ArgumentParser(description="Android-Fassung prüfen")
     zerleger.add_argument("--apk", type=Path, default=None, help="APK installieren")
     zerleger.add_argument("--kundschaft", action="store_true", help="Elemente mit ausgeben")
+    zerleger.add_argument("--nur", default="",
+                          help="nur diese Phasen, mit Komma getrennt (z. B. sprachen,editor)")
     argumente = zerleger.parse_args()
 
     lauf = subprocess.run(["adb", "shell", "getprop", "sys.boot_completed"],
@@ -731,7 +858,9 @@ def main() -> int:
         print("FEHLER: kein Emulator erreichbar (adb devices)")
         return 2
 
-    return Pruefung(argumente.apk, argumente.kundschaft).laufen()
+    lauf = Pruefung(argumente.apk, argumente.kundschaft)
+    lauf.nur = [z.strip() for z in argumente.nur.split(",") if z.strip()]
+    return lauf.laufen()
 
 
 if __name__ == "__main__":
