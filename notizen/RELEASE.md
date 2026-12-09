@@ -1,15 +1,15 @@
-# Text schwärzen Plus 2.10.88
+# Text schwärzen Plus 2.10.89 — vollständig dokumentiert
 
-## Aufgeräumt, nichts Neues
+Diese Fassung ändert nichts an der Bedienung. Sie macht den Quelltext
+vollständig lesbar und räumt auf:
 
-Diese Fassung bringt das Programm auf denselben Stand wie 2.10.87 — nur sauberer:
+- **Alle fehlenden Docstrings ergänzt** — jede Funktion und jede Klasse trägt
+  jetzt eine kurze Beschreibung.
+- **Zyklische Importe gelöst:** Die Einstellungen liegen in einem eigenen
+  Modul. Das Programm startet dadurch in einer klaren Reihenfolge.
+- **Eine beim Umbau verlorene Zeile wiederhergestellt:** Berichte werden wieder
+  in die gewünschte Datei geschrieben.
+- **Dreizehn Stilbefunde im Programm behoben** (unbenutzte Importe,
+  überflüssige Umwandlungen).
 
-- **Fünfzehn Stilbefunde der Code-Analyse behoben:** unbenutzte Importe und Variablen,
-  doppelt eingebundene Module, ein unnötiges Lambda, eine Rückgabe mit wechselnder
-  Länge und eine mißverständliche Schreibweise in der Android-App.
-- **Achtundfünfzig bewußt stille Ausnahmen wurden einzeln angesehen** und mit
-  Begründung als gewollt abgewiesen. Dort wird zum Beispiel geprüft, ob ein
-  Fenster eine Farbe hat, oder ein Prozess beim Aufräumen beendet — ein Fehler
-  hat dort keine Folge, und lautes Melden wäre nur Lärm.
-- **Vier zyklische Importe bleiben offen.** Sie funktionieren, sind aber ein
-  Umbau für einen eigenen Tag — nicht für eine Aufräumfassung.
+Wenn Sie 2.10.88 installiert haben, müssen Sie nicht aktualisieren.
