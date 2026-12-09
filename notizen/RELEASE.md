@@ -1,15 +1,9 @@
-# Text schwärzen Plus 2.10.89 — vollständig dokumentiert
+# Text schwärzen Plus 2.10.90 — saubere Installation
 
-Diese Fassung ändert nichts an der Bedienung. Sie macht den Quelltext
-vollständig lesbar und räumt auf:
+Diese Fassung ändert nichts an der Bedienung. Sie räumt bei der Installation auf:
 
-- **Alle fehlenden Docstrings ergänzt** — jede Funktion und jede Klasse trägt
-  jetzt eine kurze Beschreibung.
-- **Zyklische Importe gelöst:** Die Einstellungen liegen in einem eigenen
-  Modul. Das Programm startet dadurch in einer klaren Reihenfolge.
-- **Eine beim Umbau verlorene Zeile wiederhergestellt:** Berichte werden wieder
-  in die gewünschte Datei geschrieben.
-- **Dreizehn Stilbefunde im Programm behoben** (unbenutzte Importe,
-  überflüssige Umwandlungen).
+- **Keine drei Icons mehr.** Bisher blieb nach dem Installieren des PKG die alte
+  App neben den beiden neuen liegen. Jetzt wandert die alte App in den
+  Papierkorb — es bleiben genau die zwei Apps (Apple Silicon und Intel).
 
-Wenn Sie 2.10.88 installiert haben, müssen Sie nicht aktualisieren.
+Wenn Sie 2.10.89 installiert haben, müssen Sie nicht aktualisieren.
