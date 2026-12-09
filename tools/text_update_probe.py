@@ -93,7 +93,7 @@ def main() -> int:
         erkannt, fehler = update_abfrage(basis, 5.0)
     finally:
         server.stop()
-    sage(erkannt == "9.9.9", "9.9.9 erkannt", erkannt or fehler)
+    sage(erkannt.lstrip("vV") == "9.9.9", "9.9.9 erkannt", erkannt or fehler)
 
     print("3. Kommandozeilen-Prüfung (--updatepruefung)")
     with tempfile.TemporaryDirectory(prefix="text-update-") as temp:
