@@ -63,6 +63,12 @@ Name: "{autodesktop}\Text schwärzen Plus"; Filename: "{app}\Text schwärzen Plu
 Filename: "{app}\Text schwärzen Plus.exe"; Description: "Text schwärzen Plus jetzt starten"; \
     WorkingDir: "{app}"; Flags: nowait postinstall runasoriginaluser
 
+[UninstallDelete]
+; Reste, die erst zur Laufzeit entstehen (z. B. selbsttest-bericht.txt), kennt der
+; Installer nicht. Im Beleg vom 12.12.2026 blieb deshalb der Ordner stehen.
+; Deshalb wird der Programmordner beim Deinstallieren vollständig entfernt.
+Type: filesandordirs; Name: "{app}"
+
 [UninstallRun]
 ; Beim Deinstallieren läuft die App oft noch (sie startet nach der Installation).
 ; Windows kann eine laufende EXE nicht löschen — im Beleg vom 12.12.2026 blieben
