@@ -63,6 +63,13 @@ Name: "{autodesktop}\Text schwärzen Plus"; Filename: "{app}\Text schwärzen Plu
 Filename: "{app}\Text schwärzen Plus.exe"; Description: "Text schwärzen Plus jetzt starten"; \
     WorkingDir: "{app}"; Flags: nowait postinstall runasoriginaluser
 
+[UninstallRun]
+; Beim Deinstallieren läuft die App oft noch (sie startet nach der Installation).
+; Windows kann eine laufende EXE nicht löschen — im Beleg vom 12.12.2026 blieben
+; Ordner und zwei Prozesse zurück. Deshalb wird sie vorher beendet.
+Filename: "taskkill.exe"; Parameters: "/F /T /IM ""Text schwärzen Plus.exe"""; \
+    Flags: runhidden; RunOnceId: "BeendeApp"
+
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 var
