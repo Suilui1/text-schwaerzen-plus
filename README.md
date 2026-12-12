@@ -42,11 +42,11 @@ The name says what it does: what gets redacted is the *text* inside the picture,
 | Safety (PDF) | high: pages become images, text can no longer be copied | high, but only with the Redact tool | high: text layer is removed | low: covered text often remains underneath |
 | Platforms | Windows, Linux, macOS, Android | macOS only | Windows, macOS | tool-dependent |
 
-What it does better: it finds words by OCR and offers them as a list to tick off, redacts a search term across a whole PDF, and runs on four systems — without a subscription, an account or a network. Where others are ahead: by default a redacted PDF from this app is an image PDF; an optional invisible text layer makes it searchable again. Preview and Acrobat delete only the redacted passages. And without a paid Apple developer account, macOS warns on first start.
+What it does better: it finds words by OCR and offers them as a list to tick off, redacts a search term across a whole PDF, and runs on four systems — without a subscription, an account or a network. Where others are ahead: Preview and Acrobat delete only the redacted passages — the remaining text stays real text and is searchable without recognition errors. Here every page becomes an image; on request the app adds an invisible text layer from OCR, so the PDF stays searchable, but the layer may contain recognition errors. And without a paid Apple developer account, macOS warns on first start.
 
 ## Why this is safe with PDFs
 
-Painting boxes over text looks fine, but the text is still underneath and can be selected and copied. This app rewrites every page as an image. The result is no longer searchable — that is the price of safety, and it is intended.
+Painting boxes over text looks fine, but the text is still underneath and can be selected and copied. This app rewrites every page as an image. The result is no longer searchable by default — that is the price of safety. On request the app adds an invisible text layer from OCR; the PDF stays searchable without bringing the redacted text back.
 
 ## Limits, named openly
 

@@ -42,11 +42,11 @@ Der Name sagt, was es tut: geschwärzt wird der *Text* im Bild, nicht das Bild.
 | Sicherheit (PDF) | hoch: Seiten werden Bilder, Text nicht mehr kopierbar | hoch, aber nur mit dem Redigieren-Werkzeug | hoch: Textebene wird entfernt | gering: übermalter Text bleibt oft darunter |
 | Plattformen | Windows, Linux, macOS, Android | nur macOS | Windows, macOS | je nach Werkzeug |
 
-Was es besser macht: Es erkennt Wörter per OCR und bietet sie als Liste zum Abhaken, schwärzt einen Suchbegriff im ganzen PDF und läuft auf vier Systemen — ohne Abo, ohne Konto, ohne Netz. Wo andere vorn sind: Ohne die Option ist ein geschwärztes PDF ein Bild-PDF; auf Wunsch ergänzt die App eine unsichtbare Textebene, dann bleibt es durchsuchbar. Vorschau und Acrobat löschen nur die geschwärzten Stellen. Und ohne kostenpflichtiges Apple-Entwicklerkonto warnt macOS beim ersten Start.
+Was es besser macht: Es erkennt Wörter per OCR und bietet sie als Liste zum Abhaken, schwärzt einen Suchbegriff im ganzen PDF und läuft auf vier Systemen — ohne Abo, ohne Konto, ohne Netz. Wo andere vorn sind: Vorschau und Acrobat löschen nur die geschwärzten Stellen — der übrige Text bleibt echter Text und damit ohne Erkennungsfehler durchsuchbar. Hier wird jede Seite zum Bild; auf Wunsch ergänzt die App eine unsichtbare Textebene aus der Erkennung, dann bleibt das PDF durchsuchbar, die Textebene kann aber Erkennungsfehler enthalten. Und ohne kostenpflichtiges Apple-Entwicklerkonto warnt macOS beim ersten Start.
 
 ## Warum das bei PDF sicher ist
 
-Kästen über den Text zu malen sieht gut aus, aber der Text steht weiter darunter und läßt sich markieren und kopieren. Diese App schreibt jede Seite als Bild neu. Das Ergebnis ist nicht mehr durchsuchbar — das ist der Preis für Sicherheit, und es ist Absicht.
+Kästen über den Text zu malen sieht gut aus, aber der Text steht weiter darunter und läßt sich markieren und kopieren. Diese App schreibt jede Seite als Bild neu. Das Ergebnis ist standardmäßig nicht mehr durchsuchbar — das ist der Preis für Sicherheit. Auf Wunsch ergänzt die App eine unsichtbare Textebene aus der Erkennung; dann bleibt das PDF durchsuchbar, ohne den geschwärzten Text zurückzubringen.
 
 ## Grenzen, offen benannt
 
