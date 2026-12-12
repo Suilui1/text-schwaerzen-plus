@@ -178,6 +178,13 @@ def flaeche_bild(breite, hoehe, fuellung, rand, staerke, aussen, master=None):
         wurzel_kennung = id(master.tk) if master is not None else id(tk._default_root)
     except Exception:              # bewusst: ohne Fenster keine Kennung
         wurzel_kennung = 0
+    # Namen wie »system« abfangen (12.12.2026): ttk-Widgets liefern als Hintergrund
+    # keinen Hex-Wert. Vorher stürzte »Text ansehen« daran ab (int(»sy«, 16)).
+    def _hex(wert):
+        text = str(wert).strip()
+        return text if text.startswith("#") and len(text) >= 7 else FARBE_HINTERGRUND
+
+    fuellung, rand, aussen = _hex(fuellung), _hex(rand), _hex(aussen)
     schluessel = (wurzel_kennung, breite, hoehe, fuellung, rand, staerke, aussen)
     if schluessel in _FLAECHEN_CACHE:
         return _FLAECHEN_CACHE[schluessel]
