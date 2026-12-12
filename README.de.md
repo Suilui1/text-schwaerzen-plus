@@ -29,6 +29,19 @@ Der Name sagt, was es tut: geschwärzt wird der *Text* im Bild, nicht das Bild.
 - **Textdateien ansehen und durchsuchen:** eigenes Fenster, Treffer markiert und gezählt
 - **Acht Sprachen** in der Oberfläche (de, en, fr, es, it, pt, ja, zh)
 
+## Vergleich mit bekannten Alternativen
+
+| Kriterium | Text schwärzen Plus | Apple Vorschau | Acrobat Pro | Bildbearbeiter / Online |
+|---|---|---|---|---|
+| Preis & Lizenz | kostenlos, MIT | kostenlos (macOS) | 23,99 €/Monat | meist kostenlos |
+| Automatische Erkennung | OCR und Regeln: IBANs, Adressen, Telefonnummern, Codes | keine (nur von Hand) | Suchen & Schwärzen nach Mustern | keine (nur übermalen) |
+| Ganze PDFs und Fotos | ja, mit Wortliste zum Abhaken | nur von Hand, Seite für Seite | ja, mit OCR | ohne Texterkennung |
+| Textdateien (.txt) | ja, eigener Viewer | nein | nein | nein |
+| Sicherheit (PDF) | hoch: Seiten werden Bilder, Text nicht mehr kopierbar | hoch, aber nur mit dem Redigieren-Werkzeug | hoch: Textebene wird entfernt | gering: übermalter Text bleibt oft darunter |
+| Plattformen | Windows, Linux, macOS, Android | nur macOS | Windows, macOS | je nach Werkzeug |
+
+Was es besser macht: Es erkennt Wörter per OCR und bietet sie als Liste zum Abhaken, schwärzt einen Suchbegriff im ganzen PDF und läuft auf vier Systemen — ohne Abo, ohne Konto, ohne Netz. Wo andere vorn sind: Ein geschwärztes PDF aus dieser App ist ein Bild-PDF, sein Text ist danach nicht mehr durchsuchbar; Vorschau und Acrobat löschen nur die geschwärzten Stellen. Und ohne kostenpflichtiges Apple-Entwicklerkonto warnt macOS beim ersten Start.
+
 ## Warum das bei PDF sicher ist
 
 Kästen über den Text zu malen sieht gut aus, aber der Text steht weiter darunter und läßt sich markieren und kopieren. Diese App schreibt jede Seite als Bild neu. Das Ergebnis ist nicht mehr durchsuchbar — das ist der Preis für Sicherheit, und es ist Absicht.
