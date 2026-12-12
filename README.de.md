@@ -26,6 +26,7 @@ Der Name sagt, was es tut: geschwärzt wird der *Text* im Bild, nicht das Bild.
 - **Wortauswahl:** die erkannten Wörter als Liste mit Kästchen; angekreuzte Wörter werden geschwärzt — im Bild an genau ihrer Stelle, im PDF auf allen Seiten
 - **Markieren von Hand:** Kasten, Markieren, Unterstreichen, Durchstreichen, Linie, Pfeil, Ellipse, Text, Stempel, Verwischen — Farbe und Dicke wählbar, Objekte verschieben und am Griff drehen
 - **Suchen im PDF:** findet ein Wort auf **allen** Seiten und schwärzt jeden Treffer
+- **Durchsuchbares PDF (auf Wunsch):** ergänzt eine unsichtbare Textebene — das geschwärzte PDF bleibt durchsuchbar, der entfernte Text bleibt draußen
 - **Textdateien ansehen und durchsuchen:** eigenes Fenster, Treffer markiert und gezählt
 - **Acht Sprachen** in der Oberfläche (de, en, fr, es, it, pt, ja, zh)
 
@@ -40,7 +41,7 @@ Der Name sagt, was es tut: geschwärzt wird der *Text* im Bild, nicht das Bild.
 | Sicherheit (PDF) | hoch: Seiten werden Bilder, Text nicht mehr kopierbar | hoch, aber nur mit dem Redigieren-Werkzeug | hoch: Textebene wird entfernt | gering: übermalter Text bleibt oft darunter |
 | Plattformen | Windows, Linux, macOS, Android | nur macOS | Windows, macOS | je nach Werkzeug |
 
-Was es besser macht: Es erkennt Wörter per OCR und bietet sie als Liste zum Abhaken, schwärzt einen Suchbegriff im ganzen PDF und läuft auf vier Systemen — ohne Abo, ohne Konto, ohne Netz. Wo andere vorn sind: Ein geschwärztes PDF aus dieser App ist ein Bild-PDF, sein Text ist danach nicht mehr durchsuchbar; Vorschau und Acrobat löschen nur die geschwärzten Stellen. Und ohne kostenpflichtiges Apple-Entwicklerkonto warnt macOS beim ersten Start.
+Was es besser macht: Es erkennt Wörter per OCR und bietet sie als Liste zum Abhaken, schwärzt einen Suchbegriff im ganzen PDF und läuft auf vier Systemen — ohne Abo, ohne Konto, ohne Netz. Wo andere vorn sind: Ohne die Option ist ein geschwärztes PDF ein Bild-PDF; auf Wunsch ergänzt die App eine unsichtbare Textebene, dann bleibt es durchsuchbar. Vorschau und Acrobat löschen nur die geschwärzten Stellen. Und ohne kostenpflichtiges Apple-Entwicklerkonto warnt macOS beim ersten Start.
 
 ## Warum das bei PDF sicher ist
 

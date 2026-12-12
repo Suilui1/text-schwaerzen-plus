@@ -69,7 +69,7 @@ TEXTE = {
     "update_aktuell": "Das ist die neueste Fassung (%s).",
     "update_neuer": "Neu veröffentlicht: %s\n\nDiese Fassung ist %s.",
     "update_knoepfe": "In diesem Programm gibt es eine Schaltfläche dafür.",
-    "info_text": "Text schwärzen Plus — was die App tut\n\nSchwärzt Text in Bildern, PDFs und Textdateien. Alles geschieht auf diesem Rechner; nichts wird verschickt.\n\nERKENNUNG\nTesseract mit deutscher Sprachdatei. Weitere Sprachen über eine eigene Sprachdatei (tessdata).\n\nSCHWÄRZEN\n· Nur Adressen und Namen — nach Regeln (E-Mail, Telefon, IBAN, Adressen, Buchungsnummern)\n· Alles — jede erkannte Zeile\n· Nur markierte Wörter — Wörter ankreuzen\n· Rahmen ziehen — Bereich selbst bestimmen\n· Markieren von Hand — Rechtecke, Stempel, Stile\n\nBEI PDFS\nJede Seite wird als Bild gerendert und neu geschrieben. Der Text ist danach nicht mehr markierbar oder kopierbar.\n\nGRENZE\nEin Blick auf das Ergebnis bleibt nötig. Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher.\n\nQuelltext: github.com/Suilui1/text-schwaerzen-plus",
+    "info_text": "Text schwärzen Plus — was die App tut\n\nSchwärzt Text in Bildern, PDFs und Textdateien. Alles geschieht auf diesem Rechner; nichts wird verschickt.\n\nERKENNUNG\nTesseract mit deutscher Sprachdatei. Weitere Sprachen über eine eigene Sprachdatei (tessdata).\n\nSCHWÄRZEN\n· Nur Adressen und Namen — nach Regeln (E-Mail, Telefon, IBAN, Adressen, Buchungsnummern)\n· Alles — jede erkannte Zeile\n· Nur markierte Wörter — Wörter ankreuzen\n· Rahmen ziehen — Bereich selbst bestimmen\n· Markieren von Hand — Rechtecke, Stempel, Stile\n\nBEI PDFS\nJede Seite wird als Bild gerendert und neu geschrieben. Der Text ist danach nicht mehr markierbar oder kopierbar.\nAuf Wunsch mit unsichtbarer Textebene: Das PDF bleibt dann durchsuchbar.\n\nGRENZE\nEin Blick auf das Ergebnis bleibt nötig. Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher.\n\nQuelltext: github.com/Suilui1/text-schwaerzen-plus",
     'satz_tag': 'Tag',
     'satz_abend': 'Abend',
     'satz_nacht': 'Nacht',
@@ -143,7 +143,7 @@ TEXTE = {
     "update_aktuell": "This is the latest version (%s).",
     "update_neuer": "Newly released: %s\n\nThis version is %s.",
     "update_knoepfe": "The program has a button for this.",
-    "info_text": "Redact text — what this app does\n\nRedacts text in images, PDFs and text files. Everything happens on this machine; nothing is sent anywhere.\n\nRECOGNITION\nTesseract with the German language file. Other languages need their own language file (tessdata).\n\nREDACTION\n· Addresses and names only — by rules (email, phone, IBAN, addresses, booking numbers)\n· Everything — every recognised line\n· Marked words only — tick words\n· Draw a box — decide the area yourself\n· Mark by hand — rectangles, stamps, styles\n\nPDFs\nEvery page is rendered as an image and rewritten. The text can no longer be selected or copied.\n\nLIMIT\nAlways look at the result. Names without an address or number are not reliably detected.\n\nSource: github.com/Suilui1/text-schwaerzen-plus",
+    "info_text": "Redact text — what this app does\n\nRedacts text in images, PDFs and text files. Everything happens on this machine; nothing is sent anywhere.\n\nRECOGNITION\nTesseract with the German language file. Other languages need their own language file (tessdata).\n\nREDACTION\n· Addresses and names only — by rules (email, phone, IBAN, addresses, booking numbers)\n· Everything — every recognised line\n· Marked words only — tick words\n· Draw a box — decide the area yourself\n· Mark by hand — rectangles, stamps, styles\n\nPDFs\nEvery page is rendered as an image and rewritten. The text can no longer be selected or copied.\nOptionally with an invisible text layer: the PDF stays searchable.\n\nLIMIT\nAlways look at the result. Names without an address or number are not reliably detected.\n\nSource: github.com/Suilui1/text-schwaerzen-plus",
     'satz_tag': 'Day',
     'satz_abend': 'Evening',
     'satz_nacht': 'Night',
@@ -218,7 +218,7 @@ TEXTE["fr"] = {
     "update_aktuell": "C'est la version la plus récente (%s).",
     "update_neuer": "Nouvelle publication : %s\n\nCette version est la %s.",
     "update_knoepfe": "Ce programme propose un bouton pour cela.",
-    "info_text": "Masquer le texte — ce que fait l'application\n\nMasque le texte dans les images, les PDF et les fichiers texte. Tout se fait sur cet ordinateur ; rien n'est envoyé.\n\nRECONNAISSANCE\nTesseract avec un fichier de langue français. Autres langues via un fichier propre (tessdata).\n\nMASQUER\n· Adresses et noms seulement — selon des règles (e-mail, téléphone, IBAN, adresses, numéros de réservation)\n· Tout — chaque ligne reconnue\n· Mots marqués seulement — cocher les mots\n· Tracer un cadre — choisir la zone soi-même\n· Marquer à la main — rectangles, tampons, styles\n\nDANS LES PDF\nChaque page est rendue en image puis réécrite. Le texte n'est plus sélectionnable ni copiable.\n\nLIMITE\nUn coup d'œil sur le résultat reste nécessaire. Les noms sans adresse ni numéro ne sont pas reconnus avec certitude.\n\nCode source : github.com/Suilui1/text-schwaerzen-plus",
+    "info_text": "Masquer le texte — ce que fait l'application\n\nMasque le texte dans les images, les PDF et les fichiers texte. Tout se fait sur cet ordinateur ; rien n'est envoyé.\n\nRECONNAISSANCE\nTesseract avec un fichier de langue français. Autres langues via un fichier propre (tessdata).\n\nMASQUER\n· Adresses et noms seulement — selon des règles (e-mail, téléphone, IBAN, adresses, numéros de réservation)\n· Tout — chaque ligne reconnue\n· Mots marqués seulement — cocher les mots\n· Tracer un cadre — choisir la zone soi-même\n· Marquer à la main — rectangles, tampons, styles\n\nDANS LES PDF\nChaque page est rendue en image puis réécrite. Le texte n'est plus sélectionnable ni copiable.\nEn option avec une couche de texte invisible : le PDF reste consultable.\n\nLIMITE\nUn coup d'œil sur le résultat reste nécessaire. Les noms sans adresse ni numéro ne sont pas reconnus avec certitude.\n\nCode source : github.com/Suilui1/text-schwaerzen-plus",
     'satz_tag': 'Jour',
     'satz_abend': 'Soir',
     'satz_nacht': 'Nuit',
@@ -292,7 +292,7 @@ TEXTE["es"] = {
     "update_aktuell": "Esta es la versión más reciente (%s).",
     "update_neuer": "Nueva publicación: %s\n\nEsta versión es la %s.",
     "update_knoepfe": "En este programa hay un botón para eso.",
-    "info_text": 'Ocultar texto — qué hace la aplicación\n\nOculta texto en imágenes, PDF y archivos de texto. Todo ocurre en este ordenador; no se envía nada.\n\nRECONOCIMIENTO\nTesseract con archivo de idioma español. Otros idiomas mediante un archivo propio (tessdata).\n\nOCULTAR\n· Solo direcciones y nombres — según reglas (correo, teléfono, IBAN, direcciones, números de reserva)\n· Todo — cada línea reconocida\n· Solo palabras marcadas — marcar las palabras\n· Trazar un recuadro — elegir el área uno mismo\n· Marcar a mano — rectángulos, sellos, estilos\n\nEN PDF\nCada página se convierte en imagen y se reescribe. El texto ya no se puede seleccionar ni copiar.\n\nLÍMITE\nSigue siendo necesario mirar el resultado. Los nombres sin dirección ni número no se reconocen con seguridad.\n\nCódigo fuente: github.com/Suilui1/text-schwaerzen-plus',
+    "info_text": 'Ocultar texto — qué hace la aplicación\n\nOculta texto en imágenes, PDF y archivos de texto. Todo ocurre en este ordenador; no se envía nada.\n\nRECONOCIMIENTO\nTesseract con archivo de idioma español. Otros idiomas mediante un archivo propio (tessdata).\n\nOCULTAR\n· Solo direcciones y nombres — según reglas (correo, teléfono, IBAN, direcciones, números de reserva)\n· Todo — cada línea reconocida\n· Solo palabras marcadas — marcar las palabras\n· Trazar un recuadro — elegir el área uno mismo\n· Marcar a mano — rectángulos, sellos, estilos\n\nEN PDF\nCada página se convierte en imagen y se reescribe. El texto ya no se puede seleccionar ni copiar.\nOpcionalmente con una capa de texto invisible: el PDF sigue siendo buscable.\n\nLÍMITE\nSigue siendo necesario mirar el resultado. Los nombres sin dirección ni número no se reconocen con seguridad.\n\nCódigo fuente: github.com/Suilui1/text-schwaerzen-plus',
     'satz_tag': 'Día',
     'satz_abend': 'Tarde',
     'satz_nacht': 'Noche',
@@ -366,7 +366,7 @@ TEXTE["zh"] = {
     "update_aktuell": "这是最新版本（%s）。",
     "update_neuer": "有新发布：%s\n\n当前版本是 %s。",
     "update_knoepfe": "本程序中有对应的按钮。",
-    "info_text": '遮蔽文本——这个程序做什么\n\n遮蔽图片、PDF 和文本文件中的文字。全部在本机完成，不联网、不需要账户。\n\n识别\nTesseract 加德语语言文件。其他语言可通过自己的语言文件（tessdata）。\n\n遮蔽方式\n· 仅地址和姓名——按规则（电子邮件、电话、IBAN、地址、预订号）\n· 全部——每一识别到的行\n· 仅选中的词——勾选词语\n· 画框——自行确定区域\n· 手动标记——矩形、印章、样式\n\n关于 PDF\n每一页都转换为图片后重写。文字之后无法再选中或复制。\n\n限度\n仍需看一眼结果。没有地址或号码的姓名无法可靠识别。\n\n源代码：github.com/Suilui1/text-schwaerzen-plus',
+    "info_text": '遮蔽文本——这个程序做什么\n\n遮蔽图片、PDF 和文本文件中的文字。全部在本机完成，不联网、不需要账户。\n\n识别\nTesseract 加德语语言文件。其他语言可通过自己的语言文件（tessdata）。\n\n遮蔽方式\n· 仅地址和姓名——按规则（电子邮件、电话、IBAN、地址、预订号）\n· 全部——每一识别到的行\n· 仅选中的词——勾选词语\n· 画框——自行确定区域\n· 手动标记——矩形、印章、样式\n\n关于 PDF\n每一页都转换为图片后重写。文字之后无法再选中或复制。\n可选添加不可见文本层：PDF 仍可搜索。\n\n限度\n仍需看一眼结果。没有地址或号码的姓名无法可靠识别。\n\n源代码：github.com/Suilui1/text-schwaerzen-plus',
     'satz_tag': '白天',
     'satz_abend': '傍晚',
     'satz_nacht': '夜间',
@@ -440,7 +440,7 @@ TEXTE["it"] = {
     'update_aktuell': 'Questa è la versione più recente (%s).',
     'update_neuer': 'Nuova versione pubblicata: %s\n\nQuesta versione è la %s.\n\nAprire la pagina di rilascio?',
     'update_knoepfe': "In questo programma c'è un pulsante apposito.",
-    'info_text': "Oscurare testo — cosa fa l'app\n\nOscura testo in immagini, PDF e file di testo. Tutto avviene su questo computer; nulla viene inviato.\n\nRICONOSCIMENTO\nTesseract con file lingua italiano. Altre lingue tramite un proprio file lingua (tessdata).\n\nOSCURARE\n· Solo indirizzi e nomi — secondo regole (e-mail, telefono, IBAN, indirizzi, numeri di prenotazione)\n· Tutto — ogni riga riconosciuta\n· Solo parole selezionate — spunta le parole\n· Traccia un riquadro — scegli tu l'area\n· Segna a mano — rettangoli, timbri, stili\n\nNEI PDF\nOgni pagina viene resa come immagine e riscritta. Il testo non è più selezionabile né copiabile.\n\nLIMITE\nUn controllo del risultato resta necessario. I nomi senza indirizzo o numero non vengono riconosciuti con certezza.\n\nCodice sorgente: github.com/Suilui1/text-schwaerzen-plus",
+    'info_text': "Oscurare testo — cosa fa l'app\n\nOscura testo in immagini, PDF e file di testo. Tutto avviene su questo computer; nulla viene inviato.\n\nRICONOSCIMENTO\nTesseract con file lingua italiano. Altre lingue tramite un proprio file lingua (tessdata).\n\nOSCURARE\n· Solo indirizzi e nomi — secondo regole (e-mail, telefono, IBAN, indirizzi, numeri di prenotazione)\n· Tutto — ogni riga riconosciuta\n· Solo parole selezionate — spunta le parole\n· Traccia un riquadro — scegli tu l'area\n· Segna a mano — rettangoli, timbri, stili\n\nNEI PDF\nOgni pagina viene resa come immagine e riscritta. Il testo non è più selezionabile né copiabile.\nSu richiesta con uno strato di testo invisibile: il PDF resta ricercabile.\n\nLIMITE\nUn controllo del risultato resta necessario. I nomi senza indirizzo o numero non vengono riconosciuti con certezza.\n\nCodice sorgente: github.com/Suilui1/text-schwaerzen-plus",
     'satz_tag': 'Giorno',
     'satz_abend': 'Sera',
     'satz_nacht': 'Notte',
@@ -514,7 +514,7 @@ TEXTE["pt"] = {
     'update_aktuell': 'Esta é a versão mais recente (%s).',
     'update_neuer': 'Nova versão publicada: %s\n\nEsta versão é a %s.\n\nAbrir a página de lançamento?',
     'update_knoepfe': 'Neste programa há um botão para isso.',
-    'info_text': 'Tarjar texto — o que o app faz\n\nTarja texto em imagens, PDFs e arquivos de texto. Tudo acontece neste computador; nada é enviado.\n\nRECONHECIMENTO\nTesseract com arquivo de idioma português. Outros idiomas com um arquivo próprio (tessdata).\n\nTARJAR\n· Somente endereços e nomes — por regras (e-mail, telefone, IBAN, endereços, números de reserva)\n· Tudo — cada linha reconhecida\n· Somente palavras marcadas — marque as palavras\n· Traçar um retângulo — escolha a área\n· Marcar à mão — retângulos, carimbos, estilos\n\nEM PDFS\nCada página é renderizada como imagem e reescrita. O texto deixa de ser selecionável e copiável.\n\nLIMITE\nUma conferida no resultado continua necessária. Nomes sem endereço ou número não são reconhecidos com segurança.\n\nCódigo-fonte: github.com/Suilui1/text-schwaerzen-plus',
+    'info_text': 'Tarjar texto — o que o app faz\n\nTarja texto em imagens, PDFs e arquivos de texto. Tudo acontece neste computador; nada é enviado.\n\nRECONHECIMENTO\nTesseract com arquivo de idioma português. Outros idiomas com um arquivo próprio (tessdata).\n\nTARJAR\n· Somente endereços e nomes — por regras (e-mail, telefone, IBAN, endereços, números de reserva)\n· Tudo — cada linha reconhecida\n· Somente palavras marcadas — marque as palavras\n· Traçar um retângulo — escolha a área\n· Marcar à mão — retângulos, carimbos, estilos\n\nEM PDFS\nCada página é renderizada como imagem e reescrita. O texto deixa de ser selecionável e copiável.\nOpcionalmente com uma camada de texto invisível: o PDF continua pesquisável.\n\nLIMITE\nUma conferida no resultado continua necessária. Nomes sem endereço ou número não são reconhecidos com segurança.\n\nCódigo-fonte: github.com/Suilui1/text-schwaerzen-plus',
     'satz_tag': 'Dia',
     'satz_abend': 'Entardecer',
     'satz_nacht': 'Noite',
@@ -588,7 +588,7 @@ TEXTE["ja"] = {
     'update_aktuell': 'これが最新版です（%s）。',
     'update_neuer': '新しい版が公開されました: %s\n\n現在の版は %s です。\n\n公開ページを開きますか？',
     'update_knoepfe': 'このプログラムには専用のボタンがあります。',
-    'info_text': 'テキストを黒塗り — このアプリのすること\n\n画像・PDF・テキストファイルの文字を黒塗りします。すべてこのパソコン内で行われ、何も送信されません。\n\n認識\nTesseract と日本語の言語ファイル。他の言語は専用の言語ファイル（tessdata）で。\n\n黒塗りの方法\n・住所と氏名のみ — 規則に従って（メール、電話、IBAN、住所、予約番号）\n・すべて — 認識したすべての行\n・選択した語のみ — 語にチェック\n・枠を描く — 範囲を自分で決める\n・手で印を付ける — 長方形、スタンプ、スタイル\n\nPDF の場合\n各ページを画像にして書き直します。文字は選択もコピーもできなくなります。\n\n限界\n結果を一度見る必要は残ります。住所や番号のない氏名は確実には認識できません。\n\nソースコード: github.com/Suilui1/text-schwaerzen-plus',
+    'info_text': 'テキストを黒塗り — このアプリのすること\n\n画像・PDF・テキストファイルの文字を黒塗りします。すべてこのパソコン内で行われ、何も送信されません。\n\n認識\nTesseract と日本語の言語ファイル。他の言語は専用の言語ファイル（tessdata）で。\n\n黒塗りの方法\n・住所と氏名のみ — 規則に従って（メール、電話、IBAN、住所、予約番号）\n・すべて — 認識したすべての行\n・選択した語のみ — 語にチェック\n・枠を描く — 範囲を自分で決める\n・手で印を付ける — 長方形、スタンプ、スタイル\n\nPDF の場合\n各ページを画像にして書き直します。文字は選択もコピーもできなくなります。\n希望により不可視のテキスト層を追加：PDF は検索可能なままです。\n\n限界\n結果を一度見る必要は残ります。住所や番号のない氏名は確実には認識できません。\n\nソースコード: github.com/Suilui1/text-schwaerzen-plus',
     'satz_tag': '昼',
     'satz_abend': '夕方',
     'satz_nacht': '夜間',
@@ -622,6 +622,37 @@ TEXTE["ja"] = {
     'k_beenden': '終了',
 }
 
+
+
+# Texte für die PDF-Art (12.12.2026): Bild-PDF oder durchsuchbar mit Textebene.
+_PDF_TEXTE = {
+    "de": {"pdf_art": "Wie soll das PDF gespeichert werden?",
+           "pdf_bild": "Bild-PDF (sicher)",
+           "pdf_suche": "Durchsuchbar (Textebene)"},
+    "en": {"pdf_art": "How should the PDF be saved?",
+           "pdf_bild": "Image PDF (safe)",
+           "pdf_suche": "Searchable (text layer)"},
+    "fr": {"pdf_art": "Comment enregistrer le PDF ?",
+           "pdf_bild": "PDF image (sûr)",
+           "pdf_suche": "Consultable (couche de texte)"},
+    "es": {"pdf_art": "¿Cómo guardar el PDF?",
+           "pdf_bild": "PDF de imagen (seguro)",
+           "pdf_suche": "Buscable (capa de texto)"},
+    "zh": {"pdf_art": "PDF 应如何保存？",
+           "pdf_bild": "图片 PDF（安全）",
+           "pdf_suche": "可搜索（文本层）"},
+    "it": {"pdf_art": "Come salvare il PDF?",
+           "pdf_bild": "PDF immagine (sicuro)",
+           "pdf_suche": "Ricercabile (livello di testo)"},
+    "pt": {"pdf_art": "Como guardar o PDF?",
+           "pdf_bild": "PDF de imagem (seguro)",
+           "pdf_suche": "Pesquisável (camada de texto)"},
+    "ja": {"pdf_art": "PDF をどう保存しますか？",
+           "pdf_bild": "画像 PDF（安全）",
+           "pdf_suche": "検索可能（テキスト層）"},
+}
+for _code, _pdf_texte in _PDF_TEXTE.items():
+    TEXTE.setdefault(_code, {}).update(_pdf_texte)
 
 
 def _ist_eigene_fassung(kennzeichnung: str) -> bool:
@@ -795,6 +826,7 @@ class App:
         """Baut das Hauptfenster: Sprache, Farben, Leisten und die Dateiliste."""
         self.sprache = sprache
         self.t = TEXTE.get(sprache, TEXTE["de"])
+        self.pdf_durchsuchbar = False
         self.wurzel = tk.Tk()
         self.wurzel.minsize(440, 0)
         self._bauen()
@@ -1845,7 +1877,19 @@ class App:
                     ("worte", self.t["k_worte"])]
         if not ist_pdf:
             optionen.append(("bereich", self.t["k_rahmen"]))
-        return self.frage_knopf(self.t["was_schwaerzen"], optionen, dateiname)
+        gewaehlt = self.frage_knopf(self.t["was_schwaerzen"], optionen, dateiname)
+        if gewaehlt is None:
+            return None
+        # Nur bei PDFs: Bild-PDF (sicher) oder zusätzlich eine Textebene (durchsuchbar).
+        self.pdf_durchsuchbar = False
+        if ist_pdf:
+            art = self.frage_knopf(self.t["pdf_art"],
+                                   [("bild", self.t["pdf_bild"]),
+                                    ("suche", self.t["pdf_suche"])], dateiname)
+            if art is None:
+                return None
+            self.pdf_durchsuchbar = (art == "suche")
+        return gewaehlt
 
     def frage_worte(self, bildpfad: Path) -> set[str] | None:
         """Zeigt die erkannten Wörter zum Ankreuzen und gibt die Auswahl zurück."""
@@ -2027,7 +2071,8 @@ class App:
 
         ziel = ziel_pfad(quelle)
         if ist_pdf:
-            self.zeige_fortschritt(quelle, ziel, modus, worte, behalten)
+            self.zeige_fortschritt(quelle, ziel, modus, worte, behalten,
+                                   self.pdf_durchsuchbar)
         else:
             zahlen = schwaeze_datei(quelle, ziel, modus, worte, behalten)
             self.merke_datei(ziel)      # Ergebnis gehört in die Liste (27.11.2026)
@@ -2042,7 +2087,7 @@ class App:
         return teile + "\n\n" + str(ziel)
 
     def zeige_fortschritt(self, quelle: Path, ziel: Path, modus: str,
-                          worte: set[str], behalten) -> None:
+                          worte: set[str], behalten, durchsuchbar: bool = False) -> None:
         """Zeigt den Fortschritt beim Schwärzen und fragt nach der Stärke."""
         fenster = tk.Toplevel(self.wurzel)
         # Vorher stand hier „Wie stark schwärzen?" — die Frage ist aber längst
@@ -2065,7 +2110,8 @@ class App:
         def arbeit() -> None:
             """Schwärzt das PDF im Hintergrund."""
             ergebnis["wert"] = schwaeze_pdf(quelle, ziel, modus, worte, behalten,
-                                            sprache="deu", stand=stand)
+                                            sprache="deu", stand=stand,
+                                            durchsuchbar=durchsuchbar)
 
         faden = threading.Thread(target=arbeit, daemon=True)
         faden.start()

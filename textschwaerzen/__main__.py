@@ -82,6 +82,8 @@ def befehlszeile(argumente: list[str]) -> int:
                    help="Update-Abfrage prüfen und den Befund in update-bericht.txt schreiben")
     p.add_argument("--bericht", default="", help="Ergebnis zusätzlich in diese Datei schreiben")
     p.add_argument("--sprache", default="deu", help="Tesseract-Sprache (Vorgabe deu)")
+    p.add_argument("--durchsuchbar", action="store_true",
+                   help="PDF mit unsichtbarer Textebene (durchsuchbar)")
     a = p.parse_args(argumente)
     if a.bericht:
         # NICHT überschreiben: der Selbsttest ruft das Programm dreimal auf, und jeder Lauf
@@ -160,7 +162,8 @@ def befehlszeile(argumente: list[str]) -> int:
     if a.pdf:
         quelle = Path(a.pdf)
         ziel = Path(a.aus) if a.aus else ziel_pfad(quelle)
-        seiten, zahlen = schwaeze_pdf(quelle, ziel, a.modus, worte, behalten)
+        seiten, zahlen = schwaeze_pdf(quelle, ziel, a.modus, worte, behalten,
+                                      sprache=a.sprache, durchsuchbar=a.durchsuchbar)
         schreibe_bericht("PDF: %d Seite(n)" % seiten)
         bericht(ziel, zahlen)
         return 0

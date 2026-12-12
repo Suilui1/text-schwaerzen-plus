@@ -26,6 +26,7 @@ The name says what it does: what gets redacted is the *text* inside the picture,
 - **Word selection:** recognised words as a list with checkboxes; ticked words are redacted — at their exact spot in an image, on every page of a PDF
 - **Marking by hand:** box, highlight, underline, strike-through, line, arrow, ellipse, text, stamp, blur — colour and width selectable, objects movable and rotatable by a handle
 - **Search in a PDF:** finds a word on **all** pages and redacts every hit
+- **Searchable PDF (optional):** adds an invisible text layer, so the redacted PDF can still be searched — while the redacted text stays gone
 - **Viewing and searching text files:** its own window, hits marked and counted
 - **Eight languages** in the interface (de, en, fr, es, it, pt, ja, zh)
 
@@ -40,7 +41,7 @@ The name says what it does: what gets redacted is the *text* inside the picture,
 | Safety (PDF) | high: pages become images, text can no longer be copied | high, but only with the Redact tool | high: text layer is removed | low: covered text often remains underneath |
 | Platforms | Windows, Linux, macOS, Android | macOS only | Windows, macOS | tool-dependent |
 
-What it does better: it finds words by OCR and offers them as a list to tick off, redacts a search term across a whole PDF, and runs on four systems — without a subscription, an account or a network. Where others are ahead: a redacted PDF from this app is an image PDF, so its text is no longer searchable; Preview and Acrobat delete only the redacted passages. And without a paid Apple developer account, macOS warns on first start.
+What it does better: it finds words by OCR and offers them as a list to tick off, redacts a search term across a whole PDF, and runs on four systems — without a subscription, an account or a network. Where others are ahead: by default a redacted PDF from this app is an image PDF; an optional invisible text layer makes it searchable again. Preview and Acrobat delete only the redacted passages. And without a paid Apple developer account, macOS warns on first start.
 
 ## Why this is safe with PDFs
 
@@ -51,6 +52,7 @@ Painting boxes over text looks fine, but the text is still underneath and can be
 - Always look at the result: names without an address or a number are not reliably detected.
 - The Android version does not yet have every tool of the desktop version.
 - The macOS build is neither signed nor notarised (no developer account) — right-click → Open on first start.
+- The searchable PDF depends on text recognition; the safe image PDF stays the default.
 
 ## Build and test
 

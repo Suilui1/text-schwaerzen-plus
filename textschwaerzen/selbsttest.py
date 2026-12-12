@@ -120,6 +120,36 @@ def pruefe() -> list[str]:
             except Exception as fehler:
                 fehl("Schwärzen scheiterte: %s" % fehler)
 
+    # Durchsuchbares PDF (12.12.2026): sichtbarer Text bleibt, geschwärzter kommt nicht zurück
+    try:
+        import pymupdf as fitz
+        with tempfile.TemporaryDirectory() as temp:
+            quelle = Path(temp) / "probe.pdf"
+            ziel = Path(temp) / "probe-geschwaerzt.pdf"
+            doc = fitz.open()
+            seite = doc.new_page(width=595, height=842)
+            seite.insert_text((72, 100), "Dies ist sichtbar.", fontsize=20)
+            seite.insert_text((72, 150), "GEHEIM 987654", fontsize=20)
+            doc.save(quelle)
+            doc.close()
+            from .pdf import schwaeze_pdf
+            schwaeze_pdf(quelle, ziel, "worte", {"GEHEIM", "987654"},
+                         sprache="deu", durchsuchbar=True)
+            with fitz.open(ziel) as neu:
+                text = neu[0].get_text()
+            if "sichtbar" in text.lower():
+                ok("Durchsuchbares PDF: sichtbarer Text bleibt durchsuchbar")
+            else:
+                fehl("Durchsuchbares PDF: sichtbarer Text fehlt in der Textebene")
+            if "GEHEIM" in text.upper():
+                fehl("Durchsuchbares PDF: geschwärzter Text steht in der Textebene")
+            else:
+                ok("Durchsuchbares PDF: geschwärzter Text bleibt draußen")
+    except ImportError:
+        pass  # PyMuPDF fehlt; das meldet die Abhängigkeitsprüfung unten.
+    except Exception as fehler:
+        fehl("Durchsuchbares PDF scheiterte: %s" % fehler)
+
     # Abhängigkeiten, die im Paket fehlen könnten
     for modul, name in (("PIL", "Bildbibliothek"), ("fitz", "PDF (PyMuPDF)"), ("certifi", "Zertifikate")):
         try:
