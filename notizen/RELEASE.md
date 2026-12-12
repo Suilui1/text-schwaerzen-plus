@@ -1,20 +1,13 @@
-# Text schwärzen Plus 2.10.91 — searchable PDFs on request
+# Text schwärzen Plus 2.10.92 — easier on the first look
 
-When you redact a PDF, the program now asks how to save it. The default stays the
-safe image PDF: every page becomes a picture, and its text can be neither selected
-nor copied.
+After redacting, the program now shows what happened and offers **Open result** — so the
+file is easy to find. Next to it stands a reminder: please look at the result, because
+names without an address or number are not reliably detected.
 
-The new option adds an invisible text layer. The PDF stays searchable — for your
-archive, for finding a word — while the redacted text stays gone. The text layer is
-built by recognising the already-redacted page: redacted areas are black and yield
-no words.
+Saving a PDF is simpler too. The safe image PDF stays the default; the searchable version
+is now a single checkbox with one sentence of explanation instead of a third button
+question.
 
-- Choose per PDF: image PDF (safe) or searchable (text layer).
-- Command line: `--durchsuchbar`.
-- The self-test checks both: visible text stays searchable, redacted text does not
-  come back.
-
-Limit, named openly: the text layer depends on text recognition. Always look at the
-result.
-
-Windows, Linux, macOS and Android — same source, one build.
+- Choose per PDF: image PDF (safe) or searchable (text layer) — one checkbox.
+- After saving: **Open result** and a reminder to check it.
+- Eight languages, Windows, Linux, macOS and Android — same source, one build.

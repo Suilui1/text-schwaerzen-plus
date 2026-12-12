@@ -29,6 +29,7 @@ The name says what it does: what gets redacted is the *text* inside the picture,
 - **Searchable PDF (optional):** adds an invisible text layer, so the redacted PDF can still be searched — while the redacted text stays gone
 - **Viewing and searching text files:** its own window, hits marked and counted
 - **Eight languages** in the interface (de, en, fr, es, it, pt, ja, zh)
+- **After saving:** the result opens next to the original — with an **Open result** button and a reminder to check it
 
 ## How it compares
 

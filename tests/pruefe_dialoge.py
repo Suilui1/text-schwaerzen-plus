@@ -17,6 +17,7 @@ wie es angeordnet ist, nicht was ein Klick auslöst (dafür gibt es `pruefe_tk_a
 from __future__ import annotations
 
 import sys
+import tempfile
 from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parents[1]   # Wurzel dieses Repositories
@@ -125,6 +126,68 @@ def main() -> int:
             pruefe(not zu_klein, "%s: mehrzeilige Beschriftungen passen" % sprache,
                    ", ".join(zu_klein))
             zaehlungen[sprache] = len(knoepfe)
+            f.destroy()
+
+        # 1b) PDF-Art-Dialog (12.12.2026): Kästchen und Knöpfe in jeder Sprache
+        before = set(app.wurzel.winfo_children())
+        app.frage_pdf_art("probe.pdf")
+        for _ in range(6):
+            app.wurzel.update()
+        neu = [w for w in app.wurzel.winfo_children() if w not in before]
+        if not neu:
+            pruefe(False, "%s: PDF-Art-Dialog öffnet" % sprache)
+        else:
+            f = neu[-1]
+            texte: list[str] = []
+
+            def sammle(widget) -> None:
+                try:
+                    t = widget.cget("text")
+                    if t:
+                        texte.append(str(t))
+                except Exception:
+                    pass
+                for kind in widget.winfo_children():
+                    sammle(kind)
+
+            sammle(f)
+            namen = [k[0] for k in knopf_liste(f)]
+            pruefe(gui.TEXTE[sprache]["pdf_kasten"] in texte,
+                   "%s: PDF-Kästchen nennt die Textebene" % sprache)
+            pruefe(gui.TEXTE[sprache]["pdf_weiter"] in namen,
+                   "%s: PDF-Dialog hat »Weiter«" % sprache)
+            pruefe(gui.TEXTE[sprache]["k_abbrechen"] in namen,
+                   "%s: PDF-Dialog hat »Abbrechen«" % sprache)
+            f.destroy()
+
+        # 1c) Ergebnis-Dialog (12.12.2026): Öffnen-Knopf und Prüfhinweis
+        before = set(app.wurzel.winfo_children())
+        app.zeige_ergebnis(Path(tempfile.gettempdir()) / "probe-geschwaerzt.png", {})
+        for _ in range(4):
+            app.wurzel.update()
+        neu2 = [w for w in app.wurzel.winfo_children() if w not in before]
+        if not neu2:
+            pruefe(False, "%s: Ergebnis-Dialog öffnet" % sprache)
+        else:
+            f = neu2[-1]
+            texte2: list[str] = []
+
+            def sammle2(widget) -> None:
+                try:
+                    t = widget.cget("text")
+                    if t:
+                        texte2.append(str(t))
+                except Exception:
+                    pass
+                for kind in widget.winfo_children():
+                    sammle2(kind)
+
+            sammle2(f)
+            namen2 = [k[0] for k in knopf_liste(f)]
+            pruefe(gui.TEXTE[sprache]["ergebnis_hinweis"] in texte2,
+                   "%s: Ergebnis-Dialog erinnert an die Prüfung" % sprache)
+            pruefe(gui.TEXTE[sprache]["ergebnis_oeffnen"] in namen2,
+                   "%s: Ergebnis-Dialog hat »Ergebnis öffnen«" % sprache)
             f.destroy()
 
         # 2) Info-Dialog

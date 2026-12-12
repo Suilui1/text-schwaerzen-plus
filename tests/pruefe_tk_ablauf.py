@@ -242,6 +242,13 @@ def main() -> int:
             pruefe(gesehen[1][:3] == ["Nur Adressen und Namen", "Alles", "Nur markierte Wörter"],
                    "PDF bietet drei Möglichkeiten")
 
+    with abschnitt("Schritt 3 — PDF-Art: Vorgabe bleibt sicher"):
+        wahl, gesehen = frage_fahren(app, True, "brief.pdf",
+                                     ["Automatisch schwärzen", "Alles", "Weiter"])
+        pruefe(wahl == "alles", "PDF-Ablauf endet mit »alles« (war: %r)" % (wahl,))
+        pruefe(app.pdf_durchsuchbar is False,
+               "ohne Ankreuzen bleibt die Vorgabe das sichere Bild-PDF")
+
     with abschnitt("Schritt 1 — Abbrechen"):
         wahl, gesehen = frage_fahren(app, False, "foto.png", ["Abbrechen"])
         pruefe(wahl is None, "Abbrechen im ersten Schritt gibt None (war: %r)" % (wahl,))

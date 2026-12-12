@@ -624,32 +624,64 @@ TEXTE["ja"] = {
 
 
 
-# Texte für die PDF-Art (12.12.2026): Bild-PDF oder durchsuchbar mit Textebene.
+# Texte für die PDF-Art und den Ergebnis-Dialog (12.12.2026).
 _PDF_TEXTE = {
-    "de": {"pdf_art": "Wie soll das PDF gespeichert werden?",
-           "pdf_bild": "Bild-PDF (sicher)",
-           "pdf_suche": "Durchsuchbar (Textebene)"},
-    "en": {"pdf_art": "How should the PDF be saved?",
-           "pdf_bild": "Image PDF (safe)",
-           "pdf_suche": "Searchable (text layer)"},
-    "fr": {"pdf_art": "Comment enregistrer le PDF ?",
-           "pdf_bild": "PDF image (sûr)",
-           "pdf_suche": "Consultable (couche de texte)"},
-    "es": {"pdf_art": "¿Cómo guardar el PDF?",
-           "pdf_bild": "PDF de imagen (seguro)",
-           "pdf_suche": "Buscable (capa de texto)"},
-    "zh": {"pdf_art": "PDF 应如何保存？",
-           "pdf_bild": "图片 PDF（安全）",
-           "pdf_suche": "可搜索（文本层）"},
-    "it": {"pdf_art": "Come salvare il PDF?",
-           "pdf_bild": "PDF immagine (sicuro)",
-           "pdf_suche": "Ricercabile (livello di testo)"},
-    "pt": {"pdf_art": "Como guardar o PDF?",
-           "pdf_bild": "PDF de imagem (seguro)",
-           "pdf_suche": "Pesquisável (camada de texto)"},
-    "ja": {"pdf_art": "PDF をどう保存しますか？",
-           "pdf_bild": "画像 PDF（安全）",
-           "pdf_suche": "検索可能（テキスト層）"},
+    "de": {"pdf_titel": "PDF speichern",
+           "pdf_hinweis": "Die Vorgabe ist sicher: Jede Seite wird ein Bild. Der Text ist danach nicht mehr kopierbar.",
+           "pdf_kasten": "Durchsuchbares PDF (unsichtbare Textebene)",
+           "pdf_erklaerung": "Auf Wunsch bleibt das PDF durchsuchbar. Der geschwärzte Text bleibt trotzdem draußen.",
+           "pdf_weiter": "Weiter",
+           "ergebnis_oeffnen": "Ergebnis öffnen",
+           "ergebnis_hinweis": "Bitte das Ergebnis ansehen: Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher."},
+    "en": {"pdf_titel": "Save the PDF",
+           "pdf_hinweis": "The default is safe: every page becomes an image. The text can no longer be copied.",
+           "pdf_kasten": "Searchable PDF (invisible text layer)",
+           "pdf_erklaerung": "On request the PDF stays searchable. The redacted text still stays out.",
+           "pdf_weiter": "Continue",
+           "ergebnis_oeffnen": "Open result",
+           "ergebnis_hinweis": "Please check the result: names without an address or number are not reliably detected."},
+    "fr": {"pdf_titel": "Enregistrer le PDF",
+           "pdf_hinweis": "Par défaut, c'est sûr : chaque page devient une image. Le texte n'est plus copiable.",
+           "pdf_kasten": "PDF consultable (couche de texte invisible)",
+           "pdf_erklaerung": "Sur demande, le PDF reste consultable. Le texte masqué reste absent.",
+           "pdf_weiter": "Continuer",
+           "ergebnis_oeffnen": "Ouvrir le résultat",
+           "ergebnis_hinweis": "Vérifiez le résultat : les noms sans adresse ni numéro ne sont pas détectés de manière fiable."},
+    "es": {"pdf_titel": "Guardar el PDF",
+           "pdf_hinweis": "Por defecto es seguro: cada página se convierte en imagen. El texto ya no se puede copiar.",
+           "pdf_kasten": "PDF buscable (capa de texto invisible)",
+           "pdf_erklaerung": "Si se desea, el PDF sigue siendo buscable. El texto oculto sigue fuera.",
+           "pdf_weiter": "Continuar",
+           "ergebnis_oeffnen": "Abrir el resultado",
+           "ergebnis_hinweis": "Revisa el resultado: los nombres sin dirección ni número no se detectan de forma fiable."},
+    "zh": {"pdf_titel": "保存 PDF",
+           "pdf_hinweis": "默认为安全模式：每页都变成图片，文字之后无法复制。",
+           "pdf_kasten": "可搜索的 PDF（不可见文本层）",
+           "pdf_erklaerung": "如需可搜索，PDF 会保留文本层；被遮蔽的文字仍然不在其中。",
+           "pdf_weiter": "继续",
+           "ergebnis_oeffnen": "打开结果",
+           "ergebnis_hinweis": "请检查结果：没有地址或号码的姓名无法可靠识别。"},
+    "it": {"pdf_titel": "Salva il PDF",
+           "pdf_hinweis": "Per impostazione predefinita è sicuro: ogni pagina diventa un'immagine. Il testo non è più copiabile.",
+           "pdf_kasten": "PDF ricercabile (livello di testo invisibile)",
+           "pdf_erklaerung": "Su richiesta il PDF resta ricercabile. Il testo oscurato resta fuori.",
+           "pdf_weiter": "Continua",
+           "ergebnis_oeffnen": "Apri il risultato",
+           "ergebnis_hinweis": "Controlla il risultato: i nomi senza indirizzo o numero non vengono riconosciuti in modo affidabile."},
+    "pt": {"pdf_titel": "Guardar o PDF",
+           "pdf_hinweis": "Por padrão é seguro: cada página vira uma imagem. O texto deixa de ser copiável.",
+           "pdf_kasten": "PDF pesquisável (camada de texto invisível)",
+           "pdf_erklaerung": "Se desejar, o PDF continua pesquisável. O texto tarjado continua fora.",
+           "pdf_weiter": "Continuar",
+           "ergebnis_oeffnen": "Abrir o resultado",
+           "ergebnis_hinweis": "Confira o resultado: nomes sem endereço ou número não são reconhecidos com segurança."},
+    "ja": {"pdf_titel": "PDF を保存",
+           "pdf_hinweis": "既定は安全です：各ページが画像になり、文字はコピーできなくなります。",
+           "pdf_kasten": "検索可能な PDF（不可視のテキスト層）",
+           "pdf_erklaerung": "希望すると PDF は検索可能なままです。黒塗りした文字は含まれません。",
+           "pdf_weiter": "続ける",
+           "ergebnis_oeffnen": "結果を開く",
+           "ergebnis_hinweis": "結果を確認してください：住所や番号のない氏名は確実には認識できません。"},
 }
 for _code, _pdf_texte in _PDF_TEXTE.items():
     TEXTE.setdefault(_code, {}).update(_pdf_texte)
@@ -1883,12 +1915,10 @@ class App:
         # Nur bei PDFs: Bild-PDF (sicher) oder zusätzlich eine Textebene (durchsuchbar).
         self.pdf_durchsuchbar = False
         if ist_pdf:
-            art = self.frage_knopf(self.t["pdf_art"],
-                                   [("bild", self.t["pdf_bild"]),
-                                    ("suche", self.t["pdf_suche"])], dateiname)
+            art = self.frage_pdf_art(dateiname)
             if art is None:
                 return None
-            self.pdf_durchsuchbar = (art == "suche")
+            self.pdf_durchsuchbar = art
         return gewaehlt
 
     def frage_worte(self, bildpfad: Path) -> set[str] | None:
@@ -2076,7 +2106,7 @@ class App:
         else:
             zahlen = schwaeze_datei(quelle, ziel, modus, worte, behalten)
             self.merke_datei(ziel)      # Ergebnis gehört in die Liste (27.11.2026)
-            messagebox.showinfo(self.t["fertig"], self.berichts_text(ziel, zahlen))
+            self.zeige_ergebnis(ziel, zahlen)
 
     def berichts_text(self, ziel: Path, zahlen: dict) -> str:
         """Formuliert den Schlußbericht aus den gefundenen Arten."""
@@ -2085,6 +2115,69 @@ class App:
         teile = ", ".join("%s %d" % (regeln.bezeichnung(art, self.sprache), n)
                           for art, n in sorted(zahlen.items()))
         return teile + "\n\n" + str(ziel)
+
+    def zeige_ergebnis(self, ziel: Path, zahlen: dict) -> None:
+        """Zeigt das Ergebnis: Bericht, Prüfhinweis und Knopf zum Öffnen.
+
+        Anlaß 12.12.2026 (Julius: »ist die text app DAU«): Ein Laie findet die
+        Ergebnisdatei neben dem Original nicht und sieht den schwarzen Balken als
+        Beweis. Der Hinweis sagt, daß ein Blick nötig bleibt.
+        """
+        from . import gestaltung as g
+        fenster, rahmen = self._dialog(self.t.get("fertig", "Fertig"))
+        fenster.grab_set()
+        self._klein(rahmen, self.berichts_text(ziel, zahlen)).pack(anchor="w", pady=(0, 6))
+        self._klein(rahmen, self.t["ergebnis_hinweis"], leise=True).pack(anchor="w", pady=(0, 10))
+        knoepfe = tk.Frame(rahmen, bg=g.FARBE_HINTERGRUND)
+        knoepfe.pack(fill="x")
+        self._knopf(knoepfe, self.t["ergebnis_oeffnen"],
+                    lambda: self.oeffne_datei(ziel), haupt=True).pack(side="left")
+        self._knopf(knoepfe, self.t.get("k_schliessen", "Schließen"),
+                    fenster.destroy).pack(side="right")
+        self.wurzel.wait_window(fenster)
+
+    def oeffne_datei(self, pfad: Path) -> None:
+        """Öffnet die Datei im Standardprogramm des Systems."""
+        import os
+        import subprocess
+        import sys
+        try:
+            if os.name == "nt":
+                os.startfile(str(pfad))  # type: ignore[attr-defined]
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(pfad)])
+            else:
+                subprocess.Popen(["xdg-open", str(pfad)])
+        except Exception:
+            pass
+
+    def frage_pdf_art(self, dateiname: str = "") -> bool | None:
+        """Fragt, wie das PDF gespeichert wird: sicher (Vorgabe) oder durchsuchbar.
+
+        Anlaß 12.12.2026: Die dritte Knopffrage war für Laien zu technisch. Jetzt
+        ein Kästchen mit einem Satz Erklärung; die Vorgabe bleibt das sichere Bild-PDF.
+        """
+        from . import gestaltung as g
+        fenster, rahmen = self._dialog(self.t["pdf_titel"])
+        fenster.grab_set()
+        if dateiname:
+            self._klein(rahmen, dateiname, gross=True).pack(anchor="w", pady=(0, 6))
+        self._klein(rahmen, self.t["pdf_hinweis"]).pack(anchor="w", pady=(0, 8))
+        var = tk.BooleanVar(value=False)
+        ttk.Checkbutton(rahmen, text=self.t["pdf_kasten"], variable=var).pack(anchor="w")
+        self._klein(rahmen, self.t["pdf_erklaerung"], leise=True).pack(anchor="w", pady=(2, 10))
+        ergebnis: list[bool | None] = [None]
+
+        def weiter() -> None:
+            ergebnis[0] = bool(var.get())
+            fenster.destroy()
+
+        knoepfe = tk.Frame(rahmen, bg=g.FARBE_HINTERGRUND)
+        knoepfe.pack(fill="x")
+        self._knopf(knoepfe, self.t["pdf_weiter"], weiter, haupt=True).pack(side="left")
+        self._knopf(knoepfe, self.t["k_abbrechen"], fenster.destroy).pack(side="right")
+        self.wurzel.wait_window(fenster)
+        return ergebnis[0]
 
     def zeige_fortschritt(self, quelle: Path, ziel: Path, modus: str,
                           worte: set[str], behalten, durchsuchbar: bool = False) -> None:
@@ -2134,7 +2227,7 @@ class App:
                 _seiten, zahlen = ergebnis.get("wert", (0, {}))
                 if ziel.exists():
                     self.merke_datei(ziel)   # Ergebnis gehört in die Liste (27.11.2026)
-                messagebox.showinfo(self.t["fertig"], self.berichts_text(ziel, zahlen))
+                self.zeige_ergebnis(ziel, zahlen)
 
         fenster.after(120, nachsehen)
         self.wurzel.wait_window(fenster)

@@ -29,6 +29,7 @@ Der Name sagt, was es tut: geschwärzt wird der *Text* im Bild, nicht das Bild.
 - **Durchsuchbares PDF (auf Wunsch):** ergänzt eine unsichtbare Textebene — das geschwärzte PDF bleibt durchsuchbar, der entfernte Text bleibt draußen
 - **Textdateien ansehen und durchsuchen:** eigenes Fenster, Treffer markiert und gezählt
 - **Acht Sprachen** in der Oberfläche (de, en, fr, es, it, pt, ja, zh)
+- **Nach dem Speichern:** das Ergebnis liegt neben dem Original — mit **Ergebnis öffnen** und dem Hinweis, es anzusehen
 
 ## Vergleich mit bekannten Alternativen
 
