@@ -75,6 +75,10 @@ Type: filesandordirs; Name: "{app}"
 ; Ordner und zwei Prozesse zurück. Deshalb wird sie vorher beendet.
 Filename: "taskkill.exe"; Parameters: "/F /T /IM ""Text schwärzen Plus.exe"""; \
     Flags: runhidden; RunOnceId: "BeendeApp"
+; 13.12.2026: Der Beleg 2.10.93 ließ den Ordner stehen — die Texterkennung (tesseract.exe)
+; lief noch im Programmordner und hielt die Dateien. Sie wird jetzt mit beendet.
+Filename: "taskkill.exe"; Parameters: "/F /IM ""tesseract.exe"""; \
+    Flags: runhidden; RunOnceId: "BeendeTesseract"
 
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;
