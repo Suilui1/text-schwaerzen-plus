@@ -97,6 +97,53 @@ def main() -> int:
         weg = a.ziel_ordner("2.10.7")
         pruefe(weg.name == "Text-schwaerzen-2.10.7", "Zielordner trägt die Fassung (%s)" % weg.name)
 
+        # 6. Installer-Auswahl nach Architektur (13.12.2026): Die macOS-DMG ist
+        # arm64; auf dem Intel-Mac gehört dort das Intel-ZIP hin.
+        inst_assets = [{"name": "Text-schwaerzen-macos.dmg"},
+                       {"name": "Text-schwaerzen-Plus-macos-intel.zip"}]
+        alte_machine = a.platform.machine
+        try:
+            a.platform.machine = lambda: "x86_64"
+            gewaehlt = a.finde_installer(inst_assets, "macos")
+            pruefe(gewaehlt is not None and gewaehlt["name"].endswith("macos-intel.zip"),
+                   "Intel-Mac bekommt das Intel-ZIP")
+            a.platform.machine = lambda: "arm64"
+            gewaehlt = a.finde_installer(inst_assets, "macos")
+            pruefe(gewaehlt is not None and gewaehlt["name"].endswith(".dmg"),
+                   "Apple-Silicon-Mac bekommt die DMG")
+        finally:
+            a.platform.machine = alte_machine
+
+        # 7. Intel-ZIP wirklich installieren (nur auf macOS, mit ditto -xk)
+        if a.plattform() == "macos":
+            quelle = ordner / "Text schwärzen Plus.app"
+            (quelle / "Contents" / "MacOS").mkdir(parents=True)
+            exe = quelle / "Contents" / "MacOS" / "Text-schwaerzen-Plus"
+            exe.write_text("#!/bin/sh\necho test\n", encoding="utf-8")
+            exe.chmod(0o755)
+            (quelle / "Contents" / "Info.plist").write_text("<plist/>", encoding="utf-8")
+            ziel_app = ordner / "Ziel.app"
+            ziel_app.mkdir()
+            (ziel_app / "alt.txt").write_text("alt", encoding="utf-8")
+            ok, wohin = a.app_ersetzen(quelle, ziel_app)
+            pruefe(ok and Path(wohin) == ziel_app and (ziel_app / "Contents" / "Info.plist").exists(),
+                   "app_ersetzen legt die neue App ins Ziel")
+            pruefe(not (ziel_app / "alt.txt").exists(), "alte App wurde ersetzt")
+            paket_zip = ordner / "Text-schwaerzen-Plus-macos-intel.zip"
+            with zipfile.ZipFile(paket_zip, "w") as z:
+                for datei in quelle.rglob("*"):
+                    if datei.is_file():
+                        z.write(datei, datei.relative_to(ordner))
+            alte_ziel = a.ziel_app
+            try:
+                a.ziel_app = lambda: ziel_app
+                ok, weg = a.installiere(paket_zip, ordner / "ziel-intel")
+            finally:
+                a.ziel_app = alte_ziel
+            pruefe(ok and weg.startswith("app-ersetzt:"), "Intel-ZIP wird installiert")
+            pruefe((ziel_app / "Contents" / "MacOS" / "Text-schwaerzen-Plus").exists(),
+                   "App aus dem ZIP liegt im Ziel")
+
     print()
     if befunde:
         print("%d Befund(e):" % len(befunde))

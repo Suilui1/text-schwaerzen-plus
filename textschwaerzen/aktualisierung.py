@@ -157,13 +157,27 @@ def finde_installer(assets: list[dict], hier: str | None = None) -> dict | None:
       Linux   → das tar.gz (wird entpackt; ein .deb bräuchte sudo)
     """
     hier = hier or plattform()
+    if hier == "macos":
+        intel = platform.machine().lower() in ("x86_64", "i386")
+        if intel:
+            for a in assets:
+                name = (a.get("name") or "").lower()
+                if "alle-systeme" in name:
+                    continue
+                if "intel" in name and name.endswith(".zip"):
+                    return a
+        for a in assets:
+            name = (a.get("name") or "").lower()
+            if "alle-systeme" in name:
+                continue
+            if name.endswith(".dmg"):
+                return a
+        return finde_archiv(assets, hier)
     for a in assets:
         name = (a.get("name") or "").lower()
         if "alle-systeme" in name:
             continue
         if hier == "windows" and name.endswith("-setup.exe"):
-            return a
-        if hier == "macos" and name.endswith(".dmg"):
             return a
         if hier == "linux" and name.endswith(".tar.gz"):
             return a
@@ -198,6 +212,7 @@ def installiere(datei: Path, ziel: Path) -> tuple[bool, str]:
     danach beenden, weil seine Dateien ersetzt werden.
     """
     import subprocess
+    import tempfile
     name = datei.name.lower()
     if name.endswith("-setup.exe"):
         # 5.12.2026: Der Installer schließt die App (/CLOSEAPPLICATIONS). Danach startet
@@ -240,6 +255,22 @@ def installiere(datei: Path, ziel: Path) -> tuple[bool, str]:
                               "/CLOSEAPPLICATIONS"],
                              creationflags=flags, startupinfo=info)
             return True, "installer"
+    if name.endswith(".zip") and plattform() == "macos":
+        # Intel-Fassung (13.12.2026): Die DMG ist arm64; das ZIP trägt die x86_64-App.
+        ziel_pfad = ziel_app()
+        if ziel_pfad is None:
+            return False, "Kein App-Ziel gefunden."
+        with tempfile.TemporaryDirectory() as tmp:
+            # ditto -xk erhält das Ausführbar-Bit (normales Entpacken verliert es).
+            lauf = subprocess.run(["ditto", "-xk", str(datei), tmp],
+                                  capture_output=True, text=True, timeout=600)
+            if lauf.returncode != 0:
+                return False, (lauf.stderr or "ZIP entpacken gescheitert").strip()
+            apps = sorted(Path(tmp).glob("*.app"))
+            if not apps:
+                return False, "Im ZIP liegt keine App."
+            ok, wohin = app_ersetzen(apps[0], ziel_pfad)
+            return (True, "app-ersetzt:" + wohin) if ok else (False, wohin)
     if name.endswith(".dmg"):
         # Erst still installieren (5.12.2026): DMG einhängen, App kopieren, aushängen.
         # Erst wenn das scheitert, wird die DMG wie bisher im Finder geöffnet.
@@ -316,13 +347,62 @@ def dmg_aushaengen(punkt: Path) -> None:
         pass
 
 
-def app_aus_dmg_installieren(dmg: Path, ziel_app: Path | None = None) -> tuple[bool, str]:
-    """Die App aus einer DMG still nach »Programme« kopieren (5.12.2026).
+def _arch_passt(app: Path) -> bool:
+    """Paßt die App zu diesem Rechner? (13.12.2026)
 
-    Rückgabe: (erfolg, meldung) — meldung ist der Pfad der installierten App oder
-    ein Fehlertext. Scheitert etwas, bleibt es beim bisherigen Weg (Finder öffnen).
+    Anlaß: Auf dem Intel-Mac wurde die ARM-DMG installiert; die App war danach
+    arm64 und startete nicht. Die Prüfung verhindert, daß das still passiert.
     """
     import subprocess
+    binär = Path(app) / "Contents" / "MacOS"
+    dateien = sorted(binär.glob("*")) if binär.is_dir() else []
+    if not dateien:
+        return True
+    lauf = subprocess.run(["lipo", "-archs", str(dateien[0])],
+                          capture_output=True, text=True)
+    if lauf.returncode != 0:
+        return True          # kein Mach-O (Test-App) — nicht blockieren
+    archs = (lauf.stdout or "").lower()
+    eigene = platform.machine().lower()
+    if eigene in ("x86_64", "i386"):
+        return "x86_64" in archs or "i386" in archs
+    return "arm64" in archs
+
+
+def app_ersetzen(quelle: Path, ziel_app: Path | None = None) -> tuple[bool, str]:
+    """Eine App still ersetzen — gemeinsamer Weg für DMG und Intel-ZIP."""
+    import subprocess
+    quelle = Path(quelle)
+    if not _arch_passt(quelle):
+        return False, ("Die neue Fassung paßt nicht zu diesem Rechner "
+                       "(andere Architektur).")
+    ziel = Path(ziel_app) if ziel_app else (Path("/Applications") / quelle.name)
+    if not os.access(ziel.parent, os.W_OK):
+        ziel = Path.home() / "Applications" / quelle.name
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+    zwischen = ziel.with_name(ziel.name + ".neu")
+    if zwischen.exists():
+        shutil.rmtree(zwischen, ignore_errors=True)
+    # ditto erhält Rechte und Symbol; -rsrc fuer erweiterte Angaben
+    lauf = subprocess.run(["ditto", str(quelle), str(zwischen)],
+                          capture_output=True, text=True, timeout=600)
+    if lauf.returncode != 0:
+        shutil.rmtree(zwischen, ignore_errors=True)
+        return False, (lauf.stderr or "ditto fehlgeschlagen").strip()
+    if ziel.exists():
+        alt = ziel.with_name(ziel.name + ".alt")
+        shutil.rmtree(alt, ignore_errors=True)
+        ziel.rename(alt)
+        zwischen.rename(ziel)
+        shutil.rmtree(alt, ignore_errors=True)
+    else:
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        zwischen.rename(ziel)
+    return True, str(ziel)
+
+
+def app_aus_dmg_installieren(dmg: Path, ziel_app: Path | None = None) -> tuple[bool, str]:
+    """Die App aus einer DMG still nach »Programme« kopieren (5.12.2026)."""
     punkt, fehler = dmg_einbinden(Path(dmg))
     if punkt is None:
         return False, fehler or "DMG ließ sich nicht einbinden"
@@ -330,31 +410,7 @@ def app_aus_dmg_installieren(dmg: Path, ziel_app: Path | None = None) -> tuple[b
         apps = sorted(punkt.glob("*.app"))
         if not apps:
             return False, "In der DMG liegt keine App"
-        quelle = apps[0]
-        ziel = Path(ziel_app) if ziel_app else (Path("/Applications") / quelle.name)
-        if not os.access(ziel.parent, os.W_OK):
-            ziel = Path.home() / "Applications" / quelle.name
-            ziel.parent.mkdir(parents=True, exist_ok=True)
-        zwischen = ziel.with_name(ziel.name + ".neu")
-        if zwischen.exists():
-            shutil.rmtree(zwischen, ignore_errors=True)
-        # ditto erhält Rechte und Symbol; -rsrc fuer erweiterte Angaben
-        lauf = subprocess.run(["ditto", str(quelle), str(zwischen)],
-                              capture_output=True, text=True, timeout=600)
-        if lauf.returncode != 0:
-            shutil.rmtree(zwischen, ignore_errors=True)
-            return False, (lauf.stderr or "ditto fehlgeschlagen").strip()
-        if ziel.exists():
-            # Erst danach die laufende App ersetzen: der Aufrufer beendet sie vorher.
-            alt = ziel.with_name(ziel.name + ".alt")
-            shutil.rmtree(alt, ignore_errors=True)
-            ziel.rename(alt)
-            zwischen.rename(ziel)
-            shutil.rmtree(alt, ignore_errors=True)
-        else:
-            ziel.parent.mkdir(parents=True, exist_ok=True)
-            zwischen.rename(ziel)
-        return True, str(ziel)
+        return app_ersetzen(apps[0], ziel_app)
     finally:
         dmg_aushaengen(punkt)
 
@@ -374,7 +430,10 @@ def starte_neu(pfad: str, verzoegerung: float = 1.2) -> bool:
         """Startet das Programm nach dem Austausch neu — je System mit dem passenden Befehl."""
         try:
             if sys.platform == "darwin":
-                subprocess.Popen(["open", "-a", pfad])
+                if str(pfad).endswith(".app"):
+                    subprocess.Popen(["open", str(pfad)])
+                else:
+                    subprocess.Popen([sys.executable, str(pfad)])
             elif sys.platform.startswith("win"):
                 os.startfile(pfad)          # startet dieselbe Datei wie ein Doppelklick
             else:

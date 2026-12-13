@@ -1272,6 +1272,8 @@ class App:
                         "update_neustart",
                         "Fertig. Die neue Fassung ist installiert — das Programm startet neu."))
                     akt.starte_neu(app)
+                    # Die alte App schließt sich, damit der Neustart wirklich einer ist.
+                    self.wurzel.after(1800, self.wurzel.destroy)
                     knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
                                         lambda: (fenster.destroy(), self.wurzel.destroy()),
                                         haupt=True)
@@ -1318,6 +1320,7 @@ class App:
                             "Fertig. Die neue Fassung ist installiert — das Programm "
                             "startet neu."))
                         akt.starte_neu(str(neu_start))
+                        self.wurzel.after(1800, self.wurzel.destroy)
                         knopf = self._knopf(rahmen, self.t.get("k_schliessen", "Schließen"),
                                             lambda: (fenster.destroy(), self.wurzel.destroy()),
                                             haupt=True)
