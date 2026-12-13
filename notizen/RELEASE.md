@@ -1,13 +1,10 @@
-# Text schwärzen Plus 2.10.92 — easier on the first look
+# Text schwärzen Plus 2.10.93 — the update repairs the Intel Mac
 
-After redacting, the program now shows what happened and offers **Open result** — so the
-file is easy to find. Next to it stands a reminder: please look at the result, because
-names without an address or number are not reliably detected.
+On Intel Macs the built-in update used to fetch the Apple-silicon build; the app then did
+not start, although it said “the program restarts”. Now the Intel Mac gets the Intel build,
+the update checks the architecture before replacing (and says clearly when it does not
+match), and the restart really opens the app. The old version quits after the update.
 
-Saving a PDF is simpler too. The safe image PDF stays the default; the searchable version
-is now a single checkbox with one sentence of explanation instead of a third button
-question.
-
-- Choose per PDF: image PDF (safe) or searchable (text layer) — one checkbox.
-- After saving: **Open result** and a reminder to check it.
-- Eight languages, Windows, Linux, macOS and Android — same source, one build.
+- On Intel: the Intel ZIP; on Apple silicon: the DMG.
+- Architecture check: no wrong build, no false “restarts”.
+- The restart opens the app; the old version quits.
