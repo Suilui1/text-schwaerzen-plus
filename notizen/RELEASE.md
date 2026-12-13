@@ -1,9 +1,7 @@
-# Text schwärzen Plus 2.10.94 — clean uninstall
+# Text schwärzen Plus 2.10.95 — the restart starts the new version
 
-The uninstaller now leaves no program folder behind: it also stops the text recognition
-running inside the folder before it cleans up. Updating from 2.10.93, the new version starts
-by itself.
+After an update, the new version now opens by itself: the restart forces a new instance
+instead of activating the old one that is still running.
 
-- The uninstaller stops the program and the text recognition, then removes the folder
-  completely.
-- The update from 2.10.93 restarts the app itself.
+- The restart opens a new instance; the old version quits.
+- No more “update finished, but nothing starts”.

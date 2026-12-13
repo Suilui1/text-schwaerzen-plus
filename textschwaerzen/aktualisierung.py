@@ -431,7 +431,10 @@ def starte_neu(pfad: str, verzoegerung: float = 1.2) -> bool:
         try:
             if sys.platform == "darwin":
                 if str(pfad).endswith(".app"):
-                    subprocess.Popen(["open", str(pfad)])
+                    # 13.12.2026: -n erzwingt eine NEUE Instanz. Ohne -n aktivierte open
+                    # die noch laufende alte App (der Neustart kommt 1,2 s vor dem
+                    # Schließen) — danach lief nichts.
+                    subprocess.Popen(["open", "-n", str(pfad)])
                 else:
                     subprocess.Popen([sys.executable, str(pfad)])
             elif sys.platform.startswith("win"):
