@@ -1130,6 +1130,15 @@ jobs:
             done < .github/meilensteine.txt
           fi
           echo "Behalten: $BEHALTEN"
+          # 13.12.2026: Die VORIGE Fassung bleibt als Rückfall. Anlaß: 3.145.202 war
+          # schon gelöscht, als 203 zurückgezogen werden sollte (AGENTS.md, 13.12.).
+          VORIGE=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+              --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[].tagName' \
+              | grep -vx "$GITHUB_REF_NAME" | head -1)
+          if [ -n "$VORIGE" ]; then
+            BEHALTEN="$BEHALTEN,$VORIGE"
+            echo "Vorige Fassung bleibt: $VORIGE"
+          fi
           gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
               --json tagName,isLatest --jq '.[] | .tagName' | while read -r tag; do
             fall=${BEHALTEN}
