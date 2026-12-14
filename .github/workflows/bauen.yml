@@ -217,7 +217,11 @@ jobs:
             curl -L -o tessdata/deu.traineddata "https://github.com/tesseract-ocr/tessdata_fast/raw/main/deu.traineddata"
 
       - name: Tesseract und Sprachdatei (macOS)
-        if: startsWith(matrix.system, 'macos')
+        # Nur Apple Silicon (14.12.2026): Auf dem Intel-MacBook geht brew nicht
+        # (Julius: »brew geht nicht auf intel, das hatten wir schon«); der CI-Läufer
+        # macos-15-intel hing hier reproduzierbar. Der Intel-Bau erkennt über Apple
+        # Vision (vorlage/vision-ocr ist für x86_64 und arm64 gebaut).
+        if: matrix.system == 'macos'
         run: |
           brew install tesseract
           mkdir -p tessdata
