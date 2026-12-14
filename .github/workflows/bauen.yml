@@ -905,7 +905,7 @@ jobs:
             # -p android statt »cd android«: Der Emulator-Schritt führt seine Zeilen
             # einzeln aus, ein cd wirkt nicht — Gradle suchte im Wurzelordner und brach ab
             # (»Directory … does not contain a Gradle build«, 1.12.2026).
-            gradle -p android :app:connectedDebugAndroidTest --no-daemon
+            gradle -p android :app:connectedDebugAndroidTest --no-daemon -PciTestbau=true
 
       # 3.12.2026: Der Emulator-Schritt hat »continue-on-error«, damit ein nicht startender
       # Emulator den Bau nicht rot macht. Dadurch blieben aber ECHTE Testfehlschläge unsichtbar:

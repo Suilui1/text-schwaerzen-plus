@@ -3,6 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// CI-Gerätetests (14.12.2026): Der GitHub-Emulator ist x86_64. Mit nur arm64 stürzte
+// ML Kit dort ab (CI-Lauf 49350785457, StapelTest). -PciTestbau=true nimmt x86_64 für
+// den Testbau hinzu; die ausgelieferte Fassung bleibt arm64 (16-KB-Warnung).
+val ciTestbau = (project.findProperty("ciTestbau") as String?) == "true"
+
 android {
     namespace = "de.juliusk.textschwaerzen"
     compileSdk = 34
@@ -61,7 +66,8 @@ android {
         // nicht 16-KB-tauglich; Android 16 zeigte deshalb beim Start die Warnung
         // »nicht mit 16 KB kompatibel«. arm64 deckt alle Geräte seit 2017.
         ndk {
-            abiFilters += listOf("arm64-v8a")
+            abiFilters += if (ciTestbau) listOf("arm64-v8a", "x86_64")
+                           else listOf("arm64-v8a")
         }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
