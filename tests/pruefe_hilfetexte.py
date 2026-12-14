@@ -192,11 +192,19 @@ def main() -> int:
     treffer = befunde(rechner, android)
     print("Info-Texte gegen die Merkmalsliste (acht Sprachen)")
     for sprache in SPRACHEN:
-        print("  ok    Rechner %-2s: %d Merkmale, Apple Vision, Tesseract"
-              % (sprache, len(RECHNER_PFLICHT)))
+        eigene = [b for b in treffer if b.startswith("Rechner %s:" % sprache)]
+        if eigene:
+            print("  FEHL  Rechner %-2s: %d Befund(e)" % (sprache, len(eigene)))
+        else:
+            print("  ok    Rechner %-2s: %d Merkmale, Apple Vision, Tesseract"
+                  % (sprache, len(RECHNER_PFLICHT)))
     for sprache in KT_SPRACHEN:
-        print("  ok    Android %-2s: %d Merkmale, ML Kit"
-              % (sprache, len(ANDROID_PFLICHT)))
+        eigene = [b for b in treffer if b.startswith("Android %s:" % sprache)]
+        if eigene:
+            print("  FEHL  Android %-2s: %d Befund(e)" % (sprache, len(eigene)))
+        else:
+            print("  ok    Android %-2s: %d Merkmale, ML Kit"
+                  % (sprache, len(ANDROID_PFLICHT)))
     if treffer:
         print()
         print("%d Befund(e):" % len(treffer))
