@@ -86,6 +86,8 @@ class Editor:
         # weil stderr ins Leere schreibt.
         """Lädt das Bild oder PDF und baut das Fenster."""
         self.sprache = sprache
+        from .editor_texte import TEXTE as _ED
+        self.t = _ED.get(sprache, _ED["de"])
         self.dokument = Dokument(pfad)
         self.seite = 0
         self.werkzeug = "kasten"
@@ -108,7 +110,7 @@ class Editor:
             self._eigene_wurzel.withdraw()              # unsichtbar, nur als Meister
             _wurzel = self._eigene_wurzel
         self.fenster = tk.Toplevel(_wurzel)
-        self.fenster.title("Markieren — " + pfad.name + " · Text schwärzen Plus")
+        self.fenster.title(self.t["ed_titel"] + " — " + pfad.name + " · Text schwärzen Plus")
         # Maße aus dem BILDSCHIRM, nicht fest (29.11.2026): „1100x760" paßte auf einem
         # 1366x768-Rechner nicht — die oberen Knopfreihen und die untere Zeile waren
         # abgeschnitten, und keine Prüfung hatte die Fenstermaße je angesehen.
@@ -190,7 +192,7 @@ class Editor:
             # Seit 30.11.2026 wird der GEWÄHLTE Knopf hervorgehoben (hellere Fläche,
             # kräftigerer Rand): „die werkzeugauswahl ist unübersichtlich" — man sah nicht,
             # welches Werkzeug gilt.
-            knopf = g.RunderKnopf(leiste, text=text, breite=150,
+            knopf = g.RunderKnopf(leiste, text=self.t["art_" + wert], breite=150,
                                   command=lambda w=wert: self.setze_werkzeug(w))  # type: ignore[misc]
             knopf.grid(row=i // 5, column=i % 5, padx=2, pady=2, sticky="ew")
             self.werkzeug_knoepfe[wert] = knopf
@@ -201,22 +203,25 @@ class Editor:
         # Die drei Felder werden je Werkzeug aus- oder eingeschaltet. Vorher standen sie
         # immer bedienbar da, auch wenn sie nichts bewirkten (Julius, 25.11.2026; in der
         # macOS-App zuerst gefunden, hier nachgezogen).
-        ttk.Label(extras, style="Palette.TLabel", text="Verwisch-Stil:").pack(side="left", padx=(0, 4))
-        self.stil = tk.StringVar(value="weich")
+        ttk.Label(extras, style="Palette.TLabel", text=self.t["lbl_verwisch_stil"]).pack(side="left", padx=(0, 4))
+        self.stil = tk.StringVar(value=STILE["weich"])
         # Gerundete Auswahlfelder statt ttk.Combobox (30.11.2026): Die Systemfelder waren
         # eckig, hatten einen hellen Pfeilkasten und eine WEISSE Auswahlliste — Julius:
         # „keine abgerundeten felder". RundeAuswahl zeichnet Fläche, Wert und Pfeil im
         # Farbsatz und öffnet eine Liste in denselben Farben.
-        self.feld_stil = g.RundeAuswahl(extras, self.stil, *STILE.values(), breite=150)
+        self.feld_stil = g.RundeAuswahl(extras, self.stil, *STILE.values(), breite=150,
+                                        anzeige={v: self.t["stil_" + k] for k, v in STILE.items()})
         self.feld_stil.pack(side="left", padx=(0, 12))
-        ttk.Label(extras, style="Palette.TLabel", text="Schriftgröße:").pack(side="left", padx=(0, 4))
+        ttk.Label(extras, style="Palette.TLabel", text=self.t["lbl_schriftgroesse"]).pack(side="left", padx=(0, 4))
         self.groesse = tk.StringVar(value="18")
         self.feld_groesse = g.RundeAuswahl(extras, self.groesse, *["12", "16", "18", "24", "32", "48"],
                                            breite=74)
         self.feld_groesse.pack(side="left", padx=(0, 12))
-        ttk.Label(extras, style="Palette.TLabel", text="Stempel:").pack(side="left", padx=(0, 4))
-        self.stempel_wahl = tk.StringVar(value=STEMPEL[0])
-        self.feld_stempel = g.RundeAuswahl(extras, self.stempel_wahl, *STEMPEL, breite=150)
+        ttk.Label(extras, style="Palette.TLabel", text=self.t["lbl_stempel"]).pack(side="left", padx=(0, 4))
+        self._stempel = [self.t["stempel_" + k] for k in (
+            "GEPRUEFT", "VERTRAULICH", "KOPIE", "ENTWURF", "UNGUELTIG", "BEZAHLT", "ERLEDIGT")]
+        self.stempel_wahl = tk.StringVar(value=self._stempel[0])
+        self.feld_stempel = g.RundeAuswahl(extras, self.stempel_wahl, *self._stempel, breite=150)
         self.feld_stempel.pack(side="left")
 
         # DRITTE Leiste für Pfeil, Farbe, Dicke, Anzeige (30.11.2026).
@@ -232,38 +237,44 @@ class Editor:
         # Farbe und Dicke (Julius, 27.11.2026: „keine optionen bei pfeil ect."). Vorher war
         # die Farbe je Werkzeug fest verdrahtet, eine Dicke gab es gar nicht.
         # Pfeil-Stil (Julius, 27.11.2026: „pfeilstile fehlen") — nur beim Pfeil bedienbar.
-        ttk.Label(extras2, style="Palette.TLabel", text="Pfeil:").pack(side="left", padx=(0, 4))
+        ttk.Label(extras2, style="Palette.TLabel", text=self.t["lbl_pfeil"]).pack(side="left", padx=(0, 4))
         self.pfeil_stil = tk.StringVar(value=PFEIL_STILE["rechts"])
         self.feld_pfeil = g.RundeAuswahl(extras2, self.pfeil_stil, *PFEIL_STILE.values(),
-                                         breite=150)
+                                         breite=150,
+                                         anzeige={v: self.t["pfeil_" + k] for k, v in PFEIL_STILE.items()})
         self.feld_pfeil.pack(side="left", padx=(0, 18))
 
-        ttk.Label(extras2, style="Palette.TLabel", text="Farbe:").pack(side="left", padx=(0, 4))
+        ttk.Label(extras2, style="Palette.TLabel", text=self.t["lbl_farbe"]).pack(side="left", padx=(0, 4))
         self.farbe_wahl = tk.StringVar(value="wie Werkzeug")
         self.feld_farbe = g.RundeAuswahl(extras2, self.farbe_wahl,
-                                         *["wie Werkzeug", *list(WAHL_FARBEN.keys())], breite=165)
+                                         *["wie Werkzeug", *list(WAHL_FARBEN.keys())], breite=165,
+                                         anzeige={"wie Werkzeug": self.t["farbe_wie"],
+                                                  **{k: self.t["farbe_" + v] for k, v in (
+                                                      ("Schwarz", "schwarz"), ("Rot", "rot"),
+                                                      ("Gelb", "gelb"), ("Blau", "blau"),
+                                                      ("Grün", "gruen"), ("Weiß", "weiss"))}})
         self.feld_farbe.pack(side="left", padx=(0, 18))
-        ttk.Label(extras2, style="Palette.TLabel", text="Dicke:").pack(side="left", padx=(0, 4))
+        ttk.Label(extras2, style="Palette.TLabel", text=self.t["lbl_dicke"]).pack(side="left", padx=(0, 4))
         self.dicke_wahl = tk.StringVar(value="4")
         self.feld_dicke = g.RundeAuswahl(extras2, self.dicke_wahl, *["2", "4", "8", "12", "20"],
                                          breite=74)
         self.feld_dicke.pack(side="left", padx=(0, 18))
-        ttk.Label(extras2, style="Palette.TLabel", text="Anzeige:").pack(side="left", padx=(0, 4))
+        ttk.Label(extras2, style="Palette.TLabel", text=self.t["lbl_anzeige"]).pack(side="left", padx=(0, 4))
         self.zoom_text = tk.StringVar(value="100 %")
         ttk.Label(extras2, style="Palette.TLabel", textvariable=self.zoom_text, width=7).pack(side="left")
-        g.RunderKnopf(extras2, text="Einpassen", command=self.einpassen).pack(side="left", padx=4)
+        g.RunderKnopf(extras2, text=self.t["btn_einpassen"], command=self.einpassen).pack(side="left", padx=4)
 
         unten = ttk.Frame(self.fenster, padding=6, style="Palette.TFrame")
         unten.pack(fill="x")
-        g.RunderKnopf(unten, text="Rückgängig", command=self.rueckgaengig).pack(side="left", padx=2)
-        g.RunderKnopf(unten, text="Alles löschen", command=self.leeren).pack(side="left", padx=2)
+        g.RunderKnopf(unten, text=self.t["btn_rueckgaengig"], command=self.rueckgaengig).pack(side="left", padx=2)
+        g.RunderKnopf(unten, text=self.t["btn_alles_loeschen"], command=self.leeren).pack(side="left", padx=2)
         g.RunderKnopf(unten, text="−", command=lambda: self.zoome(1 / 1.25)).pack(side="left", padx=(16, 2))
         g.RunderKnopf(unten, text="+", command=lambda: self.zoome(1.25)).pack(side="left", padx=2)
         # »Schließen« als eigener Knopf (30.11.2026): Julius — »ein fenster schliessen knopf
         # ist sinnvoll«. Bisher schloß nur das rote Fensterkreuz.
-        g.RunderKnopf(unten, text="Schließen", command=self.schliessen).pack(side="right",
+        g.RunderKnopf(unten, text=self.t["btn_schliessen"], command=self.schliessen).pack(side="right",
                                                                           padx=2)
-        g.RunderKnopf(unten, text="Speichern", command=self.speichern).pack(side="right", padx=2)
+        g.RunderKnopf(unten, text=self.t["btn_speichern"], command=self.speichern).pack(side="right", padx=2)
 
         if self.dokument.ist_pdf:
             self.seiten_label = ttk.Label(unten, style="Palette.TLabel", text="")
@@ -276,10 +287,10 @@ class Editor:
             # wie im Hauptfenster) und eine eigene Reihe, damit nichts abgeschnitten wird.
             suche = ttk.Frame(self.fenster, padding=6, style="Palette.TFrame")
             suche.pack(fill="x")
-            ttk.Label(suche, style="Palette.TLabel", text="Suchen:").pack(side="left", padx=(0, 4))
+            ttk.Label(suche, style="Palette.TLabel", text=self.t["lbl_suchen"]).pack(side="left", padx=(0, 4))
             self.suchfeld = g.RundesFeld(suche, textvariable=tk.StringVar(), breite=260)
             self.suchfeld.pack(side="left", padx=(0, 8))
-            g.RunderKnopf(suche, text="Finden", command=self.suchen).pack(side="left")
+            g.RunderKnopf(suche, text=self.t["btn_finden"], command=self.suchen).pack(side="left")
 
         rahmen = ttk.Frame(self.fenster, style="Palette.TFrame")
         rahmen.pack(fill="both", expand=True)
@@ -579,7 +590,13 @@ class Editor:
     # ---------------------------------------------------------------- Suche
 
     def suchen(self) -> None:
-        """Markiert alle Treffer des Suchbegriffs im Dokumenttext."""
+        """Markiert alle Treffer des Suchbegriffs — im Text oder per Erkennung.
+
+        14.12.2026 (Julius' Bild »Nicht gefunden: gamma«): Ein Ergebnis-PDF der App
+        besteht nur aus Bildern; `search_for` findet dort nichts, obwohl der Text
+        sichtbar ist. Deshalb wird eine Seite OHNE Textebene erkannt und der sichtbare
+        Text durchsucht. Die Meldung sagt, wenn per Erkennung gesucht wurde.
+        """
         begriff = self.suchfeld.get().strip()
         if not begriff:
             return
@@ -587,38 +604,85 @@ class Editor:
             import pymupdf as fitz
         except ImportError:
             import fitz
+        import tempfile
+
+        from .erkennung import TesseractFehlt, erkenne_worte
+
         # ALLE Seiten durchsuchen (30.11.2026). Julius: »welchen sinn hat suchen wenn ich
         # txt nicht vollständig bearbeiten kann«. Zuvor suchte es NUR auf der angezeigten
         # Seite und schwärzte dort — bei einem 38-Seiten-Dokument also fast nichts.
         # Jetzt wird jede Seite durchsucht, auf jeder Trefferseite ein Kasten gesetzt und
         # das Ergebnis je Seite gemeldet.
         gefunden: dict[int, int] = {}
+        per_erkennung: set[int] = set()
+        ohne_textebene = False
+        gesucht = begriff.lower()
+        alter_titel = self.fenster.title()
         try:
             with fitz.open(self.dokument.pfad) as dokument:
                 for nummer, seite in enumerate(dokument):
                     if nummer >= len(self.dokument.formen):
                         break
                     treffer = seite.search_for(begriff)
-                    for kasten in treffer:
-                        self.dokument.formen[nummer].append(
-                            Form("kasten", int(kasten.x0 * SKALIERUNG),
-                                 int(kasten.y0 * SKALIERUNG),
-                                 int(kasten.x1 * SKALIERUNG),
-                                 int(kasten.y1 * SKALIERUNG)))
                     if treffer:
+                        for kasten in treffer:
+                            self.dokument.formen[nummer].append(
+                                Form("kasten", int(kasten.x0 * SKALIERUNG),
+                                     int(kasten.y0 * SKALIERUNG),
+                                     int(kasten.x1 * SKALIERUNG),
+                                     int(kasten.y1 * SKALIERUNG)))
                         gefunden[nummer + 1] = len(treffer)
+                        continue
+                    # Kein Treffer und keine Textebene: die Seite ist ein Bild. Den
+                    # sichtbaren Text per Erkennung suchen (14.12.2026).
+                    if seite.get_text().strip():
+                        continue
+                    ohne_textebene = True
+                    self.fenster.title(self.t["msg_suche_per_erkennung"]
+                                       % (nummer + 1, dokument.page_count))
+                    self.fenster.update_idletasks()
+                    pixmap = seite.get_pixmap(
+                        matrix=fitz.Matrix(SKALIERUNG, SKALIERUNG), alpha=False)
+                    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+                        bild = Path(tmp.name)
+                    try:
+                        pixmap.save(bild)
+                        woerter = erkenne_worte(bild)
+                    except TesseractFehlt as fehler:
+                        messagebox.showerror(self.t["lbl_suchen"].rstrip(": ："), str(fehler), parent=self.fenster)
+                        return
+                    finally:
+                        bild.unlink(missing_ok=True)
+                    treffer_worte = [w for w in woerter if gesucht in w.text.lower()]
+                    for wort in treffer_worte:
+                        self.dokument.formen[nummer].append(Form(
+                            "kasten",
+                            max(0, wort.links - 2), max(0, wort.oben - 2),
+                            wort.links + wort.breite + 2, wort.oben + wort.hoehe + 2))
+                    if treffer_worte:
+                        gefunden[nummer + 1] = len(treffer_worte)
+                        per_erkennung.add(nummer + 1)
         except Exception as fehler:
-            messagebox.showerror("Suchen", str(fehler), parent=self.fenster)
+            messagebox.showerror(self.t["lbl_suchen"].rstrip(": ："), str(fehler), parent=self.fenster)
             return
+        finally:
+            self.fenster.title(alter_titel)
         if not gefunden:
-            messagebox.showinfo("Suchen", "Nicht gefunden: " + begriff,
-                               parent=self.fenster)
+            if ohne_textebene:
+                messagebox.showinfo(
+                    self.t["lbl_suchen"].rstrip(": ："),
+                    self.t["msg_nur_bilder"] % begriff,
+                    parent=self.fenster)
+            else:
+                messagebox.showinfo(self.t["lbl_suchen"].rstrip(": ："), self.t["msg_nicht_gefunden"] % begriff,
+                                    parent=self.fenster)
             return
         self.zeichne()
         gesamt = sum(gefunden.values())
-        je_seite = ", ".join("S. %d: %d" % (s, n) for s, n in sorted(gefunden.items()))
-        messagebox.showinfo("Suchen",
-                            "%d Treffer geschwärzt (%s)." % (gesamt, je_seite),
+        je_seite = ", ".join(self.t["msg_seite_kopf"] % (s, n) for s, n in sorted(gefunden.items()))
+        zusatz = self.t["msg_per_erkennung"] if per_erkennung else ""
+        messagebox.showinfo(self.t["lbl_suchen"].rstrip(": ："),
+                            self.t["msg_treffer"] % (gesamt, je_seite, zusatz),
                             parent=self.fenster)
 
     # ---------------------------------------------------------------- Anzeige
@@ -678,7 +742,7 @@ class Editor:
                                           (gx * self.zoom) + r, (gy * self.zoom) + r,
                                           fill=farbe, outline="white", width=2)
         if self.dokument.ist_pdf:
-            self.seiten_label.config(text="Seite %d von %d" % (self.seite + 1,
+            self.seiten_label.config(text=self.t["ed_seite"] % (self.seite + 1,
                                                                len(self.dokument.seiten)))
 
     def schliessen(self) -> None:
@@ -703,7 +767,7 @@ class Editor:
         # NameError, und der Dialog erschien nie.
         from . import gestaltung as g
         fenster = tk.Toplevel(self.fenster)
-        fenster.title("Schließen")
+        fenster.title(self.t["btn_schliessen"])
         fenster.transient(self.fenster)
         fenster.grab_set()
         # Feste Hintergrundfarbe statt ttk-Vorgabe (5.12.2026): Im Tag-Modus zeigte der
@@ -711,10 +775,9 @@ class Editor:
         fenster.configure(bg=g.FARBE_HINTERGRUND)
         rahmen = tk.Frame(fenster, bg=g.FARBE_HINTERGRUND, padx=18, pady=18)
         rahmen.pack(fill="both", expand=True)
-        tk.Label(rahmen, text="%d Markierung(en) sind noch nicht gespeichert."
-                 % offen, font=("Helvetica", 13), anchor="w",
+        tk.Label(rahmen, text=self.t["msg_ungespeichert"] % offen, font=("Helvetica", 13), anchor="w",
                  bg=g.FARBE_HINTERGRUND, fg=g.FARBE_SCHRIFT).pack(fill="x")
-        tk.Label(rahmen, text="Trotzdem schließen?", anchor="w",
+        tk.Label(rahmen, text=self.t["msg_trotzdem"], anchor="w",
                  bg=g.FARBE_HINTERGRUND, fg=g.FARBE_SCHRIFT).pack(fill="x", pady=(2, 14))
         antwort = {"ja": False}
 
@@ -723,9 +786,9 @@ class Editor:
             antwort["ja"] = True
             fenster.destroy()
 
-        g.RunderKnopf(rahmen, text="Schließen ohne Speichern", command=ja).pack(
+        g.RunderKnopf(rahmen, text=self.t["msg_ohne_speichern"], command=ja).pack(
             fill="x", pady=3)
-        g.RunderKnopf(rahmen, text="Weiterarbeiten", command=fenster.destroy).pack(
+        g.RunderKnopf(rahmen, text=self.t["msg_weiterarbeiten"], command=fenster.destroy).pack(
             fill="x", pady=3)
         fenster.update_idletasks()
         x = self.fenster.winfo_rootx() + 80
@@ -744,7 +807,7 @@ class Editor:
         arten = ([("PDF", "*.pdf")] if self.dokument.ist_pdf
                  else [("PNG-Bild", "*.png"), ("JPEG-Bild", "*.jpg *.jpeg"), ("PDF", "*.pdf")])
         ziel = filedialog.asksaveasfilename(
-            parent=self.fenster, title="Speichern als", defaultextension=endung,
+            parent=self.fenster, title=self.t["msg_speichern_als"], defaultextension=endung,
             filetypes=arten,
             initialfile=self.dokument.pfad.stem + namen.zusatz(self.sprache) + endung)
         if not ziel:
@@ -757,7 +820,7 @@ class Editor:
                         for f in self.dokument.formen[0]]
             fertig = zeichne_formen(seite, begrenzt)
             speichere(fertig, Path(ziel))
-        messagebox.showinfo("Gespeichert", str(ziel), parent=self.fenster)
+        messagebox.showinfo(self.t["msg_gespeichert"], str(ziel), parent=self.fenster)
 
     def speichere_pdf(self, ziel: Path) -> None:
         """Jede Seite als fertiges Bild in ein neues PDF — nicht durchsuchbar, dafür sicher."""

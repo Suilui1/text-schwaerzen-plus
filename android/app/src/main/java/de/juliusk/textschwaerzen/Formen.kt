@@ -282,7 +282,7 @@ object Formen {
                 }
                 "text" -> {
                     val groesse = (if (f.groesse > 0f) f.groesse else 0.03f) * hoehe
-                    z.drawText(f.text.ifBlank { "Text" }, links, unten - 6f,
+                    z.drawText(f.text.ifBlank { Texte.t("art_text") }, links, unten - 6f,
                         Paint().apply {
                             color = f.farbe
                             textSize = groesse
@@ -299,7 +299,7 @@ object Formen {
                             color = f.rahmenFarbe; style = Paint.Style.STROKE
                             strokeWidth = dicke
                         })
-                    z.drawText(f.text.ifBlank { "GEPRÜFT" }, links + 8f,
+                    z.drawText(f.text.ifBlank { Texte.t("stempel_GEPRUEFT") }, links + 8f,
                         (oben + unten) / 2f + groesse / 4f,
                         Paint().apply {
                             color = f.farbe

@@ -54,6 +54,24 @@ def baue_pdf(pfad: Path, mit_text: bool = True) -> None:
     dokument.close()
 
 
+def baue_scan_mit_text(pfad: Path) -> None:
+    """Ein PDF, das NUR ein Bild mit sichtbarem Text ist — wie ein Ergebnis der App.
+
+    Anlaß 14.12.2026 (Julius' Bild »Nicht gefunden: gamma«): Die Suche muß solchen
+    Text per Erkennung finden, obwohl keine Textebene da ist.
+    """
+    quelle = fitz.open()
+    seite = quelle.new_page(width=595, height=842)
+    seite.insert_text((72, 140), "Gamma", fontsize=48)
+    pixmap = seite.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+    neu = fitz.open()
+    ziel = neu.new_page(width=595, height=842)
+    ziel.insert_image(fitz.Rect(0, 0, 595, 842), pixmap=pixmap)
+    neu.save(str(pfad))
+    neu.close()
+    quelle.close()
+
+
 def main() -> int:
     fehler: list[str] = []
     with tempfile.TemporaryDirectory() as ordner:
@@ -152,8 +170,27 @@ def main() -> int:
             s.fenster.update()
             if sum(len(x) for x in s.dokument.formen) != 0:
                 fehler.append("Scan-PDF: es wurden Kästen gesetzt, obwohl kein Text da ist")
-            if not meldungen or "Nicht gefunden" not in meldungen[-1]:
+            if not meldungen or "keine Textebene" not in meldungen[-1]:
                 fehler.append("Scan-PDF: Meldung lautet %r" % (meldungen[-1:],))
+            s.fenster.destroy()
+        finally:
+            tk.Toplevel.wait_window = echt                     # type: ignore[assignment]
+
+        # Scan MIT sichtbarem Text: die Suche muß ihn per Erkennung finden
+        scan_text = Path(ordner) / "scan-text.pdf"
+        baue_scan_mit_text(scan_text)
+        tk.Toplevel.wait_window = lambda self, *a, **k: None   # type: ignore[assignment]
+        try:
+            s = ed.Editor(scan_text, "de")
+            s.fenster.update()
+            s.suchfeld.setze("Gamma")
+            s.suchen()
+            s.fenster.update()
+            kaesten = sum(len(x) for x in s.dokument.formen)
+            if kaesten < 1:
+                fehler.append("Scan mit Text: Suche per Erkennung setzte keinen Kasten")
+            if "per Erkennung" not in meldungen[-1]:
+                fehler.append("Scan mit Text: Meldung lautet %r" % (meldungen[-1:],))
             s.fenster.destroy()
         finally:
             tk.Toplevel.wait_window = echt                     # type: ignore[assignment]
@@ -163,7 +200,7 @@ def main() -> int:
             print("  FEHLER:", eintrag)
         return 1
     print("  ok    3 Seiten, Blättern bis Seite 3, Suchen setzt Kästen auf Seite 1 und 3,"
-          " Scan ohne Text bleibt leer")
+          " Scan ohne Text bleibt leer, Scan mit Text wird per Erkennung gefunden")
     return 0
 
 

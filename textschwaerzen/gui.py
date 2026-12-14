@@ -69,7 +69,7 @@ TEXTE = {
     "update_aktuell": "Das ist die neueste Fassung (%s).",
     "update_neuer": "Neu veröffentlicht: %s\n\nDiese Fassung ist %s.",
     "update_knoepfe": "In diesem Programm gibt es eine Schaltfläche dafür.",
-    "info_text": "Text schwärzen Plus — was die App tut\n\nSchwärzt Text in Bildern, PDFs und Textdateien. Alles geschieht auf diesem Rechner; nichts wird verschickt.\n\nERKENNUNG\nTesseract mit deutscher Sprachdatei. Weitere Sprachen über eine eigene Sprachdatei (tessdata).\n\nSCHWÄRZEN\n· Nur Adressen und Namen — nach Regeln (E-Mail, Telefon, IBAN, Adressen, Buchungsnummern)\n· Alles — jede erkannte Zeile\n· Nur markierte Wörter — Wörter ankreuzen\n· Rahmen ziehen — Bereich selbst bestimmen\n· Markieren von Hand — Rechtecke, Stempel, Stile\n\nBEI PDFS\nJede Seite wird als Bild gerendert und neu geschrieben. Der Text ist danach nicht mehr markierbar oder kopierbar.\nAuf Wunsch mit unsichtbarer Textebene: Das PDF bleibt dann durchsuchbar.\n\nGRENZE\nEin Blick auf das Ergebnis bleibt nötig. Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher.\n\nQuelltext: github.com/Suilui1/text-schwaerzen-plus",
+    "info_text": "Text schwärzen Plus — was die App tut\n\nSchwärzt Text in Bildern, PDFs und Textdateien. Alles geschieht auf diesem Rechner; nichts wird verschickt.\n\nERKENNUNG\nTesseract mit deutscher Sprachdatei. Weitere Sprachen über eine eigene Sprachdatei (tessdata).\n\nSCHWÄRZEN\n· Nur Adressen und Namen — nach Regeln (E-Mail, Telefon, IBAN, Adressen, Buchungsnummern)\n· Alles — jede erkannte Zeile\n· Nur markierte Wörter — Wörter ankreuzen\n· Rahmen ziehen — Bereich selbst bestimmen\n· Markieren von Hand — Rechtecke, Stempel, Stile\n\nBEI PDFS\nJede Seite wird als Bild gerendert und neu geschrieben. Der Text ist danach nicht mehr markierbar oder kopierbar.\nAuf Wunsch mit unsichtbarer Textebene: Das PDF bleibt dann durchsuchbar.\n\nGRENZE\nEin Blick auf das Ergebnis bleibt nötig. Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher.\n\nQuelltext: github.com/Suilui1/text-schwaerzen-plus\nWebsite: www.julius-k.de",
     'satz_tag': 'Tag',
     'satz_abend': 'Abend',
     'satz_nacht': 'Nacht',
@@ -91,7 +91,7 @@ TEXTE = {
     "k_ablage": "Ergebnis-Ordner wählen…",
     "ablage_original": "Ablage: neben dem Original",
     "wort_titel": "Wörter auswählen",
-    "wort_text": "Angekreuzte Wörter werden geschwärzt — im Bild an ihrer Stelle, im PDF auf allen Seiten.",
+    "wort_text": "Angekreuzte Wörter werden geschwärzt — im Bild an ihrer Stelle, im PDF auf der gewählten Seite.",
     "start_text": "Schwärzt Text in Bildern, PDFs und Textdateien. Alles geschieht auf diesem Rechner; nichts wird verschickt.",
     "rahmen_titel": "Rahmen um das ziehen, was LESBAR bleiben soll — Enter schwärzt den Rest",
     "seite": "Seite",
@@ -100,6 +100,14 @@ TEXTE = {
     "bild_waehlen": "Welches Bild oder PDF schwärzen?",
     "k_app": "In der App öffnen",
     "datei_fehlt": "Datei fehlt.",
+    "start_frage": "Was möchtest du schwärzen?",
+    "k_stapel": "Mehrere Dateien wählen… (Stapel)",
+    "k_alle_anzeigen": "Alle anzeigen…",
+    "art_bild": "Bild",
+    "art_text": "Text",
+    "k_oeffnen": "Öffnen…",
+    "sprach_neustart": "Damit der Öffnen-Dialog dieselbe Sprache spricht, muß das Programm einmal neu starten. Jetzt neu starten?",
+    "fassung": "Fassung",
     "k_beenden": "Beenden"
 },
     "en": {
@@ -143,7 +151,7 @@ TEXTE = {
     "update_aktuell": "This is the latest version (%s).",
     "update_neuer": "Newly released: %s\n\nThis version is %s.",
     "update_knoepfe": "The program has a button for this.",
-    "info_text": "Redact text — what this app does\n\nRedacts text in images, PDFs and text files. Everything happens on this machine; nothing is sent anywhere.\n\nRECOGNITION\nTesseract with the German language file. Other languages need their own language file (tessdata).\n\nREDACTION\n· Addresses and names only — by rules (email, phone, IBAN, addresses, booking numbers)\n· Everything — every recognised line\n· Marked words only — tick words\n· Draw a box — decide the area yourself\n· Mark by hand — rectangles, stamps, styles\n\nPDFs\nEvery page is rendered as an image and rewritten. The text can no longer be selected or copied.\nOptionally with an invisible text layer: the PDF stays searchable.\n\nLIMIT\nAlways look at the result. Names without an address or number are not reliably detected.\n\nSource: github.com/Suilui1/text-schwaerzen-plus",
+    "info_text": "Redact text — what this app does\n\nRedacts text in images, PDFs and text files. Everything happens on this machine; nothing is sent anywhere.\n\nRECOGNITION\nTesseract with the German language file. Other languages need their own language file (tessdata).\n\nREDACTION\n· Addresses and names only — by rules (email, phone, IBAN, addresses, booking numbers)\n· Everything — every recognised line\n· Marked words only — tick words\n· Draw a box — decide the area yourself\n· Mark by hand — rectangles, stamps, styles\n\nPDFs\nEvery page is rendered as an image and rewritten. The text can no longer be selected or copied.\nOptionally with an invisible text layer: the PDF stays searchable.\n\nLIMIT\nAlways look at the result. Names without an address or number are not reliably detected.\n\nSource: github.com/Suilui1/text-schwaerzen-plus\nWebsite: www.julius-k.de",
     'satz_tag': 'Day',
     'satz_abend': 'Evening',
     'satz_nacht': 'Night',
@@ -165,7 +173,7 @@ TEXTE = {
     "k_ablage": "Choose results folder…",
     "ablage_original": "Saved next to the original",
     "wort_titel": "Choose words",
-    "wort_text": "Checked words are redacted — in place in images, on every page in PDFs.",
+    "wort_text": "Checked words are redacted — in place in images, on the selected page in PDFs.",
     "start_text": "Redacts text in images, PDFs and text files. Everything happens on this machine; nothing is sent anywhere.",
     "rahmen_titel": "Draw a box around what should stay READABLE — Enter redacts the rest",
     "seite": "Page",
@@ -174,6 +182,14 @@ TEXTE = {
     "bild_waehlen": "Which image or PDF should be redacted?",
     "k_app": "Open in the app",
     "datei_fehlt": "File is missing.",
+    "start_frage": "What would you like to redact?",
+    "k_stapel": "Choose several files… (batch)",
+    "k_alle_anzeigen": "Show all…",
+    "art_bild": "Image",
+    "art_text": "Text",
+    "k_oeffnen": "Open…",
+    "sprach_neustart": "The program must restart once so the Open dialog speaks the same language. Restart now?",
+    "fassung": "Version",
     "k_beenden": "Quit"
 },
 }
@@ -218,7 +234,7 @@ TEXTE["fr"] = {
     "update_aktuell": "C'est la version la plus récente (%s).",
     "update_neuer": "Nouvelle publication : %s\n\nCette version est la %s.",
     "update_knoepfe": "Ce programme propose un bouton pour cela.",
-    "info_text": "Masquer le texte — ce que fait l'application\n\nMasque le texte dans les images, les PDF et les fichiers texte. Tout se fait sur cet ordinateur ; rien n'est envoyé.\n\nRECONNAISSANCE\nTesseract avec un fichier de langue français. Autres langues via un fichier propre (tessdata).\n\nMASQUER\n· Adresses et noms seulement — selon des règles (e-mail, téléphone, IBAN, adresses, numéros de réservation)\n· Tout — chaque ligne reconnue\n· Mots marqués seulement — cocher les mots\n· Tracer un cadre — choisir la zone soi-même\n· Marquer à la main — rectangles, tampons, styles\n\nDANS LES PDF\nChaque page est rendue en image puis réécrite. Le texte n'est plus sélectionnable ni copiable.\nEn option avec une couche de texte invisible : le PDF reste consultable.\n\nLIMITE\nUn coup d'œil sur le résultat reste nécessaire. Les noms sans adresse ni numéro ne sont pas reconnus avec certitude.\n\nCode source : github.com/Suilui1/text-schwaerzen-plus",
+    "info_text": "Masquer le texte — ce que fait l'application\n\nMasque le texte dans les images, les PDF et les fichiers texte. Tout se fait sur cet ordinateur ; rien n'est envoyé.\n\nRECONNAISSANCE\nTesseract avec un fichier de langue français. Autres langues via un fichier propre (tessdata).\n\nMASQUER\n· Adresses et noms seulement — selon des règles (e-mail, téléphone, IBAN, adresses, numéros de réservation)\n· Tout — chaque ligne reconnue\n· Mots marqués seulement — cocher les mots\n· Tracer un cadre — choisir la zone soi-même\n· Marquer à la main — rectangles, tampons, styles\n\nDANS LES PDF\nChaque page est rendue en image puis réécrite. Le texte n'est plus sélectionnable ni copiable.\nEn option avec une couche de texte invisible : le PDF reste consultable.\n\nLIMITE\nUn coup d'œil sur le résultat reste nécessaire. Les noms sans adresse ni numéro ne sont pas reconnus avec certitude.\n\nCode source : github.com/Suilui1/text-schwaerzen-plus\nSite web: www.julius-k.de",
     'satz_tag': 'Jour',
     'satz_abend': 'Soir',
     'satz_nacht': 'Nuit',
@@ -240,7 +256,7 @@ TEXTE["fr"] = {
     "k_ablage": "Choisir le dossier des résultats…",
     "ablage_original": "Dossier : à côté de l'original",
     "wort_titel": "Choisir les mots",
-    "wort_text": "Les mots cochés sont masqués — dans l'image à leur place, dans le PDF sur toutes les pages.",
+    "wort_text": "Les mots cochés sont masqués — dans l'image à leur place, dans le PDF sur la page choisie.",
     "start_text": "Masque le texte dans les images, les PDF et les fichiers texte. Tout se passe sur cet ordinateur ; rien n'est envoyé.",
     "rahmen_titel": "Tracer un cadre autour de ce qui doit RESTER lisible — Entrée masque le reste",
     "seite": "Page",
@@ -249,6 +265,14 @@ TEXTE["fr"] = {
     "bild_waehlen": "Quelle image ou quel PDF masquer ?",
     "k_app": "Ouvrir dans l'application",
     "datei_fehlt": "Fichier introuvable.",
+    "start_frage": "Que veux-tu masquer ?",
+    "k_stapel": "Choisir plusieurs fichiers… (lot)",
+    "k_alle_anzeigen": "Tout afficher…",
+    "art_bild": "Image",
+    "art_text": "Texte",
+    "k_oeffnen": "Ouvrir…",
+    "sprach_neustart": "Le programme doit redémarrer une fois pour que la boîte d'ouverture parle la même langue. Redémarrer maintenant ?",
+    "fassung": "Version",
     "k_beenden": "Quitter"
 }
 
@@ -292,7 +316,7 @@ TEXTE["es"] = {
     "update_aktuell": "Esta es la versión más reciente (%s).",
     "update_neuer": "Nueva publicación: %s\n\nEsta versión es la %s.",
     "update_knoepfe": "En este programa hay un botón para eso.",
-    "info_text": 'Ocultar texto — qué hace la aplicación\n\nOculta texto en imágenes, PDF y archivos de texto. Todo ocurre en este ordenador; no se envía nada.\n\nRECONOCIMIENTO\nTesseract con archivo de idioma español. Otros idiomas mediante un archivo propio (tessdata).\n\nOCULTAR\n· Solo direcciones y nombres — según reglas (correo, teléfono, IBAN, direcciones, números de reserva)\n· Todo — cada línea reconocida\n· Solo palabras marcadas — marcar las palabras\n· Trazar un recuadro — elegir el área uno mismo\n· Marcar a mano — rectángulos, sellos, estilos\n\nEN PDF\nCada página se convierte en imagen y se reescribe. El texto ya no se puede seleccionar ni copiar.\nOpcionalmente con una capa de texto invisible: el PDF sigue siendo buscable.\n\nLÍMITE\nSigue siendo necesario mirar el resultado. Los nombres sin dirección ni número no se reconocen con seguridad.\n\nCódigo fuente: github.com/Suilui1/text-schwaerzen-plus',
+    "info_text": 'Ocultar texto — qué hace la aplicación\n\nOculta texto en imágenes, PDF y archivos de texto. Todo ocurre en este ordenador; no se envía nada.\n\nRECONOCIMIENTO\nTesseract con archivo de idioma español. Otros idiomas mediante un archivo propio (tessdata).\n\nOCULTAR\n· Solo direcciones y nombres — según reglas (correo, teléfono, IBAN, direcciones, números de reserva)\n· Todo — cada línea reconocida\n· Solo palabras marcadas — marcar las palabras\n· Trazar un recuadro — elegir el área uno mismo\n· Marcar a mano — rectángulos, sellos, estilos\n\nEN PDF\nCada página se convierte en imagen y se reescribe. El texto ya no se puede seleccionar ni copiar.\nOpcionalmente con una capa de texto invisible: el PDF sigue siendo buscable.\n\nLÍMITE\nSigue siendo necesario mirar el resultado. Los nombres sin dirección ni número no se reconocen con seguridad.\n\nCódigo fuente: github.com/Suilui1/text-schwaerzen-plus\nSitio web: www.julius-k.de',
     'satz_tag': 'Día',
     'satz_abend': 'Tarde',
     'satz_nacht': 'Noche',
@@ -314,7 +338,7 @@ TEXTE["es"] = {
     "k_ablage": "Elegir carpeta de resultados…",
     "ablage_original": "Carpeta: junto al original",
     "wort_titel": "Elegir palabras",
-    "wort_text": "Las palabras marcadas se ocultan — en la imagen en su sitio, en el PDF en todas las páginas.",
+    "wort_text": "Las palabras marcadas se ocultan — en la imagen en su sitio, en el PDF en la página elegida.",
     "start_text": "Oculta el texto en imágenes, PDF y archivos de texto. Todo ocurre en este equipo; no se envía nada.",
     "rahmen_titel": "Dibujar un recuadro alrededor de lo que debe QUEDAR legible — Intro oculta el resto",
     "seite": "Página",
@@ -323,6 +347,14 @@ TEXTE["es"] = {
     "bild_waehlen": "¿Qué imagen o PDF ocultar?",
     "k_app": "Abrir en la aplicación",
     "datei_fehlt": "Falta el archivo.",
+    "start_frage": "¿Qué quieres ocultar?",
+    "k_stapel": "Elegir varios archivos… (lote)",
+    "k_alle_anzeigen": "Mostrar todo…",
+    "art_bild": "Imagen",
+    "art_text": "Texto",
+    "k_oeffnen": "Abrir…",
+    "sprach_neustart": "El programa debe reiniciarse una vez para que el diálogo de apertura hable el mismo idioma. ¿Reiniciar ahora?",
+    "fassung": "Versión",
     "k_beenden": "Salir"
 }
 
@@ -366,7 +398,7 @@ TEXTE["zh"] = {
     "update_aktuell": "这是最新版本（%s）。",
     "update_neuer": "有新发布：%s\n\n当前版本是 %s。",
     "update_knoepfe": "本程序中有对应的按钮。",
-    "info_text": '遮蔽文本——这个程序做什么\n\n遮蔽图片、PDF 和文本文件中的文字。全部在本机完成，不联网、不需要账户。\n\n识别\nTesseract 加德语语言文件。其他语言可通过自己的语言文件（tessdata）。\n\n遮蔽方式\n· 仅地址和姓名——按规则（电子邮件、电话、IBAN、地址、预订号）\n· 全部——每一识别到的行\n· 仅选中的词——勾选词语\n· 画框——自行确定区域\n· 手动标记——矩形、印章、样式\n\n关于 PDF\n每一页都转换为图片后重写。文字之后无法再选中或复制。\n可选添加不可见文本层：PDF 仍可搜索。\n\n限度\n仍需看一眼结果。没有地址或号码的姓名无法可靠识别。\n\n源代码：github.com/Suilui1/text-schwaerzen-plus',
+    "info_text": '遮蔽文本——这个程序做什么\n\n遮蔽图片、PDF 和文本文件中的文字。全部在本机完成，不联网、不需要账户。\n\n识别\nTesseract 加德语语言文件。其他语言可通过自己的语言文件（tessdata）。\n\n遮蔽方式\n· 仅地址和姓名——按规则（电子邮件、电话、IBAN、地址、预订号）\n· 全部——每一识别到的行\n· 仅选中的词——勾选词语\n· 画框——自行确定区域\n· 手动标记——矩形、印章、样式\n\n关于 PDF\n每一页都转换为图片后重写。文字之后无法再选中或复制。\n可选添加不可见文本层：PDF 仍可搜索。\n\n限度\n仍需看一眼结果。没有地址或号码的姓名无法可靠识别。\n\n源代码：github.com/Suilui1/text-schwaerzen-plus\n网站: www.julius-k.de',
     'satz_tag': '白天',
     'satz_abend': '傍晚',
     'satz_nacht': '夜间',
@@ -388,7 +420,7 @@ TEXTE["zh"] = {
     "k_ablage": "选择结果文件夹…",
     "ablage_original": "文件夹：与原文件相同",
     "wort_titel": "选择词",
-    "wort_text": "勾选的词会被遮蔽——图片中在原位置，PDF 中在所有页面。",
+    "wort_text": "勾选的词会被遮蔽——图片中在原位置，PDF 中在所选页面。",
     "start_text": "遮蔽图片、PDF 和文本文件中的文字。全部在这台电脑上完成，不会发送任何内容。",
     "rahmen_titel": "在需要保持可读的区域外画框 — 回车遮蔽其余部分",
     "seite": "第",
@@ -397,6 +429,14 @@ TEXTE["zh"] = {
     "bild_waehlen": "要遮蔽哪张图片或哪个 PDF？",
     "k_app": "在应用中打开",
     "datei_fehlt": "文件不存在。",
+    "start_frage": "你想涂黑什么？",
+    "k_stapel": "选择多个文件…（批量）",
+    "k_alle_anzeigen": "显示全部…",
+    "art_bild": "图片",
+    "art_text": "文本",
+    "k_oeffnen": "打开…",
+    "sprach_neustart": "要让打开对话框使用同一语言，程序需要重启一次。现在重启吗？",
+    "fassung": "版本",
     "k_beenden": "退出"
 }
 
@@ -440,7 +480,7 @@ TEXTE["it"] = {
     'update_aktuell': 'Questa è la versione più recente (%s).',
     'update_neuer': 'Nuova versione pubblicata: %s\n\nQuesta versione è la %s.\n\nAprire la pagina di rilascio?',
     'update_knoepfe': "In questo programma c'è un pulsante apposito.",
-    'info_text': "Oscurare testo — cosa fa l'app\n\nOscura testo in immagini, PDF e file di testo. Tutto avviene su questo computer; nulla viene inviato.\n\nRICONOSCIMENTO\nTesseract con file lingua italiano. Altre lingue tramite un proprio file lingua (tessdata).\n\nOSCURARE\n· Solo indirizzi e nomi — secondo regole (e-mail, telefono, IBAN, indirizzi, numeri di prenotazione)\n· Tutto — ogni riga riconosciuta\n· Solo parole selezionate — spunta le parole\n· Traccia un riquadro — scegli tu l'area\n· Segna a mano — rettangoli, timbri, stili\n\nNEI PDF\nOgni pagina viene resa come immagine e riscritta. Il testo non è più selezionabile né copiabile.\nSu richiesta con uno strato di testo invisibile: il PDF resta ricercabile.\n\nLIMITE\nUn controllo del risultato resta necessario. I nomi senza indirizzo o numero non vengono riconosciuti con certezza.\n\nCodice sorgente: github.com/Suilui1/text-schwaerzen-plus",
+    'info_text': "Oscurare testo — cosa fa l'app\n\nOscura testo in immagini, PDF e file di testo. Tutto avviene su questo computer; nulla viene inviato.\n\nRICONOSCIMENTO\nTesseract con file lingua italiano. Altre lingue tramite un proprio file lingua (tessdata).\n\nOSCURARE\n· Solo indirizzi e nomi — secondo regole (e-mail, telefono, IBAN, indirizzi, numeri di prenotazione)\n· Tutto — ogni riga riconosciuta\n· Solo parole selezionate — spunta le parole\n· Traccia un riquadro — scegli tu l'area\n· Segna a mano — rettangoli, timbri, stili\n\nNEI PDF\nOgni pagina viene resa come immagine e riscritta. Il testo non è più selezionabile né copiabile.\nSu richiesta con uno strato di testo invisibile: il PDF resta ricercabile.\n\nLIMITE\nUn controllo del risultato resta necessario. I nomi senza indirizzo o numero non vengono riconosciuti con certezza.\n\nCodice sorgente: github.com/Suilui1/text-schwaerzen-plus\nSito web: www.julius-k.de",
     'satz_tag': 'Giorno',
     'satz_abend': 'Sera',
     'satz_nacht': 'Notte',
@@ -462,7 +502,7 @@ TEXTE["it"] = {
     'k_ablage': 'Scegli cartella risultati…',
     'ablage_original': "Salvataggio: accanto all'originale",
     'wort_titel': 'Scegli parole',
-    'wort_text': "Le parole spuntate vengono oscurate — nell'immagine al loro posto, nel PDF su tutte le pagine.",
+    'wort_text': "Le parole spuntate vengono oscurate — nell'immagine al loro posto, nel PDF sulla pagina scelta.",
     'start_text': 'Oscura testo in immagini, PDF e file di testo. Tutto avviene su questo computer; nulla viene inviato.',
     'rahmen_titel': 'Traccia un riquadro attorno a ciò che deve restare LEGGIBILE — Invio oscura il resto',
     'seite': 'Pagina',
@@ -471,6 +511,14 @@ TEXTE["it"] = {
     'bild_waehlen': 'Quale immagine o PDF oscurare?',
     'k_app': "Apri nell'app",
     'datei_fehlt': 'File mancante.',
+    "start_frage": "Cosa vuoi oscurare?",
+    "k_stapel": "Scegli più file… (gruppo)",
+    "k_alle_anzeigen": "Mostra tutto…",
+    "art_bild": "Immagine",
+    "art_text": "Testo",
+    "k_oeffnen": "Apri…",
+    "sprach_neustart": "Il programma deve riavviarsi una volta perché la finestra di apertura parli la stessa lingua. Riavviare ora?",
+    "fassung": "Versione",
     'k_beenden': 'Esci',
 }
 
@@ -514,7 +562,7 @@ TEXTE["pt"] = {
     'update_aktuell': 'Esta é a versão mais recente (%s).',
     'update_neuer': 'Nova versão publicada: %s\n\nEsta versão é a %s.\n\nAbrir a página de lançamento?',
     'update_knoepfe': 'Neste programa há um botão para isso.',
-    'info_text': 'Tarjar texto — o que o app faz\n\nTarja texto em imagens, PDFs e arquivos de texto. Tudo acontece neste computador; nada é enviado.\n\nRECONHECIMENTO\nTesseract com arquivo de idioma português. Outros idiomas com um arquivo próprio (tessdata).\n\nTARJAR\n· Somente endereços e nomes — por regras (e-mail, telefone, IBAN, endereços, números de reserva)\n· Tudo — cada linha reconhecida\n· Somente palavras marcadas — marque as palavras\n· Traçar um retângulo — escolha a área\n· Marcar à mão — retângulos, carimbos, estilos\n\nEM PDFS\nCada página é renderizada como imagem e reescrita. O texto deixa de ser selecionável e copiável.\nOpcionalmente com uma camada de texto invisível: o PDF continua pesquisável.\n\nLIMITE\nUma conferida no resultado continua necessária. Nomes sem endereço ou número não são reconhecidos com segurança.\n\nCódigo-fonte: github.com/Suilui1/text-schwaerzen-plus',
+    'info_text': 'Tarjar texto — o que o app faz\n\nTarja texto em imagens, PDFs e arquivos de texto. Tudo acontece neste computador; nada é enviado.\n\nRECONHECIMENTO\nTesseract com arquivo de idioma português. Outros idiomas com um arquivo próprio (tessdata).\n\nTARJAR\n· Somente endereços e nomes — por regras (e-mail, telefone, IBAN, endereços, números de reserva)\n· Tudo — cada linha reconhecida\n· Somente palavras marcadas — marque as palavras\n· Traçar um retângulo — escolha a área\n· Marcar à mão — retângulos, carimbos, estilos\n\nEM PDFS\nCada página é renderizada como imagem e reescrita. O texto deixa de ser selecionável e copiável.\nOpcionalmente com uma camada de texto invisível: o PDF continua pesquisável.\n\nLIMITE\nUma conferida no resultado continua necessária. Nomes sem endereço ou número não são reconhecidos com segurança.\n\nCódigo-fonte: github.com/Suilui1/text-schwaerzen-plus\nSite: www.julius-k.de',
     'satz_tag': 'Dia',
     'satz_abend': 'Entardecer',
     'satz_nacht': 'Noite',
@@ -536,7 +584,7 @@ TEXTE["pt"] = {
     'k_ablage': 'Escolher pasta de resultados…',
     'ablage_original': 'Salvamento: ao lado do original',
     'wort_titel': 'Escolher palavras',
-    'wort_text': 'As palavras marcadas são tarjadas — na imagem no lugar delas, no PDF em todas as páginas.',
+    'wort_text': 'As palavras marcadas são tarjadas — na imagem no lugar delas, no PDF na página escolhida.',
     'start_text': 'Tarja texto em imagens, PDFs e arquivos de texto. Tudo acontece neste computador; nada é enviado.',
     'rahmen_titel': 'Trace um retângulo em volta do que deve ficar LEGÍVEL — Enter tarja o resto',
     'seite': 'Página',
@@ -545,6 +593,14 @@ TEXTE["pt"] = {
     'bild_waehlen': 'Qual imagem ou PDF tarjar?',
     'k_app': 'Abrir no app',
     'datei_fehlt': 'Arquivo ausente.',
+    "start_frage": "O que queres ocultar?",
+    "k_stapel": "Escolher vários ficheiros… (lote)",
+    "k_alle_anzeigen": "Mostrar tudo…",
+    "art_bild": "Imagem",
+    "art_text": "Texto",
+    "k_oeffnen": "Abrir…",
+    "sprach_neustart": "O programa tem de reiniciar uma vez para que a janela de abrir fale a mesma língua. Reiniciar agora?",
+    "fassung": "Versão",
     'k_beenden': 'Sair',
 }
 
@@ -588,7 +644,7 @@ TEXTE["ja"] = {
     'update_aktuell': 'これが最新版です（%s）。',
     'update_neuer': '新しい版が公開されました: %s\n\n現在の版は %s です。\n\n公開ページを開きますか？',
     'update_knoepfe': 'このプログラムには専用のボタンがあります。',
-    'info_text': 'テキストを黒塗り — このアプリのすること\n\n画像・PDF・テキストファイルの文字を黒塗りします。すべてこのパソコン内で行われ、何も送信されません。\n\n認識\nTesseract と日本語の言語ファイル。他の言語は専用の言語ファイル（tessdata）で。\n\n黒塗りの方法\n・住所と氏名のみ — 規則に従って（メール、電話、IBAN、住所、予約番号）\n・すべて — 認識したすべての行\n・選択した語のみ — 語にチェック\n・枠を描く — 範囲を自分で決める\n・手で印を付ける — 長方形、スタンプ、スタイル\n\nPDF の場合\n各ページを画像にして書き直します。文字は選択もコピーもできなくなります。\n希望により不可視のテキスト層を追加：PDF は検索可能なままです。\n\n限界\n結果を一度見る必要は残ります。住所や番号のない氏名は確実には認識できません。\n\nソースコード: github.com/Suilui1/text-schwaerzen-plus',
+    'info_text': 'テキストを黒塗り — このアプリのすること\n\n画像・PDF・テキストファイルの文字を黒塗りします。すべてこのパソコン内で行われ、何も送信されません。\n\n認識\nTesseract と日本語の言語ファイル。他の言語は専用の言語ファイル（tessdata）で。\n\n黒塗りの方法\n・住所と氏名のみ — 規則に従って（メール、電話、IBAN、住所、予約番号）\n・すべて — 認識したすべての行\n・選択した語のみ — 語にチェック\n・枠を描く — 範囲を自分で決める\n・手で印を付ける — 長方形、スタンプ、スタイル\n\nPDF の場合\n各ページを画像にして書き直します。文字は選択もコピーもできなくなります。\n希望により不可視のテキスト層を追加：PDF は検索可能なままです。\n\n限界\n結果を一度見る必要は残ります。住所や番号のない氏名は確実には認識できません。\n\nソースコード: github.com/Suilui1/text-schwaerzen-plus\nサイト: www.julius-k.de',
     'satz_tag': '昼',
     'satz_abend': '夕方',
     'satz_nacht': '夜間',
@@ -610,7 +666,7 @@ TEXTE["ja"] = {
     'k_ablage': '保存先フォルダを選ぶ…',
     'ablage_original': '保存先: 元のファイルの隣',
     'wort_titel': '語を選ぶ',
-    'wort_text': 'チェックした語を黒塗りします — 画像ではその位置、PDF では全ページ。',
+    'wort_text': 'チェックした語を黒塗りします — 画像ではその位置、PDF では選択したページ。',
     'start_text': '画像・PDF・テキストファイルの文字を黒塗りします。すべてこのパソコン内で行われ、何も送信されません。',
     'rahmen_titel': '読めるまま残す範囲を枠で囲んでください — Enter で残りを黒塗りします',
     'seite': 'ページ',
@@ -619,6 +675,14 @@ TEXTE["ja"] = {
     'bild_waehlen': 'どの画像または PDF を黒塗りしますか？',
     'k_app': 'アプリで開く',
     'datei_fehlt': 'ファイルがありません。',
+    "start_frage": "何を塗りつぶしますか？",
+    "k_stapel": "複数ファイルを選ぶ…（まとめて）",
+    "k_alle_anzeigen": "すべて表示…",
+    "art_bild": "画像",
+    "art_text": "テキスト",
+    "k_oeffnen": "開く…",
+    "sprach_neustart": "開くダイアログを同じ言語にするには、プログラムを一度再起動する必要があります。今すぐ再起動しますか？",
+    "fassung": "バージョン",
     'k_beenden': '終了',
 }
 
@@ -632,56 +696,72 @@ _PDF_TEXTE = {
            "pdf_erklaerung": "Auf Wunsch bleibt das PDF durchsuchbar. Der geschwärzte Text bleibt trotzdem draußen.",
            "pdf_weiter": "Weiter",
            "ergebnis_oeffnen": "Ergebnis öffnen",
-           "ergebnis_hinweis": "Bitte das Ergebnis ansehen: Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher."},
+           "ergebnis_hinweis": "Bitte das Ergebnis ansehen: Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher.",
+           "nichts_gefunden": "nichts Sensibles gefunden",
+           "pruefen": "Prüfen", "vorschau_titel": "Vorschau", "vorschau_hinweis": "Erkannt auf der ersten Seite. Ankreuzen, was geschwärzt werden soll.", "vorschau_nichts": "Nichts erkannt — es würde nichts geschwärzt."},
     "en": {"pdf_titel": "Save the PDF",
            "pdf_hinweis": "The default is safe: every page becomes an image. The text can no longer be copied.",
            "pdf_kasten": "Searchable PDF (invisible text layer)",
            "pdf_erklaerung": "On request the PDF stays searchable. The redacted text still stays out.",
            "pdf_weiter": "Continue",
            "ergebnis_oeffnen": "Open result",
-           "ergebnis_hinweis": "Please check the result: names without an address or number are not reliably detected."},
+           "ergebnis_hinweis": "Please check the result: names without an address or number are not reliably detected.",
+           "nichts_gefunden": "nothing sensitive found",
+           "pruefen": "Check", "vorschau_titel": "Preview", "vorschau_hinweis": "Detected on the first page. Check what should be redacted.", "vorschau_nichts": "Nothing detected — nothing would be redacted."},
     "fr": {"pdf_titel": "Enregistrer le PDF",
            "pdf_hinweis": "Par défaut, c'est sûr : chaque page devient une image. Le texte n'est plus copiable.",
            "pdf_kasten": "PDF consultable (couche de texte invisible)",
            "pdf_erklaerung": "Sur demande, le PDF reste consultable. Le texte masqué reste absent.",
            "pdf_weiter": "Continuer",
            "ergebnis_oeffnen": "Ouvrir le résultat",
-           "ergebnis_hinweis": "Vérifiez le résultat : les noms sans adresse ni numéro ne sont pas détectés de manière fiable."},
+           "ergebnis_hinweis": "Vérifiez le résultat : les noms sans adresse ni numéro ne sont pas détectés de manière fiable.",
+           "nichts_gefunden": "rien de sensible trouvé",
+           "pruefen": "Vérifier", "vorschau_titel": "Aperçu", "vorschau_hinweis": "Détecté sur la première page. Cochez ce qui doit être masqué.", "vorschau_nichts": "Rien détecté — rien ne serait masqué."},
     "es": {"pdf_titel": "Guardar el PDF",
            "pdf_hinweis": "Por defecto es seguro: cada página se convierte en imagen. El texto ya no se puede copiar.",
            "pdf_kasten": "PDF buscable (capa de texto invisible)",
            "pdf_erklaerung": "Si se desea, el PDF sigue siendo buscable. El texto oculto sigue fuera.",
            "pdf_weiter": "Continuar",
            "ergebnis_oeffnen": "Abrir el resultado",
-           "ergebnis_hinweis": "Revisa el resultado: los nombres sin dirección ni número no se detectan de forma fiable."},
+           "ergebnis_hinweis": "Revisa el resultado: los nombres sin dirección ni número no se detectan de forma fiable.",
+           "nichts_gefunden": "no se encontró nada sensible",
+           "pruefen": "Comprobar", "vorschau_titel": "Vista previa", "vorschau_hinweis": "Detectado en la primera página. Marca lo que debe ocultarse.", "vorschau_nichts": "Nada detectado: no se ocultaría nada."},
     "zh": {"pdf_titel": "保存 PDF",
            "pdf_hinweis": "默认为安全模式：每页都变成图片，文字之后无法复制。",
            "pdf_kasten": "可搜索的 PDF（不可见文本层）",
            "pdf_erklaerung": "如需可搜索，PDF 会保留文本层；被遮蔽的文字仍然不在其中。",
            "pdf_weiter": "继续",
            "ergebnis_oeffnen": "打开结果",
-           "ergebnis_hinweis": "请检查结果：没有地址或号码的姓名无法可靠识别。"},
+           "ergebnis_hinweis": "请检查结果：没有地址或号码的姓名无法可靠识别。",
+           "nichts_gefunden": "未发现敏感内容",
+           "pruefen": "检查", "vorschau_titel": "预览", "vorschau_hinweis": "在第一页上识别。勾选要遮蔽的内容。", "vorschau_nichts": "未识别到内容——不会遮蔽任何东西。"},
     "it": {"pdf_titel": "Salva il PDF",
            "pdf_hinweis": "Per impostazione predefinita è sicuro: ogni pagina diventa un'immagine. Il testo non è più copiabile.",
            "pdf_kasten": "PDF ricercabile (livello di testo invisibile)",
            "pdf_erklaerung": "Su richiesta il PDF resta ricercabile. Il testo oscurato resta fuori.",
            "pdf_weiter": "Continua",
            "ergebnis_oeffnen": "Apri il risultato",
-           "ergebnis_hinweis": "Controlla il risultato: i nomi senza indirizzo o numero non vengono riconosciuti in modo affidabile."},
+           "ergebnis_hinweis": "Controlla il risultato: i nomi senza indirizzo o numero non vengono riconosciuti in modo affidabile.",
+           "nichts_gefunden": "nessun dato sensibile trovato",
+           "pruefen": "Verifica", "vorschau_titel": "Anteprima", "vorschau_hinweis": "Rilevato sulla prima pagina. Spunta ciò che va oscurato.", "vorschau_nichts": "Niente rilevato — non verrebbe oscurato nulla."},
     "pt": {"pdf_titel": "Guardar o PDF",
            "pdf_hinweis": "Por padrão é seguro: cada página vira uma imagem. O texto deixa de ser copiável.",
            "pdf_kasten": "PDF pesquisável (camada de texto invisível)",
            "pdf_erklaerung": "Se desejar, o PDF continua pesquisável. O texto tarjado continua fora.",
            "pdf_weiter": "Continuar",
            "ergebnis_oeffnen": "Abrir o resultado",
-           "ergebnis_hinweis": "Confira o resultado: nomes sem endereço ou número não são reconhecidos com segurança."},
+           "ergebnis_hinweis": "Confira o resultado: nomes sem endereço ou número não são reconhecidos com segurança.",
+           "nichts_gefunden": "nada sensível encontrado",
+           "pruefen": "Verificar", "vorschau_titel": "Pré-visualização", "vorschau_hinweis": "Detetado na primeira página. Marque o que deve ser tapado.", "vorschau_nichts": "Nada detetado — nada seria tapado."},
     "ja": {"pdf_titel": "PDF を保存",
            "pdf_hinweis": "既定は安全です：各ページが画像になり、文字はコピーできなくなります。",
            "pdf_kasten": "検索可能な PDF（不可視のテキスト層）",
            "pdf_erklaerung": "希望すると PDF は検索可能なままです。黒塗りした文字は含まれません。",
            "pdf_weiter": "続ける",
            "ergebnis_oeffnen": "結果を開く",
-           "ergebnis_hinweis": "結果を確認してください：住所や番号のない氏名は確実には認識できません。"},
+           "ergebnis_hinweis": "結果を確認してください：住所や番号のない氏名は確実には認識できません。",
+           "nichts_gefunden": "機密情報は見つかりませんでした",
+           "pruefen": "確認", "vorschau_titel": "プレビュー", "vorschau_hinweis": "1ページ目で認識しました。黒塗りする項目にチェックしてください。", "vorschau_nichts": "何も認識されませんでした — 黒塗りされません。"},
 }
 for _code, _pdf_texte in _PDF_TEXTE.items():
     TEXTE.setdefault(_code, {}).update(_pdf_texte)
@@ -859,6 +939,10 @@ class App:
         self.sprache = sprache
         self.t = TEXTE.get(sprache, TEXTE["de"])
         self.pdf_durchsuchbar = False
+        # Bei zu breitem Inhalt (lange Sprache, schmaler Schirm) wird die Oberfläche
+        # einmal kleiner gebaut; dieser Wert gilt dann für den zweiten Aufbau.
+        self._skala_zwang: float | None = None
+        self._skala_versuche = 0
         self.wurzel = tk.Tk()
         self.wurzel.minsize(440, 0)
         self._bauen()
@@ -885,6 +969,15 @@ class App:
         except Exception:
             pass
 
+        # Tastenkürzel für den Dateidialog (14.12.2026): ⌘O / Strg+O, wie in
+        # vergleichbaren Programmen. Nützlich auch, um den Systemdialog ohne Maus
+        # zu prüfen (Sprache der Dateiauswahl).
+        try:
+            self.wurzel.bind_all("<Command-o>", lambda e: (self.datei_waehlen(), "break")[1])
+            self.wurzel.bind_all("<Control-o>", lambda e: (self.datei_waehlen(), "break")[1])
+        except Exception:
+            pass
+
         # Farbsatz aus den Einstellungen („automatisch" = nach der Uhrzeit).
         from . import gestaltung as g
         gewaehlt = lade_einstellungen().get("darstellung", "automatisch")
@@ -894,11 +987,26 @@ class App:
             g.SKALA = g.waehle_skala(None, self.wurzel.winfo_screenheight())
         except Exception:
             g.SKALA = 1.0
+        # Zweiter Aufbau bei zu breitem Inhalt: die zuvor berechnete Skala gilt.
+        if self._skala_zwang is not None:
+            g.SKALA = self._skala_zwang
+        # Schmale Schirme (14.12.2026, Intel-Mac 1280): Die Kopfleiste bleibt EINE
+        # Zeile wie bisher; auf schmalen Schirmen wird die Oberfläche um 10 % kleiner,
+        # damit »Beenden« nicht abgeschnitten wird. Auf breiten Schirmen ändert sich
+        # nichts.
+        try:
+            if self.wurzel.winfo_screenwidth() < 1400:
+                g.SKALA = min(g.SKALA, 0.9)
+        except Exception:
+            pass
         self.wurzel.configure(bg=g.FARBE_HINTERGRUND)
 
         # ---- Kopfleiste: Funktion zuerst, Einstellungen abgesetzt, Beenden rechts
         leiste = tk.Frame(self.wurzel, bg=g.FARBE_HINTERGRUND)
         leiste.pack(fill="x", padx=14, pady=(12, 6))
+        tk.Label(leiste, text=self.t["titel"], bg=g.FARBE_HINTERGRUND,
+                 fg=g.FARBE_SCHRIFT, font=g.schrift(18, fest=True, titel=True)
+                 ).pack(side="left")
 
         def knopf(eltern, text, befehl, haupt=False, breite=None):
             """Legt einen runden Knopf rechts in eine Leiste."""
@@ -937,7 +1045,8 @@ class App:
         # gespeichert und das Programm startet neu (wie `recreate()` auf Android).
         # Reihenfolge zählt: bei side="right" steht das ZULETZT gepackte links.
         # Deshalb erst das Feld, dann die Beschriftung — sonst stand „Deutsch  Sprache".
-        sprach_wahl = g.RundeAuswahl(leiste, tk.StringVar(value=SPRACHNAMEN[self.sprache]),
+        sprach_wahl = g.RundeAuswahl(leiste,
+                                     tk.StringVar(value=SPRACHNAMEN[self.sprache]),
                                      *SPRACHNAMEN.values(),
                                      command=self.sprache_wechseln,
                                      breite=140)
@@ -946,69 +1055,72 @@ class App:
                  bg=g.FARBE_HINTERGRUND, fg=g.FARBE_LEISE,
                  font=g.schrift(10)).pack(side="right", padx=(0, 6))
 
-        # Funktion (Hauptaktion zuerst)
-        # Gleiche Breite für die drei Funktionsknöpfe (29.11.2026): „Zuletzt bearbeitet"
-        # war schmaler als die anderen und die Schrift stieß an den Rand — Julius sah das
-        # im Windows-Bild („zuletzt bearbeitet knopf unsauber").
-        beschriftungen = [self.t.get("k_ergebnisse", "Ergebnisse"),
-                          self.t.get("k_letzte", "Letzte Dateien"),
-                          self.t["k_ablage"]]
-        try:
-            import tkinter.font as tkfont
-            messer = tkfont.Font(font=g.schrift(11))
-            breite = max(messer.measure(w) for w in beschriftungen) + 44
-        except Exception:
-            breite = None
-        for text, befehl in zip(beschriftungen,
-                                (self.ergebnisse_zeigen, self.letzte_zeigen,
-                                 self.ablage_waehlen)):
-            knopf(leiste, text, befehl, breite=breite)
-        knopf(leiste, self.t.get("k_datei", "Datei wählen"), self.datei_waehlen, haupt=True)
+        # ---- Inhalt: Karten links, zuletzt bearbeitet rechts (14.12.2026)
+        koerper = tk.Frame(self.wurzel, bg=g.FARBE_HINTERGRUND)
+        koerper.pack(fill="both", expand=True, padx=18, pady=(8, 6))
 
-        # ---- Inhalt
-        rahmen = tk.Frame(self.wurzel, bg=g.FARBE_HINTERGRUND)
-        rahmen.pack(fill="both", expand=True, padx=18, pady=(4, 14))
-        tk.Label(rahmen, text=self.t["titel"], bg=g.FARBE_HINTERGRUND,
-                 fg=g.FARBE_SCHRIFT, font=g.schrift(18, fest=True, titel=True)
-                 ).pack(anchor="w")
-        tk.Label(rahmen, text=self.t.get("start_text", self.t["wort_text"]),
-                 bg=g.FARBE_HINTERGRUND, fg=g.FARBE_LEISE, font=g.schrift(11),
-                 wraplength=420, justify="left").pack(anchor="w", pady=(4, 12))
-        self.ablage_label = tk.Label(rahmen, text=self.ablage_text(),
+        links = tk.Frame(koerper, bg=g.FARBE_HINTERGRUND)
+        links.pack(side="left", fill="both", expand=True, padx=(0, 14))
+        tk.Label(links, text=self.t["start_frage"], bg=g.FARBE_HINTERGRUND,
+                 fg=g.FARBE_SCHRIFT, font=g.schrift(14, fest=True)).pack(anchor="w")
+        tk.Label(links, text=self.t.get("start_text", ""), bg=g.FARBE_HINTERGRUND,
+                 fg=g.FARBE_LEISE, font=g.schrift(11), wraplength=560,
+                 justify="left").pack(anchor="w", pady=(2, 10))
+
+        karten = tk.Frame(links, bg=g.FARBE_HINTERGRUND)
+        karten.pack(fill="both", expand=True)
+        for art, titel, unten in (("bild", self.t["art_bild"], "JPG · PNG · TIFF"),
+                ("pdf", "PDF", "A4"),
+                                  ("text", self.t["art_text"], "TXT · CSV · MD")):
+            self._karte(karten, art, titel, unten).pack(
+                side="left", fill="both", expand=True, padx=(0, 8))
+
+        g.RunderKnopf(links, text=self.t["k_stapel"], command=self.datei_waehlen,
+                      haupt=True, breite=560).pack(anchor="w", pady=(12, 0))
+        self.ablage_label = tk.Label(links, text=self.ablage_text(),
                                      bg=g.FARBE_HINTERGRUND, fg=g.FARBE_LEISE,
-                                     font=g.schrift(10), wraplength=420,
+                                     font=g.schrift(10), wraplength=560,
                                      justify="left")
-        self.ablage_label.pack(anchor="w", pady=(0, 8))
-        # Platz für den Update-Hinweis: erst anlegen, wenn es etwas zu melden gibt.
-        # mypy braucht die Annotation: erst None, später Frame/Knopf.
+        self.ablage_label.pack(anchor="w", pady=(6, 0))
         self.update_rahmen: ttk.Frame | None = None
         self.update_knopf: ttk.Button | None = None
-        self._update_eltern = rahmen
+        self._update_eltern = links
 
-        # Info-Knopf bleibt als kleiner Nebenweg erhalten
-        info = g.RunderKnopf(rahmen, text=self.t.get("k_info", "Info"),
-                             command=self.info_zeigen)
-        info.pack(anchor="w", pady=(6, 0))
+        rechts = tk.Frame(koerper, bg=g.FARBE_KARTE)
+        rechts.pack(side="right", fill="y")
+        tk.Label(rechts, text=self.t["k_ergebnisse"], bg=g.FARBE_KARTE,
+                 fg=g.FARBE_SCHRIFT, font=g.schrift(12, fest=True)).pack(
+                     anchor="w", padx=14, pady=(12, 6))
+        self._zuletzt_liste(rechts)
 
-        # Selbsttest (4.12.2026): Julius — »selbsttest taucht nirgendwo auf«. Er prüft
-        # Fassung, Bauart, Texterkennung, Schwärzen und die mitgelieferten Bibliotheken
-        # und zeigt den Befund im Fenster — ohne Konsole, ohne zweites Programm.
-        selbst = g.RunderKnopf(rahmen, text=self.t.get("k_selbsttest", "Selbsttest…"),
-                               command=self.selbsttest_zeigen)
-        selbst.pack(anchor="w", pady=(4, 0))
+        # ---- Fuß
+        fuss = tk.Frame(self.wurzel, bg=g.FARBE_HINTERGRUND)
+        fuss.pack(fill="x", padx=18, pady=(4, 10))
+        g.RunderKnopf(fuss, text=self.t["k_ablage"],
+                      command=self.ablage_waehlen).pack(side="left")
+        g.RunderKnopf(fuss, text=self.t.get("k_letzte", "Verlauf"),
+                      command=self.letzte_zeigen).pack(side="left", padx=6)
+        g.RunderKnopf(fuss, text=self.t.get("k_info", "Info"),
+                      command=self.info_zeigen).pack(side="left")
+        g.RunderKnopf(fuss, text=self.t.get("k_selbsttest", "Selbsttest…"),
+                      command=self.selbsttest_zeigen).pack(side="left", padx=6)
+        try:
+            from . import __version__ as _fassung
+        except Exception:
+            _fassung = ""
+        if _fassung:
+            tk.Label(fuss, text=self.t.get("fassung", "Fassung") + " " + _fassung,
+                     bg=g.FARBE_HINTERGRUND,
+                     fg=g.FARBE_LEISE, font=g.schrift(9)).pack(side="right")
 
-        # Fenstergröße aus dem Inhalt ableiten. `geometry("")` allein genügte nicht:
-        # auf Windows blieb „Abbrechen" weiter abgeschnitten (Bild vom 24.11.2026),
-        # weil das Fenster seine angeforderte Größe nicht übernahm. Deshalb ausdrücklich
-        # setzen — Breite aus dem Inhalt, Höhe aus dem Inhalt plus etwas Luft.
         self.wurzel.update_idletasks()
-        breite = max(460, self.wurzel.winfo_reqwidth())
-        hoehe = self.wurzel.winfo_reqheight() + 12
-        self.wurzel.minsize(breite, hoehe)
+        platz = max(760, self.wurzel.winfo_screenwidth() - 24)
+        bedarf = max(820, self.wurzel.winfo_reqwidth())
+        self.wurzel.minsize(820, 540)
+        breite = max(960, min(bedarf, platz))
+        hoehe = max(600, min(self.wurzel.winfo_reqheight() + 12,
+                             self.wurzel.winfo_screenheight() - 80))
         self.wurzel.geometry("%dx%d" % (breite, hoehe))
-        # Zweite Messung kurz nach dem Anzeigen: unter Windows stehen Schriftmaße erst
-        # nach dem ersten Zeichnen fest. Ohne das blieb „Abbrechen" verdeckt.
-        self.wurzel.after(250, self.groesse_nachziehen)
         self.wurzel.after(500, self.update_beim_start)
 
     @staticmethod
@@ -1025,7 +1137,7 @@ class App:
                 return p
         return None
 
-    def sprache_wechseln(self, name: str) -> None:
+    def sprache_wechseln(self, name: str, fragen: bool = True) -> None:
         """Sprache der Oberfläche wählen — gespeichert und SOFORT wirksam.
 
         Anlaß 30.11.2026: Die erste Fassung startete das Programm per
@@ -1041,8 +1153,23 @@ class App:
         daten = lade_einstellungen()
         daten["sprache"] = code
         speichere_einstellungen(daten)
+        # Systemdialoge lesen die Sprache nur beim Start (macOS). Der Wechsel wird
+        # deshalb nur GESCHRIEBEN; die Oberfläche wird sofort neu gebaut, der Dialog
+        # folgt beim nächsten Start. Kein Neustart mitten im Betrieb — genau der
+        # löste die Abstürze aus (14.12.2026: »deutsch nach englisch crash«).
+        from .einstellungen import setze_apple_sprache, starte_neu
+        if setze_apple_sprache(code):
+            # Die Systemdialoge (Öffnen/Sichern) folgen der macOS-Sprache, die AppKit
+            # nur beim Start liest. Deshalb einmal sauber neu starten — ohne Tk-Abräumen.
+            instanz_freigeben()
+            if starte_neu():
+                import os
+                os._exit(0)
         self.sprache = code
         self.t = TEXTE.get(code, TEXTE["de"])
+        # Neue Sprache kann anders breit sein — Skala neu bestimmen lassen.
+        self._skala_zwang = None
+        self._skala_versuche = 0
         # Alles im Fenster abräumen und neu bauen (die Farbe kommt aus _bauen).
         for kind in self.wurzel.winfo_children():
             kind.destroy()
@@ -1083,6 +1210,20 @@ class App:
         """Legt einen runden Knopf mit der gewohnten Beschriftung an."""
         from . import gestaltung as g
         return g.RunderKnopf(rahmen, text=text, command=befehl, haupt=haupt, breite=breite)
+
+    def _kaestchen(self, rahmen, text: str, variable):
+        """Ankreuzfeld in den Farben des Farbsatzes (14.12.2026).
+
+        Anlaß (Sichtprüfung): In der Tag-Ansicht malte `ttk.Checkbutton` einen dunklen
+        Streifen hinter die Beschriftung — die Wortliste sah dadurch fleckig aus. Die
+        eigenen Farben folgen Tag, Abend, Nacht und Kunstlicht.
+        """
+        from . import gestaltung as g
+        return tk.Checkbutton(
+            rahmen, text=text, variable=variable, anchor="w",
+            bg=g.FARBE_HINTERGRUND, fg=g.FARBE_SCHRIFT,
+            activebackground=g.FARBE_HINTERGRUND, activeforeground=g.FARBE_SCHRIFT,
+            selectcolor=g.FARBE_KNOPF, highlightthickness=0, bd=0)
 
     def selbsttest_zeigen(self) -> None:
         """Führt den Selbsttest aus und zeigt jede Zeile im Fenster."""
@@ -1127,6 +1268,33 @@ class App:
         text.configure(yscrollcommand=rollbalken.set)
         rollbalken.pack(side="right", fill="y")
         text.insert("1.0", inhalt)
+        # Quelltext-Verweis anklickbar (14.12.2026): öffnet den Browser nur auf Klick.
+        import webbrowser
+        verweise = (
+            ("link_quelle", "github.com/Suilui1/text-schwaerzen-plus",
+             "https://github.com/Suilui1/text-schwaerzen-plus"),
+            ("link_site", "www.julius-k.de", "https://www.julius-k.de"),
+        )
+
+        def oeffne(ziel):
+            def tun(_ereignis=None):
+                webbrowser.open(ziel)
+                return "break"
+            return tun
+
+        for marke, stelle_text, ziel in verweise:
+            suche = "1.0"
+            while True:
+                stelle = text.search(stelle_text, suche, "end")
+                if not stelle:
+                    break
+                ende = "%s+%dc" % (stelle, len(stelle_text))
+                text.tag_add(marke, stelle, ende)
+                suche = ende
+            text.tag_configure(marke, foreground=g.FARBE_AUSWAHL, underline=True)
+            text.tag_bind(marke, "<Button-1>", oeffne(ziel))
+            text.tag_bind(marke, "<Enter>", lambda _e: text.configure(cursor="hand2"))
+            text.tag_bind(marke, "<Leave>", lambda _e: text.configure(cursor=""))
         text.configure(state="disabled")
         text.pack(side="left", fill="both", expand=True)
         knoepfe = tk.Frame(rahmen, bg=g.FARBE_HINTERGRUND)
@@ -1471,7 +1639,8 @@ class App:
         """Vergrößert das Fenster, wenn der Inhalt nicht hineinpaßt."""
         try:
             self.wurzel.update_idletasks()
-            breite = max(460, self.wurzel.winfo_reqwidth())
+            platz = max(460, self.wurzel.winfo_screenwidth() - 24)
+            breite = min(max(460, self.wurzel.winfo_reqwidth()), platz)
             hoehe = self.wurzel.winfo_reqheight() + 12
             self.wurzel.minsize(breite, hoehe)
             self.wurzel.geometry("%dx%d" % (breite, hoehe))
@@ -1497,16 +1666,117 @@ class App:
     # ---------------------------------------------------------------- Ablauf
 
     def datei_waehlen(self) -> None:
-        """Fragt nach einer Bild- oder PDF-Datei und öffnet sie."""
-        datei = filedialog.askopenfilename(
+        """Fragt nach einer oder mehreren Dateien und öffnet sie (Stapel seit 14.12.2026)."""
+        dateien = filedialog.askopenfilenames(
             title=self.t.get("k_datei", "Datei wählen"),
             filetypes=[("Bilder, PDF und Text",
                         "*.png *.jpg *.jpeg *.tif *.tiff *.webp *.pdf *.txt *.csv *.log *.md"),
                        ("Alle Dateien", "*.*")],
         )
-        if not datei:
+        if not dateien:
             return
-        self.datei_oeffnen(Path(datei))
+        self.dateien_oeffnen([Path(d) for d in dateien])
+
+    def datei_waehlen_typ(self, art: str) -> None:
+        """Eine Datei der gewählten Art (Bild, PDF, Text) — für die Karten."""
+        filter_ = {
+            "bild": ("Bilder", "*.png *.jpg *.jpeg *.tif *.tiff *.webp *.bmp"),
+            "pdf": ("PDF", "*.pdf"),
+            "text": ("Textdateien", "*.txt *.csv *.log *.md"),
+        }.get(art)
+        arten = [filter_, ("Alle Dateien", "*.*")] if filter_ else [("Alle Dateien", "*.*")]
+        datei = filedialog.askopenfilename(
+            title=self.t.get("k_datei", "Datei wählen"), filetypes=arten)
+        if datei:
+            self.dateien_oeffnen([Path(datei)])
+
+    def _karte(self, eltern, art: str, titel: str, unten: str):
+        """Große anklickbare Karte für eine Dateiart (14.12.2026)."""
+        from . import gestaltung as g
+        karte = tk.Frame(eltern, bg=g.FARBE_KARTE, cursor="hand2")
+        tk.Frame(karte, bg=g.FARBE_KARTE).pack(expand=True)
+        tk.Label(karte, text=titel, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
+                 font=g.schrift(16, fest=True), cursor="hand2").pack(pady=(20, 2))
+        tk.Label(karte, text=unten, bg=g.FARBE_KARTE, fg=g.FARBE_LEISE,
+                 font=g.schrift(10), cursor="hand2").pack()
+        g.RunderKnopf(karte, text=self.t.get("k_oeffnen", "Öffnen…"),
+                      command=lambda a=art: self.datei_waehlen_typ(a)).pack(pady=(10, 18))
+        tk.Frame(karte, bg=g.FARBE_KARTE).pack(expand=True)
+        for kind in (karte, *karte.winfo_children()):
+            kind.bind("<Button-1>", lambda e, a=art: self.datei_waehlen_typ(a))
+        return karte
+
+    def _zuletzt_liste(self, eltern) -> None:
+        """Zeigt die zuletzt bearbeiteten Dateien im rechten Kasten (14.12.2026)."""
+        from . import gestaltung as g
+        try:
+            liste = json.loads(self._letzte_datei().read_text(encoding="utf-8"))
+        except Exception:
+            liste = []
+        liste = [z for z in liste if Path(z).exists()]
+
+        unten = tk.Frame(eltern, bg=g.FARBE_KARTE)
+        unten.pack(side="bottom", fill="x")
+        link = tk.Label(unten, text=self.t.get("k_alle_anzeigen", "Alle anzeigen…"),
+                        bg=g.FARBE_KARTE, fg=g.FARBE_AUSWAHL, font=g.schrift(10),
+                        cursor="hand2")
+        link.pack(anchor="w", padx=14, pady=(2, 8))
+        link.bind("<Button-1>", lambda e: self.ergebnisse_zeigen())
+
+        bereich = tk.Frame(eltern, bg=g.FARBE_KARTE)
+        bereich.pack(fill="both", expand=True)
+        leinwand = tk.Canvas(bereich, bg=g.FARBE_KARTE, highlightthickness=0, bd=0)
+        rollen = g.Rolllbalken(bereich, command=leinwand.yview)
+        rollen.pack(side="right", fill="y", padx=(0, 4), pady=(0, 6))
+        leinwand.configure(yscrollcommand=rollen.set)
+        leinwand.pack(side="left", fill="both", expand=True)
+        innen = tk.Frame(leinwand, bg=g.FARBE_KARTE)
+        fenster_id = leinwand.create_window((0, 0), window=innen, anchor="nw")
+        innen.bind("<Configure>",
+                   lambda e: leinwand.configure(scrollregion=leinwand.bbox("all")))
+        leinwand.bind("<Configure>",
+                      lambda e: leinwand.itemconfigure(fenster_id, width=e.width))
+
+        if not liste:
+            tk.Label(innen, text=self.t.get("keine_letzte", "Noch keine Datei geöffnet"),
+                     bg=g.FARBE_KARTE, fg=g.FARBE_LEISE, font=g.schrift(10),
+                     wraplength=260, justify="left").pack(anchor="w", padx=14, pady=6)
+            return
+        for eintrag in reversed(liste[-8:]):
+            self._zuletzt_eintrag(innen, Path(eintrag))
+
+    def _zuletzt_eintrag(self, eltern, pfad: Path) -> None:
+        """Eine Zeile: Name, Zeit, Klick öffnet sie IM PROGRAMM (14.12.2026).
+
+        Anlaß (Julius): »wenn ich auf zuletzt bearbeitet ein dokument klicke geht ein
+        anderes program auf«. Hier stand `oeffne_datei` (Systemprogramm). Jetzt gilt
+        derselbe Weg wie beim Knopf »In der App öffnen«: Bild/PDF → Markier-Editor,
+        Textdatei → der eigene Textweg.
+        """
+        from . import gestaltung as g
+        zeile = tk.Frame(eltern, bg=g.FARBE_KARTE, cursor="hand2")
+        zeile.pack(fill="x", padx=12, pady=1)
+        name = pfad.name
+        if len(name) > 34:
+            name = name[:31] + "…"
+        tk.Label(zeile, text=name, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
+                 font=g.schrift(11), cursor="hand2").pack(side="left")
+        tk.Label(zeile, text=self._zuletzt_wann(pfad), bg=g.FARBE_KARTE,
+                 fg=g.FARBE_LEISE, font=g.schrift(9), cursor="hand2").pack(side="right")
+        for kind in (zeile, *zeile.winfo_children()):
+            kind.bind("<Button-1>", lambda e, p=pfad: self.in_app_oeffnen(p))
+
+    @staticmethod
+    def _zuletzt_wann(pfad: Path) -> str:
+        """Uhrzeit von heute, sonst Datum und Uhrzeit."""
+        import datetime
+        try:
+            zeit = datetime.datetime.fromtimestamp(pfad.stat().st_mtime)
+        except Exception:
+            return ""
+        if zeit.date() == datetime.date.today():
+            return zeit.strftime("%H:%M")
+        return zeit.strftime("%d.%m. %H:%M")
 
     def _letzte_datei(self) -> Path:
         """Pfad der Merkliste mit den zuletzt geöffneten Dateien."""
@@ -1741,6 +2011,72 @@ class App:
         else:
             self.verarbeite(datei)
 
+    def dateien_oeffnen(self, dateien: list[Path]) -> None:
+        """Eine Datei wie bisher, mehrere als Stapel (14.12.2026)."""
+        if len(dateien) == 1:
+            self.datei_oeffnen(dateien[0])
+        else:
+            self.verarbeite_viele(dateien)
+
+    def verarbeite_viele(self, quellen: list[Path]) -> None:
+        """Mehrere Dateien in einem Lauf — eine Stärke, Fortschritt je Datei."""
+        from .stapel import bericht, verarbeite_stapel
+        optionen = [("gezielt", self.t["k_gezielt"]), ("alles", self.t["k_alles"])]
+        modus = self.frage_knopf(self.t["was_schwaerzen"], optionen,
+                                 "%d Dateien" % len(quellen))
+        if modus is None:
+            return
+        fenster, rahmen = self._dialog(self.t.get("fertig", "Fertig"))
+        fenster.grab_set()
+        beschriftung = ttk.Label(rahmen, text="…")
+        beschriftung.pack(anchor="w", pady=(0, 8))
+        balken = ttk.Progressbar(rahmen, length=420, maximum=len(quellen),
+                                 mode="determinate")
+        balken.pack(fill="x", pady=(0, 8))
+        meldungen: queue.Queue = queue.Queue()
+
+        def stand(nummer: int, gesamt: int, name: str, fertig: int,
+                  seiten: int) -> None:
+            meldungen.put((nummer, gesamt, name, fertig, seiten))
+
+        ergebnis: dict = {}
+
+        def arbeit() -> None:
+            ergebnis["wert"] = verarbeite_stapel(quellen, modus, False, stand)
+
+        faden = threading.Thread(target=arbeit, daemon=True)
+        faden.start()
+
+        def abschluss() -> None:
+            fenster.destroy()
+            eintraege = ergebnis.get("wert", [])
+            for eintrag in eintraege:
+                if eintrag.get("ziel"):
+                    self.merke_datei(eintrag["ziel"])
+            messagebox.showinfo(self.t.get("fertig", "Fertig"),
+                                "\n".join(bericht(eintraege, self.sprache)))
+
+        def nachsehen() -> None:
+            try:
+                while True:
+                    nummer, gesamt, name, fertig, seiten = meldungen.get_nowait()
+                    balken["value"] = max(0, nummer - 1)
+                    text = "%d/%d — %s" % (nummer, gesamt, name)
+                    if seiten:
+                        text += "  ·  %s %d/%d" % (self.t["seite"], fertig, seiten)
+                    beschriftung.config(text=text)
+            except queue.Empty:
+                pass
+            if faden.is_alive():
+                fenster.after(120, nachsehen)
+            else:
+                balken["value"] = len(quellen)
+                fenster.after(250, abschluss)
+
+        fenster.after(120, nachsehen)
+        self.wurzel.wait_window(fenster)
+
+
     def textdatei_schwaerzen(self, datei: Path) -> None:
         """Textdatei schwärzen und daneben ablegen."""
         # PFAD statt Name (30.11.2026): Julius — »txt ansehen und suchen öffnet nichts«.
@@ -1807,6 +2143,33 @@ class App:
         text = tk.Text(rahmen, wrap="word", font=("Menlo", 12), bg="#faf7f3", fg="#1c1c1c",
                        insertbackground="#1c1c1c", relief="flat")
         text.insert("1.0", inhalt)
+        # Quelltext-Verweis anklickbar (14.12.2026): öffnet den Browser nur auf Klick.
+        import webbrowser
+        verweise = (
+            ("link_quelle", "github.com/Suilui1/text-schwaerzen-plus",
+             "https://github.com/Suilui1/text-schwaerzen-plus"),
+            ("link_site", "www.julius-k.de", "https://www.julius-k.de"),
+        )
+
+        def oeffne(ziel):
+            def tun(_ereignis=None):
+                webbrowser.open(ziel)
+                return "break"
+            return tun
+
+        for marke, stelle_text, ziel in verweise:
+            suche = "1.0"
+            while True:
+                stelle = text.search(stelle_text, suche, "end")
+                if not stelle:
+                    break
+                ende = "%s+%dc" % (stelle, len(stelle_text))
+                text.tag_add(marke, stelle, ende)
+                suche = ende
+            text.tag_configure(marke, foreground=g.FARBE_AUSWAHL, underline=True)
+            text.tag_bind(marke, "<Button-1>", oeffne(ziel))
+            text.tag_bind(marke, "<Enter>", lambda _e: text.configure(cursor="hand2"))
+            text.tag_bind(marke, "<Leave>", lambda _e: text.configure(cursor=""))
         text.configure(state="disabled")
         balken = g.Rolllbalken(rahmen, command=text.yview)
         text.configure(yscrollcommand=balken.set)
@@ -1945,7 +2308,9 @@ class App:
         rollbalken = ttk.Scrollbar(fenster, orient="vertical", command=leinwand.yview)
         rollbalken.pack(side="right", fill="y", padx=(0, 16))
         leinwand.configure(yscrollcommand=rollbalken.set)
-        innen = ttk.Frame(leinwand)
+        # Eigene Farbe statt ttk-Vorgabe (14.12.2026, Sichtprüfung): Der ttk-Rahmen
+        # malte einen helleren Kasten hinter die Wörter, der nicht bis zum Rand ging.
+        innen = tk.Frame(leinwand, bg=g.FARBE_HINTERGRUND)
         # BREITE MITNEHMEN (1.12.2026): Die Wortliste blieb ein schmaler Streifen links,
         # weil das Fenster im Canvas seine Wunschbreite behielt. Julius' Wunsch »Kästchen«
         # soll die Fläche füllen — jetzt folgt die Liste der Breite der Leinwand.
@@ -1958,7 +2323,7 @@ class App:
         for text, anzahl in sorted(zaehler.items(), key=lambda p: (-p[1], p[0])):
             var = tk.BooleanVar(value=False)
             beschriftung = "%s  (%d×)" % (text, anzahl) if anzahl > 1 else text
-            ttk.Checkbutton(innen, text=beschriftung, variable=var).pack(anchor="w")
+            self._kaestchen(innen, beschriftung, var).pack(anchor="w")
             kaestchen.append((var, text))
         innen.update_idletasks()
         leinwand.configure(scrollregion=leinwand.bbox("all"))
@@ -1983,6 +2348,180 @@ class App:
 
         self._knopf(knoepfe, self.t["k_schwaerzen"], uebernehmen, haupt=True).pack(side="right")
         self._knopf(knoepfe, self.t["k_abbrechen"], fenster.destroy).pack(side="right", padx=6)
+        self.wurzel.wait_window(fenster)
+        return ergebnis[0]
+
+    def frage_worte_pdf(self, quelle: Path) -> dict[int, set[str]] | None:
+        """Wortliste je Seite — blättert durch das PDF und merkt die Auswahl je Seite.
+
+        Anlaß 14.12.2026 (Julius: »Wortliste je Seite oder aus allen Seiten«):
+        Bisher wurde nur Seite 1 erkannt, und die Auswahl galt für alle Seiten.
+        Jetzt bleibt jede Auswahl bei ihrer Seite; die Seitenleiste zeigt »Seite X von N«.
+        """
+        try:
+            import pymupdf as fitz
+        except ImportError:
+            import fitz
+        import tempfile
+        from . import gestaltung as g
+
+        dokument = fitz.open(quelle)
+        anzahl = dokument.page_count
+        auswahl: dict[int, set[str]] = {}
+        kaestchen: list[tuple[tk.BooleanVar, str]] = []
+        jetzt = [1]
+        ergebnis: list[dict[int, set[str]] | None] = [None]
+        tempdir = Path(tempfile.mkdtemp(prefix="ts-worte-"))
+
+        fenster, rahmen = self._dialog(self.t["wort_titel"])
+        fenster.grab_set()
+        rahmen.pack_forget()
+        kopf = tk.Frame(fenster, bg=g.FARBE_HINTERGRUND)
+        kopf.pack(fill="x", padx=16, pady=(12, 0))
+        self._klein(kopf, self.t["wort_text"], leise=True).pack(anchor="w")
+
+        leiste = tk.Frame(fenster, bg=g.FARBE_HINTERGRUND)
+        leiste.pack(fill="x", padx=16, pady=(8, 0))
+        seite_text = tk.StringVar(value="")
+        tk.Label(leiste, textvariable=seite_text, bg=g.FARBE_HINTERGRUND,
+                 fg=g.FARBE_SCHRIFT, font=g.schrift(12)).pack(side="left")
+        nav = tk.Frame(leiste, bg=g.FARBE_HINTERGRUND)
+        nav.pack(side="right")
+
+        leinwand = tk.Canvas(fenster, width=480, height=340, bg=g.FARBE_HINTERGRUND,
+                             highlightthickness=0, bd=0)
+        leinwand.pack(side="left", fill="both", expand=True, padx=(16, 0))
+        rollbalken = ttk.Scrollbar(fenster, orient="vertical", command=leinwand.yview)
+        rollbalken.pack(side="right", fill="y", padx=(0, 16))
+        leinwand.configure(yscrollcommand=rollbalken.set)
+        # Eigene Farbe statt ttk-Vorgabe (14.12.2026, Sichtprüfung): Der ttk-Rahmen
+        # malte einen helleren Kasten hinter die Wörter, der nicht bis zum Rand ging.
+        innen = tk.Frame(leinwand, bg=g.FARBE_HINTERGRUND)
+        fenster_id = leinwand.create_window((0, 0), window=innen, anchor="nw")
+        leinwand.bind("<Configure>",
+                      lambda e: leinwand.itemconfigure(fenster_id, width=e.width))
+
+        def sichern() -> None:
+            auswahl[jetzt[0]] = {text for var, text in kaestchen if var.get()}
+
+        def nav_anpassen() -> None:
+            zurueck.config(state="normal" if jetzt[0] > 1 else "disabled")
+            vor.config(state="normal" if jetzt[0] < anzahl else "disabled")
+
+        def seite_zeigen(nummer: int) -> None:
+            sichern()
+            jetzt[0] = max(1, min(anzahl, nummer))
+            seite_text.set("%s %d %s %d" % (self.t["seite"], jetzt[0],
+                                            self.t["von"], anzahl))
+            for kind in innen.winfo_children():
+                kind.destroy()
+            kaestchen.clear()
+            try:
+                pixmap = dokument[jetzt[0] - 1].get_pixmap(matrix=fitz.Matrix(2, 2),
+                                                           alpha=False)
+                bild = tempdir / ("seite-%d.png" % jetzt[0])
+                pixmap.save(bild)
+                woerter = erkenne_worte(bild)
+            except Exception as fehler:
+                self._klein(innen, "Erkennung fehlgeschlagen: %s" % fehler,
+                            leise=True).pack(anchor="w")
+                nav_anpassen()
+                return
+            zaehler: dict[str, int] = {}
+            for wort in woerter:
+                zaehler[wort.text] = zaehler.get(wort.text, 0) + 1
+            for text, wie_oft in sorted(zaehler.items(), key=lambda p: (-p[1], p[0])):
+                var = tk.BooleanVar(value=text in auswahl.get(jetzt[0], set()))
+                beschriftung = ("%s  (%d×)" % (text, wie_oft) if wie_oft > 1
+                                else text)
+                self._kaestchen(innen, beschriftung, var).pack(anchor="w")
+                kaestchen.append((var, text))
+            innen.update_idletasks()
+            leinwand.configure(scrollregion=leinwand.bbox("all"))
+            nav_anpassen()
+
+        zurueck = self._knopf(nav, "◀", lambda: seite_zeigen(jetzt[0] - 1))
+        zurueck.pack(side="left")
+        vor = self._knopf(nav, "▶", lambda: seite_zeigen(jetzt[0] + 1))
+        vor.pack(side="left", padx=(6, 0))
+
+        knoepfe = tk.Frame(fenster, bg=g.FARBE_HINTERGRUND)
+        knoepfe.pack(side="bottom", fill="x", padx=16, pady=12)
+
+        def alle(wert: bool) -> None:
+            for var, _ in kaestchen:
+                var.set(wert)
+
+        self._knopf(knoepfe, self.t["k_alle"], lambda: alle(True)).pack(side="left")
+        self._knopf(knoepfe, self.t["k_keine"], lambda: alle(False)).pack(side="left", padx=6)
+
+        def uebernehmen() -> None:
+            sichern()
+            gewaehlt = {seite: menge for seite, menge in auswahl.items() if menge}
+            ergebnis[0] = gewaehlt or None
+            fenster.destroy()
+
+        self._knopf(knoepfe, self.t["k_schwaerzen"], uebernehmen, haupt=True).pack(side="right")
+        self._knopf(knoepfe, self.t["k_abbrechen"], fenster.destroy).pack(side="right", padx=6)
+
+        seite_zeigen(1)
+        try:
+            self.wurzel.wait_window(fenster)
+        finally:
+            try:
+                dokument.close()
+            except Exception:
+                pass
+            for p in tempdir.glob("*.png"):
+                p.unlink(missing_ok=True)
+            try:
+                tempdir.rmdir()
+            except Exception:
+                pass
+        return ergebnis[0]
+
+    def frage_vorschau(self, quelle: Path) -> set[str] | None:
+        """Zeigt vor dem Schwärzen, welche Arten getroffen würden, und läßt sie abwählen.
+
+        Anlaß 14.12.2026 (Julius: »Muster … mit Vorschau, damit falsche Treffer nicht
+        mehr schaden«): Die Vorschau erkennt die erste Seite; angekreuzte Arten werden
+        geschwärzt, abgewählte bleiben stehen. Ohne Treffer wird nichts geschrieben.
+        """
+        from . import gestaltung as g
+        from .vorschau import sammle
+
+        treffer = sammle(quelle)
+        if not treffer:
+            messagebox.showinfo(self.t.get("vorschau_titel", "Vorschau"),
+                                self.t.get("vorschau_nichts",
+                                           "Nichts erkannt — es würde nichts geschwärzt."))
+            return None
+        fenster, rahmen = self._dialog(self.t.get("vorschau_titel", "Vorschau"))
+        fenster.grab_set()
+        self._klein(rahmen, self.t.get("vorschau_hinweis",
+                                       "Erkannt auf der ersten Seite. Ankreuzen, was "
+                                       "geschwärzt werden soll."), leise=True).pack(
+            anchor="w", pady=(0, 8))
+        kaestchen: list[tuple[tk.BooleanVar, str]] = []
+        for art, (anzahl, beispiele) in sorted(treffer.items(),
+                                               key=lambda paar: (-paar[1][0], paar[0])):
+            var = tk.BooleanVar(value=True)
+            text = "%s (%d×)" % (regeln.bezeichnung(art, self.sprache), anzahl)
+            self._kaestchen(rahmen, text, var).pack(anchor="w")
+            kaestchen.append((var, art))
+            if beispiele:
+                self._klein(rahmen, "   " + " · ".join(beispiele), leise=True).pack(anchor="w")
+        ergebnis: list[set[str] | None] = [None]
+        knoepfe = tk.Frame(rahmen, bg=g.FARBE_HINTERGRUND)
+        knoepfe.pack(fill="x", pady=(10, 0))
+
+        def uebernehmen() -> None:
+            gewaehlt = {art for var, art in kaestchen if var.get()}
+            ergebnis[0] = gewaehlt or None
+            fenster.destroy()
+
+        self._knopf(knoepfe, self.t["k_schwaerzen"], uebernehmen, haupt=True).pack(side="left")
+        self._knopf(knoepfe, self.t["k_abbrechen"], fenster.destroy).pack(side="right")
         self.wurzel.wait_window(fenster)
         return ergebnis[0]
 
@@ -2072,23 +2611,17 @@ class App:
             self.oeffne_editor(quelle)
             return
 
-        worte: set[str] = set()
+        erlaubt: set[str] | None = None
+        if modus == "gezielt":
+            erlaubt = self.frage_vorschau(quelle)
+            if erlaubt is None:
+                self.wurzel.deiconify()
+                return
+        worte: set[str] | dict[int, set[str]] = set()
         if modus == "worte":
             if ist_pdf:
-                try:
-                    import pymupdf as fitz
-                except ImportError:
-                    import fitz
-                import tempfile
-                with fitz.open(quelle) as dokument:
-                    pixmap = dokument[0].get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
-                    with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
-                        tmp.write(pixmap.tobytes("png"))
-                        erste_seite = Path(tmp.name)
-                try:
-                    gewaehlt = self.frage_worte(erste_seite)
-                finally:
-                    erste_seite.unlink(missing_ok=True)
+                # WORTE JE SEITE (14.12.2026): Der Dialog blättert durch das PDF.
+                gewaehlt = self.frage_worte_pdf(quelle)
             else:
                 gewaehlt = self.frage_worte(quelle)
             if not gewaehlt:
@@ -2105,21 +2638,23 @@ class App:
         ziel = ziel_pfad(quelle)
         if ist_pdf:
             self.zeige_fortschritt(quelle, ziel, modus, worte, behalten,
-                                   self.pdf_durchsuchbar)
+                                   self.pdf_durchsuchbar, erlaubt)
         else:
-            zahlen = schwaeze_datei(quelle, ziel, modus, worte, behalten)
+            zahlen = schwaeze_datei(quelle, ziel, modus, worte, behalten,
+                                     erlaubt=erlaubt)
             self.merke_datei(ziel)      # Ergebnis gehört in die Liste (27.11.2026)
-            self.zeige_ergebnis(ziel, zahlen)
+            self.zeige_ergebnis(ziel, zahlen, {"modus": modus, "worte": worte})
 
     def berichts_text(self, ziel: Path, zahlen: dict) -> str:
         """Formuliert den Schlußbericht aus den gefundenen Arten."""
         if not zahlen:
-            return "nichts Sensibles gefunden\n\n" + str(ziel)
+            return self.t.get("nichts_gefunden",
+                              "nichts Sensibles gefunden") + "\n\n" + str(ziel)
         teile = ", ".join("%s %d" % (regeln.bezeichnung(art, self.sprache), n)
                           for art, n in sorted(zahlen.items()))
         return teile + "\n\n" + str(ziel)
 
-    def zeige_ergebnis(self, ziel: Path, zahlen: dict) -> None:
+    def zeige_ergebnis(self, ziel: Path, zahlen: dict, pruef: dict | None = None) -> None:
         """Zeigt das Ergebnis: Bericht, Prüfhinweis und Knopf zum Öffnen.
 
         Anlaß 12.12.2026 (Julius: »ist die text app DAU«): Ein Laie findet die
@@ -2135,6 +2670,17 @@ class App:
         knoepfe.pack(fill="x")
         self._knopf(knoepfe, self.t["ergebnis_oeffnen"],
                     lambda: self.oeffne_datei(ziel), haupt=True).pack(side="left")
+        if pruef is not None:
+            def pruefen() -> None:
+                from .pdf import pruefe_ergebnis
+                zeilen = pruefe_ergebnis(ziel, pruef.get("modus", ""),
+                                         pruef.get("worte"),
+                                         pruef.get("durchsuchbar", False),
+                                         ui=self.sprache)
+                messagebox.showinfo(self.t.get("pruefen", "Prüfen"),
+                                    "\n".join(zeilen))
+            self._knopf(knoepfe, self.t.get("pruefen", "Prüfen"),
+                        pruefen).pack(side="left", padx=(6, 0))
         self._knopf(knoepfe, self.t.get("k_schliessen", "Schließen"),
                     fenster.destroy).pack(side="right")
         self.wurzel.wait_window(fenster)
@@ -2167,7 +2713,7 @@ class App:
             self._klein(rahmen, dateiname, gross=True).pack(anchor="w", pady=(0, 6))
         self._klein(rahmen, self.t["pdf_hinweis"]).pack(anchor="w", pady=(0, 8))
         var = tk.BooleanVar(value=False)
-        ttk.Checkbutton(rahmen, text=self.t["pdf_kasten"], variable=var).pack(anchor="w")
+        self._kaestchen(rahmen, self.t["pdf_kasten"], var).pack(anchor="w")
         self._klein(rahmen, self.t["pdf_erklaerung"], leise=True).pack(anchor="w", pady=(2, 10))
         ergebnis: list[bool | None] = [None]
 
@@ -2183,7 +2729,9 @@ class App:
         return ergebnis[0]
 
     def zeige_fortschritt(self, quelle: Path, ziel: Path, modus: str,
-                          worte: set[str], behalten, durchsuchbar: bool = False) -> None:
+                          worte: set[str] | dict[int, set[str]], behalten,
+                          durchsuchbar: bool = False,
+                          erlaubt: set[str] | None = None) -> None:
         """Zeigt den Fortschritt beim Schwärzen und fragt nach der Stärke."""
         fenster = tk.Toplevel(self.wurzel)
         # Vorher stand hier „Wie stark schwärzen?" — die Frage ist aber längst
@@ -2207,7 +2755,8 @@ class App:
             """Schwärzt das PDF im Hintergrund."""
             ergebnis["wert"] = schwaeze_pdf(quelle, ziel, modus, worte, behalten,
                                             sprache="deu", stand=stand,
-                                            durchsuchbar=durchsuchbar)
+                                            durchsuchbar=durchsuchbar,
+                                            erlaubt=erlaubt)
 
         faden = threading.Thread(target=arbeit, daemon=True)
         faden.start()
@@ -2230,7 +2779,8 @@ class App:
                 _seiten, zahlen = ergebnis.get("wert", (0, {}))
                 if ziel.exists():
                     self.merke_datei(ziel)   # Ergebnis gehört in die Liste (27.11.2026)
-                self.zeige_ergebnis(ziel, zahlen)
+                self.zeige_ergebnis(ziel, zahlen, {"modus": modus, "worte": worte,
+                                                   "durchsuchbar": durchsuchbar})
 
         fenster.after(120, nachsehen)
         self.wurzel.wait_window(fenster)
@@ -2239,6 +2789,31 @@ class App:
         """Läuft, bis das Fenster geschlossen wird (mainloop)."""
         self.wurzel.mainloop()
         return 0
+
+
+_SPERRE = None
+
+
+def instanz_freigeben() -> None:
+    """Gibt die Instanzsperre frei — für den Neustart nach einem Sprachwechsel.
+
+    Ohne das würde die neue Instanz »läuft bereits« melden, weil die alte beim
+    Start des Neustarts noch lebt (14.12.2026).
+    """
+    global _SPERRE
+    datei = _SPERRE
+    _SPERRE = None
+    if datei is None:
+        return
+    try:
+        import fcntl
+        fcntl.flock(datei.fileno(), fcntl.LOCK_UN)
+    except Exception:
+        pass
+    try:
+        datei.close()
+    except Exception:
+        pass
 
 
 def _einzelinstanz_sperre():
@@ -2273,6 +2848,8 @@ def _einzelinstanz_sperre():
             fcntl.flock(datei.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except (OSError, ImportError):
         return datei, True
+    global _SPERRE
+    _SPERRE = datei
     return datei, False
 
 
@@ -2280,10 +2857,23 @@ def laufe() -> int:
     """Startet das Fensterprogramm (nur eine Instanz) und liefert den Rückgabewert."""
     _sperre, schon_da = _einzelinstanz_sperre()
     if schon_da:
+        # Beim Neustart nach einem Sprachwechsel kann die neue Instanz eine Sekunde
+        # zu früh sein. Kurz warten und erneut greifen (14.12.2026).
+        import time
+        for _ in range(25):
+            time.sleep(0.1)
+            if _sperre is not None:
+                try:
+                    _sperre.close()
+                except Exception:
+                    pass
+            _sperre, schon_da = _einzelinstanz_sperre()
+            if not schon_da:
+                break
+    if schon_da:
         # Ein zweiter Klick soll kein zweites Fenster öffnen, sondern nur sagen, dass
         # das Programm schon läuft.
         try:
-            import tkinter as tk
             from tkinter import messagebox
             fenster = tk.Tk()
             fenster.withdraw()
@@ -2293,4 +2883,13 @@ def laufe() -> int:
         except Exception:
             print("Text schwärzen Plus läuft bereits.")
         return 0
-    return App(sprache_waehlen()).laufen()
+    app = App(sprache_waehlen())
+    # Prüfweg (nicht in der Oberfläche): --sprachtest <code> löst nach dem Start
+    # denselben Weg aus wie die Sprachwahl — für die automatische Prüfung.
+    import sys
+    if "--sprachtest" in sys.argv:
+        stelle = sys.argv.index("--sprachtest")
+        if stelle + 1 < len(sys.argv):
+            name = SPRACHNAMEN.get(sys.argv[stelle + 1], sys.argv[stelle + 1])
+            app.wurzel.after(1200, lambda: app.sprache_wechseln(name, fragen=False))
+    return app.laufen()

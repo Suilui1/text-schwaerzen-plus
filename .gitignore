@@ -26,3 +26,4 @@ android/app/build/
 Text-schwaerzen-macos.dmg
 Text-schwaerzen-macos.pkg
 .bau-umgebungen/
+.venv/

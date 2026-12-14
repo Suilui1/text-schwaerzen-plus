@@ -35,15 +35,17 @@ class FunktionenTest {
 
     // Französisch heißt das Menü »Plus…« — fehlte und ließ die Sprachprüfung bei
     // »Español« scheitern (1.12.2026).
-    private val mehrNamen = arrayOf("Mehr", "More", "Más", "Mais", "Plus", "Altro",
-                                    "Aparência", "Mais", "更多", "その他")
+    // Mit Auslassungspunkten: »Mehr…« darf nicht auf dem neuen Knopf
+    // »Mehrere Dateien schwärzen…« landen (14.12.2026).
+    private val mehrNamen = arrayOf("Mehr…", "More…", "Más…", "Mais…", "Plus…", "Altro…",
+                                    "Aparência…", "更多…", "その他…")
     private val darstellungNamen = arrayOf("Darstellung", "Appearance", "Aspecto", "Aspetto",
                                            "外观", "外観")
     private val spracheNamen = arrayOf("Sprache", "Language", "Langue", "Idioma", "Lingua",
                                        "语言", "言語")
-    private val dateiNamen = arrayOf("Datei wählen", "Choose file", "Choisir un fichier",
-                                     "Elegir archivo", "Scegli file", "Escolher arquivo",
-                                     "选择文件", "ファイルを選ぶ")
+    private val dateiNamen = arrayOf("Andere Datei…", "Other file…", "Autre fichier…",
+                                     "Otro archivo…", "Altro file…", "Outro ficheiro…",
+                                     "其他文件…", "その他のファイル…")
 
     @Before
     fun vorbereiten() {
@@ -87,6 +89,7 @@ class FunktionenTest {
         geraet.pressHome()
         geraet.waitForIdle()
         geraet.executeShellCommand("am start -n $paket/.MainActivity --activity-clear-top --activity-single-top")
+        TestHelfer.kompatibilitaetSchliessen(geraet)
         val da = geraet.wait(Until.hasObject(By.pkg(paket).depth(0)), 20_000)
         assertTrue("App startet nicht", da)
         wartetAuf(dateiNamen, 20_000)
@@ -221,13 +224,16 @@ class FunktionenTest {
     fun startfensterZeigtVierKnoepfe() {
         starteApp()
         println("  ok    Startfenster erscheint")
-        for (text in dateiNamen.take(1) + arrayOf("Letzte Dateien", "Ergebnisse")) {
-            assertNotNull("Knopf fehlt: $text", geraet.findObject(By.textContains(text)))
-            println("  ok    Knopf vorhanden: $text")
+        for (text in arrayOf(Texte.t("art_bild"), Texte.t("art_pdf"), Texte.t("art_text"),
+                             Texte.t("andere_datei"), Texte.t("stapel_knopf"),
+                             Texte.t("zuletzt_bearbeitet"), Texte.t("alle_anzeigen"))) {
+            assertNotNull("Element fehlt: $text", geraet.findObject(By.textContains(text)))
+            println("  ok    Element vorhanden: $text")
         }
         assertTrue("Menü »Mehr« fehlt", tippe(*mehrNamen))
         println("  ok    Menü »Mehr…« öffnet")
-        for (eintrag in arrayOf("Schrift", "Darstellung", "Selbsttest", "Info")) {
+        for (eintrag in arrayOf(Texte.t("schrift_waehlen"), Texte.t("darstellung"),
+                                Texte.t("selbsttest"), Texte.t("info"))) {
             assertNotNull("Eintrag fehlt: $eintrag", geraet.findObject(By.textContains(eintrag)))
             println("  ok    Eintrag vorhanden: $eintrag")
         }
@@ -274,10 +280,10 @@ class FunktionenTest {
     @Test
     fun alleAchtSprachen() {
         val erwartet = linkedMapOf(
-            "English" to "Choose file", "Français" to "Choisir un fichier",
-            "Español" to "Elegir archivo", "Italiano" to "Scegli file",
-            "Português" to "Escolher arquivo", "中文" to "选择文件",
-            "日本語" to "ファイルを選ぶ", "Deutsch" to "Datei wählen")
+            "English" to "Other file…", "Français" to "Autre fichier…",
+            "Español" to "Otro archivo…", "Italiano" to "Altro file…",
+            "Português" to "Outro ficheiro…", "中文" to "其他文件…",
+            "日本語" to "その他のファイル…", "Deutsch" to "Andere Datei…")
         for ((sprache, knopf) in erwartet) {
             starteApp()
             // Nach dem Sprachwechsel können Dialoge offen sein — erst aufräumen.

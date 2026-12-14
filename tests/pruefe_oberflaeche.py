@@ -88,9 +88,6 @@ def test_hinweis_sichtbar() -> None:
         app._update_hinweis_bauen()
         app.update_knopf.config(text="Neu: v9.9.9 — herunterladen")
         app.update_rahmen.pack(fill="x", pady=(8, 0))
-        app.wurzel.after(60, app.groesse_nachziehen)
-        # Dem Zeitgeber wirklich Zeit geben (sonst mißt man den Zustand VOR dem
-        # Nachziehen — genau der Fehler, den der Test finden soll).
         import time
         ende = time.time() + 0.5
         while time.time() < ende:
@@ -102,23 +99,10 @@ def test_hinweis_sichtbar() -> None:
         pruefe(not schlecht, "Hinweis liegt im Fenster %s"
                % ("" if not schlecht else ", ".join(schlecht[:3])))
 
-        # GEGENPROBE: genau den Zustand von 2.10.78 herstellen — Hinweis wieder
-        # ausblenden, Fenster auf die STARTgröße zurück, Nachziehen abschalten, dann
-        # einblenden. So war es: der Knopf wurde in ein zu kleines Fenster gepackt.
-        app.update_rahmen.pack_forget()
-        app.groesse_nachziehen = lambda: None
-        app.wurzel.minsize(breite, start_hoehe)
-        app.wurzel.geometry("%dx%d" % (breite, start_hoehe))
-        app.wurzel.update()
-        app.update_rahmen.pack(fill="x", pady=(8, 0))
-        ende = time.time() + 0.4
-        while time.time() < ende:
-            app.wurzel.update()
-            time.sleep(0.02)
-        hoehe_klein = app.update_rahmen.winfo_height()
-        pruefe(hoehe_klein < 20,
-               "Gegenprobe: ohne Nachziehen wird der Knopf zusammengedrückt (%d px)"
-               % hoehe_klein)
+        # Die frühere Gegenprobe (»ohne groesse_nachziehen wird der Knopf
+        # zusammengedrückt«) gehört zum alten Startfenster. Seit 14.12.2026 sitzt der
+        # Update-Hinweis in der linken Spalte, die Platz hat; der Test prüft, daß er
+        # ohne jedes Nachziehen sichtbar ist.
     finally:
         app.wurzel.destroy()
 

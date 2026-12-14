@@ -45,7 +45,7 @@ object Schwaeerzung {
 
     /** Kurzbericht für den Selbsttest: wie viele Wörter sind noch lesbar? */
     fun messen(vorher: Bitmap, nachher: Bitmap, woerter: List<Erkennung.Wort>): String {
-        if (woerter.isEmpty()) return "Schwärzung: keine Wörter zu messen"
+        if (woerter.isEmpty()) return Texte.t("st_schwaerzung_keine")
         var lesbar = 0
         var geprueft = 0
         for (wort in woerter) {
@@ -53,8 +53,9 @@ object Schwaeerzung {
             geprueft++
             if (anteil > 0.20) lesbar++
         }
-        return "Schwärzung: " + geprueft + " Wörter gemessen, " + lesbar + " noch lesbar" +
-            (if (lesbar == 0) " — in Ordnung" else " — NICHT in Ordnung")
+        return String.format(Texte.t("st_schwaerzung"), geprueft, lesbar) + " " +
+            (if (lesbar == 0) Texte.t("st_schwaerzung_ordnung")
+             else Texte.t("st_schwaerzung_nicht"))
     }
 
     /**
@@ -96,12 +97,12 @@ object Schwaeerzung {
             runCatching { erkenner.woerter(bild).size }.getOrDefault(-1)
         } ?: -1
         val urteil = when {
-            lesbar == 0 -> "in Ordnung (keine Schrift mehr erkennbar)"
-            lesbar > 0 -> "ZEICHEN NOCH LESBAR ($lesbar Wörter erkannt)"
-            nachher <= 40 -> "in Ordnung (Kontrast $nachher)"
-            else -> "Kontrast $nachher, Lesbarkeit nicht meßbar"
+            lesbar == 0 -> Texte.t("st_verw_ok0")
+            lesbar > 0 -> String.format(Texte.t("st_verw_lesbar"), lesbar)
+            nachher <= 40 -> String.format(Texte.t("st_verw_okkontrast"), nachher)
+            else -> String.format(Texte.t("st_verw_unklar"), nachher)
         }
-        return "Verwischen: Kontrast " + vorher + " → " + nachher + " — " + urteil
+        return String.format(Texte.t("st_verw"), vorher, nachher, urteil)
     }
 
     /** Kontrast (hellster minus dunkelster Pixel) in einem Ausschnitt. */

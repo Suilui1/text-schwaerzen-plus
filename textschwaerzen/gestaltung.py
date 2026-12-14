@@ -289,13 +289,16 @@ class RunderKnopf:
 
         zeilen = str(text).split("\n")
         try:
-            _f = tkfont.nametofont("TkDefaultFont")
+            # Die Schrift des Programms (mit SKALA), nicht TkDefaultFont: sonst bleiben
+            # die Knöpfe bei kleiner Skalierung breit und die Kopfleiste paßt nie
+            # (14.12.2026, Intel-Vollbild mit portugiesischer Beschriftung).
+            _f = tkfont.Font(font=schrift(11))
             masse = max(_f.measure(z) for z in zeilen)
-            zeilen_hoehe = _f.metrics("linespace") * len(zeilen) + 12
+            zeilen_hoehe = _f.metrics("linespace") * len(zeilen) + int(12 * SKALA)
         except Exception:
             masse, zeilen_hoehe = max(len(z) for z in zeilen) * 8, 15 * len(zeilen) + 12
-        self._breite = breite or max(84, masse + 34)
-        self._hoehe = hoehe or max(HOEHE_MINDEST, zeilen_hoehe)
+        self._breite = breite or max(int(84 * SKALA), masse + int(34 * SKALA))
+        self._hoehe = hoehe or max(int(HOEHE_MINDEST * SKALA), zeilen_hoehe)
         self.flaeche = FARBE_KNOPF
         self.rand = FARBE_SCHRIFT if haupt else FARBE_RAHMEN
         self.schrift = FARBE_SCHRIFT
@@ -421,6 +424,13 @@ class RunderKnopf:
         self.flaeche = FARBE_KNOPF
         self.rand = FARBE_SCHRIFT if self._haupt else FARBE_RAHMEN
         self.schrift = FARBE_LEISE if self._state == "disabled" else FARBE_SCHRIFT
+        # Der UNTERGRUND kann sich mit dem Farbsatz geändert haben (14.12.2026).
+        # Anlaß: In der Tag-Ansicht lagen schwarze Rechtecke um die Knöpfe — die Ecken
+        # waren noch mit dem dunklen Elternhintergrund des vorigen Satzes gefüllt.
+        try:
+            self._hintergrund = elternfarbe(self.leinwand.master)
+        except Exception:          # bewusst: ohne Elternfenster bleibt der alte Wert
+            pass
         self._zeichne()
 
     def als_gewaehlt(self, an: bool) -> None:
@@ -467,7 +477,8 @@ class RundesFeld:
         self.variable = textvariable or tk.StringVar()
         self._breite = breite
         self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0,
-                                  bg=FARBE_HINTERGRUND, height=HOEHE_MINDEST + 4,
+                                  bg=FARBE_HINTERGRUND,
+                                  height=int((HOEHE_MINDEST + 4) * SKALA),
                                   width=breite, takefocus=0)
         self.ist_feld = True
         self.leinwand.ist_feld = True
@@ -510,7 +521,7 @@ class RundesFeld:
         """Paßt die Zeichenfläche an die Feldbreite an."""
         try:
             breite = self.leinwand.winfo_width() or self._breite
-            hoehe = self.leinwand.winfo_height() or (HOEHE_MINDEST + 4)
+            hoehe = self.leinwand.winfo_height() or int((HOEHE_MINDEST + 4) * SKALA)
             self.eingabe.place(x=12, y=(hoehe - 20) // 2, width=breite - 24, height=20)
         except Exception:
             pass
@@ -526,7 +537,7 @@ class RundesFeld:
             return
         c.delete("flaeche")
         breite = c.winfo_width() or self._breite
-        hoehe = c.winfo_height() or (HOEHE_MINDEST + 4)
+        hoehe = c.winfo_height() or int((HOEHE_MINDEST + 4) * SKALA)
         bild = flaeche_bild(breite, hoehe, FARBE_LISTE, FARBE_RAHMEN, 1, FARBE_HINTERGRUND,
                             master=c)
         c.create_image(0, 0, image=bild, anchor="nw", tags="flaeche")
@@ -570,22 +581,28 @@ class RundeAuswahl:
     """
 
     def __init__(self, master, variable, *werte, command=None, breite=None,
-                 state="normal"):
-        """Auswahlfeld mit runder Umrandung; zeigt den gewählten Wert."""
+                 state="normal", anzeige=None):
+        """Auswahlfeld mit runder Umrandung; zeigt den gewählten Wert.
+
+        `anzeige` bildet den gespeicherten Wert auf einen sichtbaren Text ab — für
+        übersetzte Beschriftungen, ohne die deutsche Logik zu ändern (14.12.2026).
+        """
         self.variable = variable
         self.werte = list(werte)
+        self._anzeige = dict(anzeige or {})
         self._command = command
         # Zustand wie bei ttk.Combobox: »readonly« = bedienbar, »disabled« = grau.
         # Der Editor schaltet seine Felder je Werkzeug (nur die Dicke beim Pfeil usw.).
         self._state = state
         try:
-            _f = tkfont.nametofont("TkDefaultFont")
+            _f = tkfont.Font(font=schrift(11))
             masse = max(_f.measure(str(w)) for w in self.werte) if self.werte else 80
         except Exception:
             masse = 80
-        self._breite = breite or max(110, masse + 46)
+        self._breite = breite or max(int(110 * SKALA), masse + int(46 * SKALA))
         self.leinwand = tk.Canvas(master, highlightthickness=0, bd=0,
-                                  bg=FARBE_HINTERGRUND, height=HOEHE_MINDEST,
+                                  bg=FARBE_HINTERGRUND,
+                                  height=int(HOEHE_MINDEST * SKALA),
                                   width=self._breite, takefocus=1)
         self.ist_auswahl = True
         self.leinwand.ist_auswahl = True
@@ -607,7 +624,8 @@ class RundeAuswahl:
         menue = tk.Menu(self.leinwand, tearoff=0, bg=FARBE_KARTE, fg=FARBE_SCHRIFT,
                         activebackground=FARBE_AUSWAHL, activeforeground=FARBE_SCHRIFT)
         for wert in self.werte:
-            menue.add_command(label=str(wert), command=lambda w=wert: self._waehle(w))
+            menue.add_command(label=str(self._anzeige.get(wert, wert)),
+                              command=lambda w=wert: self._waehle(w))
         try:
             menue.tk_popup(self.leinwand.winfo_rootx(),
                            self.leinwand.winfo_rooty() + self.leinwand.winfo_height())
@@ -684,7 +702,8 @@ class RundeAuswahl:
         schriftfarbe = aus if self._state == "disabled" else FARBE_SCHRIFT
         pfeilfarbe = mischen(FARBE_RAHMEN, FARBE_HINTERGRUND, 0.4) \
             if self._state == "disabled" else FARBE_LEISE
-        c.create_text(12, hoehe / 2, text=self.variable.get(), fill=schriftfarbe,
+        sichtbar = self._anzeige.get(self.variable.get(), self.variable.get())
+        c.create_text(12, hoehe / 2, text=sichtbar, fill=schriftfarbe,
                       anchor="w")
         c.create_polygon(breite - 16, hoehe / 2 - 2, breite - 8, hoehe / 2 - 2,
                          breite - 12, hoehe / 2 + 3, fill=pfeilfarbe,
@@ -845,4 +864,3 @@ class Rolllbalken:
     def _ende(self):
         """Beendet das Ziehen."""
         self._ziehen = False
-

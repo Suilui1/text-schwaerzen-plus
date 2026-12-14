@@ -57,10 +57,11 @@ android {
         // Gerätetests (UIAutomator) laufen über diesen Läufer — angestoßen mit
         // ./gradlew connectedDebugAndroidTest, gesteuert über Texte und Kennungen
         // statt über geratene Bildpunkte (1.12.2026).
-        // Nur echte Telefone (2.12.2026): x86/x86_64 sind Emulator-Reste und machten
-        // das APK 66 MB groß. arm64 deckt alle Geräte seit 2017, armv7 die älteren.
+        // Nur arm64 (14.12.2026): Die 32-Bit-Bibliotheken von ML Kit und Barcode sind
+        // nicht 16-KB-tauglich; Android 16 zeigte deshalb beim Start die Warnung
+        // »nicht mit 16 KB kompatibel«. arm64 deckt alle Geräte seit 2017.
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            abiFilters += listOf("arm64-v8a")
         }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -91,12 +92,12 @@ dependencies {
     // Tesseract (tess-two) meldet auf dem Gerät "init fehlgeschlagen" — die Erkennung
     // startet dort nicht (Selbsttest vom 24.11.2026: 0 Wörter). ML Kit bringt sein Modell
     // im Paket mit, arbeitet offline und liefert Wortkästen.
-    implementation("com.google.mlkit:text-recognition:16.0.0")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     // Weitere Schriftsysteme (Julius' Wahl „c", 24.11.2026): ML Kit kann nur diese fünf.
-    implementation("com.google.mlkit:text-recognition-chinese:16.0.0")
-    implementation("com.google.mlkit:text-recognition-japanese:16.0.0")
-    implementation("com.google.mlkit:text-recognition-korean:16.0.0")
-    implementation("com.google.mlkit:text-recognition-devanagari:16.0.0")
+    implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+    implementation("com.google.mlkit:text-recognition-devanagari:16.0.1")
     // QR- und Strichcodes: sie enthalten dieselben Daten als Bild und blieben bei
     // "Alles" stehen (Julius' Fahrkarte, 24.11.2026).
     implementation("com.google.mlkit:barcode-scanning:17.3.0")

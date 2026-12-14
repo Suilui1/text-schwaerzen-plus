@@ -49,6 +49,7 @@ class VerwischenFoto {
         // Startfenster öffnen, damit der Editor dorthin zurückkehren kann
         geraet.pressHome(); geraet.waitForIdle()
         geraet.executeShellCommand("am start -n $paket/.MainActivity")
+        TestHelfer.kompatibilitaetSchliessen(geraet)
         geraet.wait(Until.hasObject(By.pkg(paket).depth(0)), 20_000)
 
         val kontext = ApplicationProvider.getApplicationContext<Context>()
@@ -138,8 +139,13 @@ class VerwischenFoto {
         var werkzeug = geraet.findObject(By.textContains("Verwischen"))
             ?: geraet.findObject(By.textContains("Blur"))
         var versuche = 0
+        // Höhe der Werkzeugleiste vom ersten sichtbaren Knopf nehmen — auf dem Handy
+        // (Schriftgröße 1,3) ist sie höher als 160 px.
+        val ersterKnopf = geraet.findObject(By.textContains("Schwärzen"))
+            ?: geraet.findObject(By.textContains("Redact"))
+        val leisteY = ersterKnopf?.visibleBounds?.centerY() ?: 120
         while (werkzeug == null && versuche < 5) {
-            geraet.swipe(950, 160, 120, 160, 15)     // Leiste nach links rollen
+            geraet.swipe(950, leisteY, 120, leisteY, 15)     // Leiste nach links rollen
             geraet.waitForIdle()
             werkzeug = geraet.findObject(By.textContains("Verwischen"))
                 ?: geraet.findObject(By.textContains("Blur"))

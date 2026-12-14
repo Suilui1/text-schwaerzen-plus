@@ -75,6 +75,14 @@ BUCHUNG = re.compile(
     r"(?i)(buchungsnummer|buchungscode|buchungsbest|bestellnummer|auftragsnummer|"
     r"fahrkarte|ticketnummer|referenznummer|belegnummer)\s*[:#]?\s*[A-Za-z0-9#\-]+"
 )
+# Steuernummer und Umsatzsteuer-IdNr. (14.12.2026): Im Vergleich fehlten sie.
+# Nur mit Schlüsselwort oder als DE-USt-IdNr. — eine nackte zehnstellige Zahl wäre
+# zu oft eine Telefonnummer oder Bestellnummer (falsche Treffer schaden mehr).
+STEUERNUMMER = re.compile(
+    r"(?i)\b(?:steuernummer|steuer-?nr\.?|st\.?-?nr\.?|umsatzsteuer-?id(?:nr)?\.?"
+    r"|ust-?id(?:nr)?\.?)\s*[:#]?\s*[A-Z0-9][A-Z0-9 ./+\-]{5,}"
+)
+USTID = re.compile(r"\bDE[0-9]{9}\b")
 
 
 # Kleingeschriebene Namen (24.11.2026): auf der Fahrkarte stand „julius krause" —
@@ -167,6 +175,8 @@ def treffer(text: str, modus: str) -> list[str]:
         arten.append("plz")
     if BUCHUNG.search(text):
         arten.append("buchung")
+    if STEUERNUMMER.search(text) or USTID.search(text):
+        arten.append("steuernummer")
     if NUR_ZAHLEN.match(text) and sum(zeichen.isdigit() for zeichen in text) >= 5:
         arten.append("nummer")
     if not arten and (sieht_nach_name_aus(text) or sieht_nach_kleinem_namen_aus(text)
@@ -184,11 +194,49 @@ BEZEICHNUNGEN = {
     "de": {"mail": "E-Mail", "iban": "IBAN", "telefon": "Telefon", "schluessel": "Schlüssel",
            "kopf": "Kopfzeile", "gruss": "Grußzeile", "name": "Name", "code": "Code oder Nummer",
            "nummer": "Nummer", "alles": "alles", "ausserhalb": "außerhalb", "wort": "Wort",
-           "strasse": "Straße", "plz": "Postleitzahl", "buchung": "Buchungsnummer"},
+           "strasse": "Straße", "plz": "Postleitzahl", "buchung": "Buchungsnummer",
+           "steuernummer": "Steuernummer"},
     "en": {"mail": "e-mail", "iban": "IBAN", "telefon": "phone", "schluessel": "key",
            "kopf": "header", "gruss": "sign-off", "name": "name", "code": "code or number",
            "nummer": "number", "alles": "everything", "ausserhalb": "outside", "wort": "word",
-           "strasse": "street", "plz": "postcode", "buchung": "booking number"},
+           "strasse": "street", "plz": "postcode", "buchung": "booking number",
+           "steuernummer": "tax number"},
+    "fr": {"mail": "e-mail", "iban": "IBAN", "telefon": "téléphone", "schluessel": "clé",
+           "kopf": "en-tête", "gruss": "formule de politesse", "name": "nom",
+           "code": "code ou numéro", "nummer": "numéro", "alles": "tout",
+           "ausserhalb": "extérieur", "wort": "mot", "strasse": "rue",
+           "plz": "code postal", "buchung": "numéro de réservation",
+           "steuernummer": "numéro fiscal"},
+    "es": {"mail": "correo", "iban": "IBAN", "telefon": "teléfono", "schluessel": "clave",
+           "kopf": "encabezado", "gruss": "despedida", "name": "nombre",
+           "code": "código o número", "nummer": "número", "alles": "todo",
+           "ausserhalb": "fuera", "wort": "palabra", "strasse": "calle",
+           "plz": "código postal", "buchung": "número de reserva",
+           "steuernummer": "número fiscal"},
+    "it": {"mail": "e-mail", "iban": "IBAN", "telefon": "telefono", "schluessel": "chiave",
+           "kopf": "intestazione", "gruss": "formula di chiusura", "name": "nome",
+           "code": "codice o numero", "nummer": "numero", "alles": "tutto",
+           "ausserhalb": "esterno", "wort": "parola", "strasse": "via",
+           "plz": "CAP", "buchung": "numero di prenotazione",
+           "steuernummer": "codice fiscale"},
+    "pt": {"mail": "e-mail", "iban": "IBAN", "telefon": "telefone", "schluessel": "chave",
+           "kopf": "cabeçalho", "gruss": "despedida", "name": "nome",
+           "code": "código ou número", "nummer": "número", "alles": "tudo",
+           "ausserhalb": "fora", "wort": "palavra", "strasse": "rua",
+           "plz": "código postal", "buchung": "número de reserva",
+           "steuernummer": "número fiscal"},
+    "ja": {"mail": "メール", "iban": "IBAN", "telefon": "電話", "schluessel": "キー",
+           "kopf": "ヘッダー", "gruss": "結びの挨拶", "name": "名前",
+           "code": "コードまたは番号", "nummer": "番号", "alles": "すべて",
+           "ausserhalb": "範囲外", "wort": "単語", "strasse": "通り",
+           "plz": "郵便番号", "buchung": "予約番号",
+           "steuernummer": "税務番号"},
+    "zh": {"mail": "电子邮件", "iban": "IBAN", "telefon": "电话", "schluessel": "密钥",
+           "kopf": "标题行", "gruss": "结尾敬语", "name": "姓名",
+           "code": "代码或号码", "nummer": "号码", "alles": "全部",
+           "ausserhalb": "外部", "wort": "词语", "strasse": "街道",
+           "plz": "邮编", "buchung": "预订号",
+           "steuernummer": "税号"},
 }
 
 

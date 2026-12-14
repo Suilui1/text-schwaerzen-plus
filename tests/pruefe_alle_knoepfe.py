@@ -56,6 +56,14 @@ def sammle_knopfe(widget, tiefe: int = 0):
         yield from sammle_knopfe(kind, tiefe + 1)
 
 
+def klicke(knopf) -> None:
+    """Drückt einen RunderKnopf wie mit der Maus (14.12.2026: »mit klicks«)."""
+    c = knopf.leinwand
+    x, y = knopf._breite // 2, knopf._hoehe // 2
+    c.event_generate("<Button-1>", x=x, y=y)
+    c.event_generate("<ButtonRelease-1>", x=x, y=y)
+
+
 def dialoge_ueber_einstiege(app, probe, protokoll: list[str]) -> int:
     """Öffnet JEDEN Dialog über seinen Einstieg und drückt jeden Knopf darin.
 
@@ -94,7 +102,7 @@ def dialoge_ueber_einstiege(app, probe, protokoll: list[str]) -> int:
             zaehler += 1
             for inner in list(sammle_knopfe(dialog)):
                 try:
-                    (inner._command or (lambda: None))()
+                    klicke(inner)
                     app.wurzel.update()
                 except Exception as fehler:
                     protokoll.append("Dialog %r · Knopf %r → %s: %s"
@@ -115,7 +123,7 @@ def dialoge_druecken(app, protokoll: list[str], fenster=None) -> int:
     for knopf in list(sammle_knopfe(basis)):
         vorher = set(basis.winfo_children())
         try:
-            (knopf._command or (lambda: None))()
+            klicke(knopf)
         except Exception as fehler:
             protokoll.append("Dialog-Öffner %r → %s: %s"
                              % (knopf_text(knopf), fehler.__class__.__name__, fehler))
@@ -129,7 +137,7 @@ def dialoge_druecken(app, protokoll: list[str], fenster=None) -> int:
             zaehler += 1
             for inner in list(sammle_knopfe(dialog)):
                 try:
-                    (inner._command or (lambda: None))()
+                    klicke(inner)
                 except Exception as fehler:
                     protokoll.append("Dialog %r · Knopf %r → %s: %s"
                                      % (getattr(dialog, "title", lambda: "?")(),
@@ -168,13 +176,14 @@ def fuellen(widget, tiefe: int = 0) -> None:
 def druecke(knopf, protokoll: list[str], wo: str) -> None:
     text = knopf_text(knopf)
     try:
-        knopf.aufrufen() if hasattr(knopf, "aufrufen") else (knopf._command or (lambda: None))()
+        klicke(knopf)
     except Exception as fehler:
         protokoll.append("%s · Knopf %r → %s: %s"
                          % (wo, text, fehler.__class__.__name__, fehler))
 
 
 def main() -> int:
+    sprache = sys.argv[1] if len(sys.argv) > 1 else "de"
     protokoll: list[str] = []
     with tempfile.TemporaryDirectory() as ordner:
         bild = Path(ordner) / "probe.png"
@@ -189,13 +198,17 @@ def main() -> int:
         gui.filedialog.asksaveasfilename = lambda *a, **k: ""
         gui.filedialog.askdirectory = lambda *a, **k: ""
 
-        app = gui.App()
+        app = gui.App(sprache)
         app.wurzel.update()
         # Textfelder VOR dem Drücken füllen: sonst kehren Knöpfe wie »Finden« früh zurück
         # («kein Begriff») und der Fehler vom 30.11.2026 (RundesFeld ohne get) bliebe
         # unentdeckt. Genau das war die Lücke.
         fuellen(app.wurzel)
+        erlaubt = set(gui.TEXTE[sprache].values())
         for knopf in list(sammle_knopfe(app.wurzel)):
+            if knopf_text(knopf) not in erlaubt:
+                protokoll.append("Startfenster · Knopf %r ist nicht in %s übersetzt"
+                                 % (knopf_text(knopf), sprache))
             druecke(knopf, protokoll, "Startfenster")
             app.wurzel.update()
 
@@ -207,7 +220,7 @@ def main() -> int:
         echt = tk.Toplevel.wait_window
         tk.Toplevel.wait_window = lambda self, *a, **k: None   # type: ignore[assignment]
         try:
-            e = ed.Editor(bild, "de")
+            e = ed.Editor(bild, sprache)
             e.fenster.update()
             fuellen(e.fenster)
             for knopf in list(sammle_knopfe(e.fenster)):
@@ -248,7 +261,7 @@ def main() -> int:
         probe = Path(ordner2) / "dialog.png"
         Image.new("RGB", (600, 400), "white").save(probe)
 
-        app = gui.App()
+        app = gui.App(sprache)
         app.wurzel.update()
         fuellen(app.wurzel)
         # WARTEN STILLLEGEN (1.12.2026): frage_knopf/_dialog rufen wait_window auf der
@@ -269,7 +282,7 @@ def main() -> int:
         echtes_misc = tk.Misc.wait_window
         tk.Misc.wait_window = lambda self, *a, **k: None        # type: ignore[assignment]
         try:
-            e = ed.Editor(probe, "de")
+            e = ed.Editor(probe, sprache)
             e.fenster.update()
             fuellen(e.fenster)
             anzahl += dialoge_druecken(e, protokoll, fenster=e.fenster)
@@ -287,7 +300,7 @@ def main() -> int:
         for zeile in protokoll:
             print("  FEHLER:", zeile)
         return 1
-    print("  ok    alle Knöpfe und Dialoge ohne Ausnahme gedrückt")
+    print("  ok    alle Knöpfe und Dialoge ohne Ausnahme gedrückt (%s)" % sprache)
     return 0
 
 

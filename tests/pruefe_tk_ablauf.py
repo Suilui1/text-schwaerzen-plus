@@ -209,10 +209,12 @@ def main() -> int:
         app.wurzel.after(30000, app.wurzel.destroy)  # hängt nie länger als 30 s
         start = knopf_texte(app.wurzel)
         print("  Knöpfe: " + " | ".join(start))
-        # Sieben statt sechs (4.12.2026): Der Selbsttest bekam einen eigenen Knopf, weil
-        # Julius ihn »nirgendwo« fand. Die Wache bleibt — sie soll verhindern, daß Knöpfe
-        # unbemerkt dazukommen oder verschwinden.
-        pruefe(len(start) == 7, "sieben Knöpfe im Startfenster (sechs + Selbsttest)")
+        # Neues Startfenster (14.12.2026): drei Karten, Stapel-Knopf, Fußknöpfe.
+        # Die Wache bleibt — sie soll verhindern, daß Knöpfe unbemerkt verschwinden.
+        pruefe(len(start) == 9, "neun Knöpfe im Startfenster (%d)" % len(start))
+        pruefe(sum(1 for t in start if t == "Öffnen…") == 3,
+               "drei Karten-Knöpfe")
+        pruefe(any("Stapel" in t for t in start), "Stapel-Knopf vorhanden")
         pruefe("Markieren von Hand" not in start,
                "kein eigener Knopf Markieren von Hand (steckt im ersten Schritt)")
 

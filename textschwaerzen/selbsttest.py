@@ -54,26 +54,34 @@ def _dunkelanteil(bild, kaesten) -> float:
     return (treffer / gesamt) if gesamt else 0.0
 
 
+_BEFUNDE = 0
+
+
 def pruefe() -> list[str]:
     """Prüft die laufende Fassung. Gibt Zeilen mit dem Befund zurück."""
+    global _BEFUNDE
     from PIL import Image
+    from .einstellungen import lade_einstellungen
+    from .selbsttest_texte import TEXTE as _ST
 
+    sprache = str(lade_einstellungen().get("sprache", "de") or "de")
+    t = _ST.get(sprache, _ST["de"])
     zeilen: list[str] = []
     befunde = 0
 
     def ok(text: str) -> None:
         """Vermerkt eine bestandene Prüfung."""
-        zeilen.append("ok    " + text)
+        zeilen.append(t["ok"] + "    " + text)
 
     def fehl(text: str) -> None:
         """Vermerkt einen Befund und zählt ihn."""
         nonlocal befunde
         befunde += 1
-        zeilen.append("FEHL  " + text)
+        zeilen.append(t["fehl"] + "  " + text)
 
-    ok("Fassung %s (%s)" % (__fassung__, __kennung__))
-    ok("Bauart: %s · %s · Python %s" % (platform.system(), platform.machine(),
-                                        platform.python_version()))
+    ok(t["version"] % (__fassung__, __kennung__))
+    ok(t["bauart"] % (platform.system(), platform.machine(),
+                            platform.python_version()))
 
     # Texterkennung: Tesseract (auch der mitgelieferte) oder auf macOS Apple Vision.
     # WICHTIG (5.12.2026, auf Windows gemessen): tesseract_pfad() sucht AUCH neben dem
@@ -90,11 +98,11 @@ def pruefe() -> list[str]:
     except Exception:
         tesseract = None
     if tesseract:
-        ok("Texterkennung: %s" % tesseract)
+        ok(t["ocr"] % tesseract)
     elif vision:
-        ok("Texterkennung: Apple Vision (%s) — kein Tesseract nötig" % vision)
+        ok(t["ocr_vision"] % vision)
     else:
-        fehl("Texterkennung fehlt (weder Tesseract noch der Vision-Helfer)")
+        fehl(t["ocr_fehlt"])
 
     # Schwärzen an einem Probebild
     if tesseract or vision:
@@ -108,17 +116,16 @@ def pruefe() -> list[str]:
                 vorher = _dunkelanteil(Image.open(quelle).convert("RGB"), textflaeche)
                 zahlen = schwaeze_datei(quelle, ziel, "gezielt")
                 if not ziel.exists():
-                    fehl("Schwärzen hat keine Ausgabedatei geschrieben")
+                    fehl(t["schw_keine"])
                 else:
                     nachher = _dunkelanteil(Image.open(ziel).convert("RGB"), textflaeche)
                     if nachher >= 0.25:
-                        ok("Schwärzen: Textfläche %.0f %% → %.0f %% schwarz (%s Treffer)"
-                           % (vorher * 100, nachher * 100,
-                              ", ".join("%s %d" % (k, v) for k, v in sorted(zahlen.items())) or "keine"))
+                        ok(t["schw_ok"] % (vorher * 100, nachher * 100,
+                                        ", ".join("%s %d" % (k, v) for k, v in sorted(zahlen.items())) or "keine"))
                     else:
-                        fehl("Schwärzen hat nichts geschwärzt (%.0f %% dunkel)" % (nachher * 100))
+                        fehl(t["schw_nichts"] % (nachher * 100))
             except Exception as fehler:
-                fehl("Schwärzen scheiterte: %s" % fehler)
+                fehl(t["schw_fehler"] % fehler)
 
     # Durchsuchbares PDF (12.12.2026): sichtbarer Text bleibt, geschwärzter kommt nicht zurück
     try:
@@ -138,28 +145,95 @@ def pruefe() -> list[str]:
             with fitz.open(ziel) as neu:
                 text = neu[0].get_text()
             if "sichtbar" in text.lower():
-                ok("Durchsuchbares PDF: sichtbarer Text bleibt durchsuchbar")
+                ok(t["pdf_sichtbar"])
             else:
-                fehl("Durchsuchbares PDF: sichtbarer Text fehlt in der Textebene")
+                fehl(t["pdf_sichtbar_fehlt"])
             if "GEHEIM" in text.upper():
-                fehl("Durchsuchbares PDF: geschwärzter Text steht in der Textebene")
+                fehl(t["pdf_geheim_drin"])
             else:
-                ok("Durchsuchbares PDF: geschwärzter Text bleibt draußen")
+                ok(t["pdf_geheim_raus"])
     except ImportError:
         pass  # PyMuPDF fehlt; das meldet die Abhängigkeitsprüfung unten.
     except Exception as fehler:
-        fehl("Durchsuchbares PDF scheiterte: %s" % fehler)
+        fehl(t["pdf_fehler"] % fehler)
 
     # Abhängigkeiten, die im Paket fehlen könnten
-    for modul, name in (("PIL", "Bildbibliothek"), ("fitz", "PDF (PyMuPDF)"), ("certifi", "Zertifikate")):
+    for modul, name in (("PIL", t["modul_bild"]), ("fitz", t["modul_pdf"]),
+                            ("certifi", t["modul_zert"])):
         try:
             __import__(modul)
-            ok("%s vorhanden" % name)
+            ok(t["modul_da"] % name)
         except Exception:
-            fehl("%s fehlt" % name)
+            fehl(t["modul_fehlt"] % name)
+
+    # Sprachen (14.12.2026): Julius — »der öffnen dialog ist sprachlich chaotisch und
+    # der selbsttest findet das nicht«. Der Systemdialog folgt der macOS-Sprache der
+    # App, die Oberfläche der Wahl im Programm. Weichen sie ab, ist der Dialog gemischt.
+    try:
+        from .einstellungen import lade_einstellungen
+        from .gui import TEXTE
+        sprachen = ("de", "en", "fr", "es", "it", "pt", "ja", "zh")
+        from .selbsttest_texte import TEXTE as ST_TEXTE
+        if "de" in TEXTE:
+            unvollstaendig = [c for c in sprachen
+                              if c not in TEXTE or set(TEXTE[c]) != set(TEXTE["de"])
+                              or c not in ST_TEXTE
+                              or set(ST_TEXTE[c]) != set(ST_TEXTE["de"])]
+            if unvollstaendig:
+                fehl(t["spr_unvoll"] % ", ".join(unvollstaendig))
+            else:
+                ok(t["spr_ok"])
+        if platform.system() == "Darwin":
+            gewaehlt = str(lade_einstellungen().get("sprache", "") or "")
+            if gewaehlt in sprachen:
+                import re
+                import subprocess
+                kennung = "de.julius-k.text-schwaerzen-rechner"
+
+                def _lies(argumente: list[str]) -> str:
+                    """Erste Sprache aus `defaults read …`."""
+                    try:
+                        aus = subprocess.run(["defaults"] + argumente,
+                                             capture_output=True, text=True, timeout=5)
+                    except Exception:
+                        return ""
+                    treffer = re.search(r"[\"']?([a-z]{2})(?:[-_][A-Za-z]{2})?[\"']?",
+                                        aus.stdout or "")
+                    return treffer.group(1) if treffer else ""
+
+                eigene = _lies(["read", kennung, "AppleLanguages"])
+                system = _lies(["read", "-g", "AppleLanguages"])
+                dialog = eigene or system
+                from .einstellungen import startsprache
+                start = startsprache()
+                if start and start != gewaehlt:
+                    fehl(t["start_falsch"] % (start, gewaehlt))
+                elif start:
+                    ok(t["start_ok"] % start)
+                if dialog and dialog != gewaehlt:
+                    fehl(t["dialog_gemischt"] % (dialog, gewaehlt))
+                elif dialog:
+                    ok(t["dialog_passt"] % dialog)
+                if getattr(sys, "frozen", False):
+                    import plistlib
+                    try:
+                        plist = Path(sys.executable).resolve().parents[1] / "Info.plist"
+                        with plist.open("rb") as fh:
+                            daten = plistlib.load(fh)
+                        vorhanden = set(daten.get("CFBundleLocalizations", []) or [])
+                        fehlend = [c for c in sprachen if c not in vorhanden]
+                        if fehlend:
+                            fehl(t["buendel_fehlt"] % ", ".join(fehlend))
+                        else:
+                            ok(t["buendel_ok"])
+                    except Exception as fehler:
+                        fehl(t["buendel_fehler"] % fehler)
+    except Exception as fehler:
+        fehl(t["sprpr_fehler"] % fehler)
 
     zeilen.append("")
-    zeilen.append("Ergebnis: %s" % ("alles in Ordnung" if not befunde else "%d Befund(e)" % befunde))
+    zeilen.append(t["ergebnis_ok"] if not befunde else t["ergebnis_fehler"] % befunde)
+    _BEFUNDE = befunde
     return zeilen
 
 
@@ -193,7 +267,7 @@ def haupt() -> int:
             fallback.write_text("\n".join(zeilen) + "\n", encoding="utf-8")
         except Exception:
             pass
-    return 0 if zeilen[-1].startswith("Ergebnis: alles") else 1
+    return 0 if _BEFUNDE == 0 else 1
 
 
 if __name__ == "__main__":

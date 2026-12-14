@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var bildAnzeige: ImageView
     private lateinit var bericht: TextView
     private lateinit var bildWaehlen: Button
+    private lateinit var zuletztListe: LinearLayout
     private lateinit var speichern: Button
 
     private val threads = Executors.newSingleThreadExecutor()
@@ -53,6 +54,8 @@ class MainActivity : AppCompatActivity() {
     private var modus = "gezielt"
     /// Angekreuzte Wörter für den Modus „worte" (Julius, 27.11.2026).
     private var gewaehlteWoerter: Set<String> = emptySet()
+    /// Wortliste je PDF-Seite (14.12.2026, Punkt 4): Schlüssel ist die Seitenzahl ab 1.
+    private var gewaehlteWoerterJeSeite: Map<Int, Set<String>> = emptyMap()
     @Volatile private var abbrechenGewuenscht = false
     private val verlauf by lazy { getSharedPreferences("verlauf", MODE_PRIVATE) }
 
@@ -340,6 +343,50 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val stapelAuswahl = registerForActivityResult(
+        ActivityResultContracts.OpenMultipleDocuments()
+    ) { uris -> if (uris.isNotEmpty()) stapelGewaehlt(uris) }
+
+    /** Fragt EINMAL nach der Stärke und arbeitet dann alle Dateien ab (14.12.2026). */
+    private fun stapelGewaehlt(uris: List<android.net.Uri>) {
+        PalettenDialog(this)
+            .setTitle(Texte.t("wie_stark"))
+            .setItems(arrayOf(Texte.t("gezielt"), Texte.t("alles"))) { _, welcher ->
+                stapelVerarbeiten(uris, if (welcher == 0) "gezielt" else "alles")
+            }
+            .setNegativeButton(Texte.t("abbrechen"), null)
+            .show()
+    }
+
+    /** Verarbeitet die gewählten Dateien nacheinander, ohne weitere Rückfragen. */
+    private fun stapelVerarbeiten(uris: List<android.net.Uri>, stapelModus: String) {
+        bildWaehlen.isEnabled = false
+        threads.execute {
+            val ergebnis = Stapel.verarbeite(this, uris, erkennung, stapelModus) { stelle, gesamt, name ->
+                runOnUiThread {
+                    bericht.text = String.format(Texte.t("stapel_fortschritt"),
+                                                 stelle, gesamt, name)
+                }
+            }
+            for (eintrag in ergebnis.dateien) {
+                merken(eintrag.uri, eintrag.verlaufName, eintrag.art)
+            }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                bildWaehlen.isEnabled = true
+                val text = StringBuilder(
+                    String.format(Texte.t("stapel_fertig"), ergebnis.erfolgreich))
+                if (ergebnis.fehler.isNotEmpty()) {
+                    text.append("\n\n").append(
+                        String.format(Texte.t("stapel_fehler"), ergebnis.fehler.size))
+                    ergebnis.fehler.take(5).forEach { text.append("\n").append(it) }
+                }
+                bericht.text = text.toString()
+                abschlussDialog(Texte.t("stapel_titel"), text.toString())
+            }
+        }
+    }
+
     /** Anzeigename MIT Endung. */
     private fun vollerName(uri: android.net.Uri): String {
         var name = "datei"
@@ -383,12 +430,12 @@ class MainActivity : AppCompatActivity() {
                         letzteDatei = ergebnis.datei
                         letzterTyp = "text/plain"
                         merken(ergebnis.datei ?: uri, name + "-bearbeitet", "text-aus")
-                        val teile = if (ergebnis.zaehler.isEmpty()) "nichts Sensibles gefunden"
+                        val teile = if (ergebnis.zaehler.isEmpty()) Texte.t("ergebnis_nichts")
                         else ergebnis.zaehler.entries.joinToString(", ") {
                             Regeln.bezeichnung(it.key) + " " + it.value
                         }
-                        val text = ergebnis.zeilen.toString() + " Zeilen, " +
-                            ergebnis.geschwaerzt + " geschwärzt\n" + teile +
+                        val text = String.format(Texte.t("ergebnis_text_fertig"),
+                            ergebnis.zeilen, ergebnis.geschwaerzt, teile) +
                             // LESBAR statt content://… (1.12.2026, Julius: «Gespeichert:
                             // content://media/external/downloads/1000000041»). Die rohe
                             // Inhaltsadresse sagt niemandem etwas — jetzt der Dateiname.
@@ -397,7 +444,7 @@ class MainActivity : AppCompatActivity() {
                                     vollerName(it)
                             } ?: "")
                         bericht.text = text
-                        abschlussDialog("Text geschwärzt", text)
+                        abschlussDialog(Texte.t("ergebnis_text"), text)
                     }
                 }
             }
@@ -434,9 +481,10 @@ class MainActivity : AppCompatActivity() {
                         letzteDatei = ergebnis.datei
                         letzterTyp = "text/plain"
                         merken(ergebnis.datei ?: uri, name + "-bearbeitet", "text-aus")
-                        val text = ergebnis.geschwaerzt.toString() + " Zeile(n) geschwärzt"
+                        val text = String.format(Texte.t("ergebnis_zeilen"),
+                            ergebnis.geschwaerzt)
                         bericht.text = text
-                        abschlussDialog("Text geschwärzt", text)
+                        abschlussDialog(Texte.t("ergebnis_text"), text)
                     }
                 }
             }
@@ -453,12 +501,18 @@ class MainActivity : AppCompatActivity() {
             bericht.text = Texte.t("kein_pdf")
             return
         }
+        gewaehlteWoerterJeSeite = emptyMap()
         merken(uri, nameDerDatei(uri), "pdf")
         PalettenDialog(this)
             .setTitle(Texte.t("wie_stark"))
-            .setItems(arrayOf(Texte.t("gezielt"), Texte.t("alles"), Texte.t("bereich_ziehen"))) { _, welcher ->
+            .setItems(arrayOf(Texte.t("gezielt"), Texte.t("alles"), Texte.t("bereich_ziehen"),
+                              Texte.t("woerter_ankreuzen"))) { _, welcher ->
                 if (welcher == 2) {
                     pdfRahmenZiehen(uri)
+                    return@setItems
+                }
+                if (welcher == 3) {
+                    pdfWoerterAnkreuzen(uri)
                     return@setItems
                 }
                 modus = if (welcher == 0) "gezielt" else "alles"
@@ -466,6 +520,15 @@ class MainActivity : AppCompatActivity() {
             }
             .setNegativeButton(Texte.t("abbrechen"), null)
             .show()
+    }
+
+    /** Wortliste je PDF-Seite (14.12.2026, Punkt 4): die Auswahl gilt nur für ihre Seite. */
+    private fun pdfWoerterAnkreuzen(uri: android.net.Uri) {
+        WortlistePdf.zeige(this, uri, erkennung) { jeSeite ->
+            gewaehlteWoerterJeSeite = jeSeite
+            modus = "worte"
+            startePdf(uri)
+        }
     }
 
     /** Prüft die Erkennung am mitgelieferten Testbild und meldet die Zahlen. */
@@ -482,15 +545,16 @@ class MainActivity : AppCompatActivity() {
                 // Selbsttest nur, ob die App läuft. Julius fand den Fehler, daß die
                 // Schwärzung Lücken ließ — kein Test hatte je das Ergebnis gemessen.
                 val gemessen = Schwaeerzung.messen(bild, ergebnis.bild, woerter)
-                "Testbild " + bild.width + "x" + bild.height +
-                    "\nZustand: " + erkennung.zustand +
-                    "\nWörter erkannt: " + woerter.size +
-                    "\nTreffer: " + ergebnis.zaehler.entries.joinToString(", ") {
-                        Regeln.bezeichnung(it.key) + " " + it.value
-                    } +
+                String.format(Texte.t("st_testbild"), bild.width, bild.height) +
+                    "\n" + String.format(Texte.t("st_zustand"), erkennung.zustand) +
+                    "\n" + String.format(Texte.t("st_woerter"), woerter.size) +
+                    "\n" + String.format(Texte.t("st_treffer"),
+                        ergebnis.zaehler.entries.joinToString(", ") {
+                            Regeln.bezeichnung(it.key) + " " + it.value
+                        }) +
                     "\n\n" + gemessen + "\n" + Schwaeerzung.verwischenMessen(erkennung)
             } catch (fehler: Throwable) {
-                "Fehler im Selbsttest: " + fehler.javaClass.simpleName + ": " + fehler.message
+                String.format(Texte.t("st_fehler"), fehler.javaClass.simpleName, fehler.message)
             }
             runOnUiThread {
                 bericht.text = meldung
@@ -565,9 +629,9 @@ class MainActivity : AppCompatActivity() {
         fertig = kopie
         bildAnzeige.setImageBitmap(kopie)
         bildWaehlen.isEnabled = true
-        bericht.text = formen.size.toString() + " Form(en) gezeichnet.\n\n" +
-                       Texte.t("vorschau_hinweis")
-        speichereUndZeige(kopie, formen.size.toString() + " Form(en) gezeichnet")
+        bericht.text = String.format(Texte.t("ergebnis_formen"), formen.size) +
+                       ".\n\n" + Texte.t("vorschau_hinweis")
+        speichereUndZeige(kopie, String.format(Texte.t("ergebnis_formen"), formen.size))
     }
 
     /** Wendet die Formen des Editors auf jede PDF-Seite an. */
@@ -609,10 +673,11 @@ class MainActivity : AppCompatActivity() {
                         if (vorschau != null) bildAnzeige.setImageBitmap(vorschau)
                         else bildAnzeige.setImageDrawable(null)
                     }
-                    val meldung = if (ergebnis.fehler.isNotEmpty()) "Fehler: " + ergebnis.fehler
-                    else ergebnis.seiten.toString() + " Seite(n) bearbeitet"
+                    val meldung = if (ergebnis.fehler.isNotEmpty())
+                        Texte.t("fehler") + ": " + ergebnis.fehler
+                    else String.format(Texte.t("ergebnis_seiten"), ergebnis.seiten)
                     bericht.text = meldung
-                    abschlussDialog("PDF geschwärzt", meldung)
+                    abschlussDialog(Texte.t("ergebnis_pdf"), meldung)
                 }
             }
     }
@@ -655,10 +720,11 @@ class MainActivity : AppCompatActivity() {
                     if (vorschau != null) bildAnzeige.setImageBitmap(vorschau)
                     else bildAnzeige.setImageDrawable(null)
                 }
-                val meldung = if (ergebnis.fehler.isNotEmpty()) "Fehler: " + ergebnis.fehler
-                else ergebnis.seiten.toString() + " Seite(n) bearbeitet"
+                val meldung = if (ergebnis.fehler.isNotEmpty())
+                    Texte.t("fehler") + ": " + ergebnis.fehler
+                else String.format(Texte.t("ergebnis_seiten"), ergebnis.seiten)
                 bericht.text = meldung
-                abschlussDialog("PDF geschwärzt", meldung)
+                abschlussDialog(Texte.t("ergebnis_pdf"), meldung)
             }
         }
     }
@@ -706,10 +772,11 @@ class MainActivity : AppCompatActivity() {
                         if (vorschau != null) bildAnzeige.setImageBitmap(vorschau)
                         else bildAnzeige.setImageDrawable(null)
                     }
-                    val meldung = if (ergebnis.fehler.isNotEmpty()) "Fehler: " + ergebnis.fehler
-                    else ergebnis.seiten.toString() + " Seite(n) mit Rahmen geschwärzt"
+                    val meldung = if (ergebnis.fehler.isNotEmpty())
+                        Texte.t("fehler") + ": " + ergebnis.fehler
+                    else String.format(Texte.t("ergebnis_seiten_rahmen"), ergebnis.seiten)
                     bericht.text = meldung
-                    abschlussDialog("PDF geschwärzt", meldung)
+                    abschlussDialog(Texte.t("ergebnis_pdf"), meldung)
                 }
             }
             return
@@ -725,7 +792,7 @@ class MainActivity : AppCompatActivity() {
         bildAnzeige.setImageBitmap(kopie)
         bildWaehlen.isEnabled = true
         // Auch hier sofort speichern und denselben Abschlussdialog zeigen.
-        speichereUndZeige(kopie, "Bereich geschwärzt")
+        speichereUndZeige(kopie, Texte.t("ergebnis_bereich"))
     }
 
     private var pdfMitRahmen: android.net.Uri? = null
@@ -788,6 +855,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread { fortschrittZeigen(0) }
             val ergebnis = PdfVerarbeitung.verarbeite(
                 this, uri, erkennung, modusName, quelleName, null,
+                worte = gewaehlteWoerterJeSeite,
                 stand = { seite, gesamt ->
                     runOnUiThread {
                         fortschrittBalken?.max = gesamt
@@ -821,7 +889,7 @@ class MainActivity : AppCompatActivity() {
                 return@execute
             }
             runOnUiThread {
-                val teile = if (ergebnis.zaehler.isEmpty()) "nichts Sensibles gefunden"
+                val teile = if (ergebnis.zaehler.isEmpty()) Texte.t("ergebnis_nichts")
                 else ergebnis.zaehler.entries.joinToString(", ") {
                     "${Regeln.bezeichnung(it.key)} ${it.value}"
                 }
@@ -834,8 +902,9 @@ class MainActivity : AppCompatActivity() {
                 }
                 bildWaehlen.isEnabled = true
                 bildWaehlen.isEnabled = true
-                abschlussDialog("PDF geschwärzt", ergebnis.seiten.toString() + " Seite(n), " +
-                                ergebnis.woerter + " Wörter erkannt\n" + teile)
+                abschlussDialog(Texte.t("ergebnis_pdf"),
+                    String.format(Texte.t("ergebnis_pdf_fertig"), ergebnis.seiten,
+                                  ergebnis.woerter, teile))
             }
         }
     }
@@ -1089,7 +1158,7 @@ class MainActivity : AppCompatActivity() {
                     type = "*/*"
                     putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, ordner)
                 }
-                startActivity(Intent.createChooser(auswahl, "Ordner zeigen"))
+                startActivity(Intent.createChooser(auswahl, Texte.t("ordner_zeigen")))
                 return
             } catch (fehler: Throwable) {
                 // weiter zur Meldung
@@ -1103,7 +1172,7 @@ class MainActivity : AppCompatActivity() {
                 type = "*/*"
                 putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, uri)
             }
-            startActivity(Intent.createChooser(auswahl, "Ordner zeigen"))
+            startActivity(Intent.createChooser(auswahl, Texte.t("ordner_zeigen")))
             return
         } catch (fehler: Throwable) {
         }
@@ -1200,6 +1269,38 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        aktualisiereZuletzt()
+    }
+
+    /** Füllt den Kasten »Zuletzt bearbeitet« mit den letzten Ergebnissen (14.12.2026). */
+    private fun aktualisiereZuletzt() {
+        if (!::zuletztListe.isInitialized) return
+        zuletztListe.removeAllViews()
+        val ergebnisse = verlaufSaeubern().filter { eintrag ->
+            (eintrag.split("|").getOrNull(0) ?: "").endsWith("-aus")
+        }
+        if (ergebnisse.isEmpty()) {
+            zuletztListe.addView(TextView(this).apply {
+                text = Texte.t("keine_zuletzt")
+                setPadding(0, 8, 0, 8)
+            })
+            return
+        }
+        for (eintrag in ergebnisse.take(8)) {
+            val teile = eintrag.split("|")
+            val uri = android.net.Uri.parse(teile.getOrNull(1) ?: continue)
+            val name = teile.getOrElse(2) { "?" }
+            val knopf = Button(this).apply {
+                text = name
+                setOnClickListener { oeffneOderVerarbeite(teile[0], uri) }
+            }
+            Darstellung.knopf(knopf, this)
+            zuletztListe.addView(knopf)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         Texte.ladeSprache(this)      // eigene Sprachwahl hat Vorrang vor der Systemsprache
         abstuerzeMitschreiben()
@@ -1230,41 +1331,57 @@ class MainActivity : AppCompatActivity() {
                 if (letzteDatei != null) {
                     oeffneLetzte()
                 } else {
-                    Toast.makeText(this@MainActivity, "Noch kein Ergebnis",
+                    Toast.makeText(this@MainActivity, Texte.t("noch_kein_ergebnis"),
                                    Toast.LENGTH_SHORT).show()
                 }
             }
         }
+        val startFrage = TextView(this).apply {
+            text = Texte.t("start_frage")
+            textSize = 18f
+            setPadding(0, 8, 0, 8)
+        }
+        val karten = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        fun karte(text: String, mime: String) = Button(this).apply {
+            this.text = text
+            setOnClickListener { textAuswahl.launch(arrayOf(mime)) }
+        }
+        karten.addView(karte(Texte.t("art_bild"), "image/*"),
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        karten.addView(karte(Texte.t("art_pdf"), "application/pdf"),
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        karten.addView(karte(Texte.t("art_text"), "text/*"),
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         bildWaehlen = Button(this).apply {
-            text = Texte.t("datei_waehlen")
-            // Ein Knopf für Bild, PDF und Text (Julius, 24.11.2026). Die Art wird an
-            // Inhalt und Endung erkannt; deshalb sind alle Typen zugelassen.
-            setOnClickListener {
-                // Mehrere gemischte Typen führten auf dem Gerät zu einer leeren Liste
-                // („Bilder sind nicht auswählbar", 25.11.2026). Deshalb alle Dateien
-                // anzeigen — die Art wird danach an Inhalt und Endung erkannt.
-                textAuswahl.launch(arrayOf("*/*"))
-            }
+            text = Texte.t("andere_datei")
+            setOnClickListener { textAuswahl.launch(arrayOf("*/*")) }
         }
-        val letzteKnopf = Button(this).apply {
-            text = Texte.t("letzte_dateien")
-            setOnClickListener { letzteZeigen() }
+        val stapelKnopf = Button(this).apply {
+            text = Texte.t("stapel_knopf")
+            setOnClickListener { stapelAuswahl.launch(arrayOf("*/*")) }
         }
-        val ergebnisKnopf = Button(this).apply {
-            text = Texte.t("ergebnisse")
+        val zuletztTitel = TextView(this).apply {
+            text = Texte.t("zuletzt_bearbeitet")
+            textSize = 18f
+            setPadding(0, 16, 0, 4)
+        }
+        zuletztListe = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val alleAnzeigen = Button(this).apply {
+            text = Texte.t("alle_anzeigen")
             setOnClickListener { ergebnisseZeigen() }
         }
         Button(this).apply {
-            text = "Schrift: Lateinisch"
+            text = String.format(Texte.t("schrift_anzeige"), Texte.t("schrift_lateinisch"))
             setOnClickListener {
                 // In diesem Block ist "this" der Knopf — für den Dialog braucht es die Activity.
                 val schriften = Erkennung.Schrift.values()
                 PalettenDialog(this@MainActivity)
                     .setTitle(Texte.t("schriftsystem"))
-                    .setItems(schriften.map { it.anzeige }.toTypedArray()) { _, welcher ->
+                    .setItems(schriften.map { it.anzeigeText() }.toTypedArray()) { _, welcher ->
                         erkennung.setzeSchrift(schriften[welcher])
-                        this.text = "Schrift: " + schriften[welcher].anzeige.substringBefore(" ")
-                        bericht.text = "Schrift: " + schriften[welcher].anzeige
+                        this.text = String.format(Texte.t("schrift_anzeige"),
+                            schriften[welcher].anzeigeText().substringBefore(" "))
+                        bericht.text = String.format(Texte.t("schrift_anzeige"), schriften[welcher].anzeigeText())
                     }
                     .setNegativeButton(Texte.t("abbrechen"), null)
                     .show()
@@ -1307,11 +1424,18 @@ class MainActivity : AppCompatActivity() {
         }
         rahmen.addView(titel)
         rahmen.addView(bericht)
+        rahmen.addView(startFrage)
+        rahmen.addView(karten)
         rahmen.addView(bildWaehlen)
-        rahmen.addView(letzteKnopf)
-        rahmen.addView(ergebnisKnopf)
+        rahmen.addView(stapelKnopf)
+        rahmen.addView(zuletztTitel)
+        rahmen.addView(zuletztListe)
+        rahmen.addView(alleAnzeigen)
         rahmen.addView(mehrKnopf)
         rahmen.addView(ScrollView(this).apply { addView(bildAnzeige) })
+        for (i in 0 until karten.childCount) {
+            (karten.getChildAt(i) as? Button)?.let { Darstellung.knopf(it, this) }
+        }
 
         setContentView(rahmen)
         // Erst nach setContentView: vorher gibt es noch keinen Inhalt, auf den der
@@ -1385,7 +1509,7 @@ class MainActivity : AppCompatActivity() {
         val wann = java.text.SimpleDateFormat("dd.MM. HH:mm",
             java.util.Locale.getDefault())
             .format(java.util.Date(datei.lastModified()))
-        val kopf = "Absturz vom " + wann + " · Fassung " + fassung + "\n\n"
+        val kopf = String.format(Texte.t("absturz_vom"), wann, fassung) + "\n\n"
         PalettenDialog(this)
             .setTitle(Texte.t("letzter_absturz"))
             .setMessage(kopf + text + berichtZeile)
@@ -1412,7 +1536,8 @@ class MainActivity : AppCompatActivity() {
             .setTitle(Texte.t("mehr"))
             .setItems(arrayOf(Texte.t("schrift_waehlen"), Texte.t("darstellung"),
                               Texte.t("selbsttest"), Texte.t("info"), Texte.t("update"),
-                              Texte.t("spenden"), Texte.t("beenden"))) { _, was ->
+                              Texte.t("spenden"), Texte.t("letzte_dateien"),
+                              Texte.t("beenden"))) { _, was ->
                 when (was) {
                     0 -> schriftWaehlen()
                     1 -> darstellungWaehlen()
@@ -1420,6 +1545,7 @@ class MainActivity : AppCompatActivity() {
                     3 -> infoZeigen()
                     4 -> updateAnzeigen()
                     5 -> spendenOeffnen()
+                    6 -> letzteZeigen()
                     else -> { threads.shutdown(); finish() }
                 }
             }
@@ -1453,9 +1579,9 @@ class MainActivity : AppCompatActivity() {
         val schriften = Erkennung.Schrift.values()
         PalettenDialog(this)
             .setTitle(Texte.t("schriftsystem"))
-            .setItems(schriften.map { it.anzeige }.toTypedArray()) { _, welcher ->
+            .setItems(schriften.map { it.anzeigeText() }.toTypedArray()) { _, welcher ->
                 erkennung.setzeSchrift(schriften[welcher])
-                bericht.text = "Schrift: " + schriften[welcher].anzeige
+                bericht.text = String.format(Texte.t("schrift_anzeige"), schriften[welcher].anzeigeText())
             }
             .setNegativeButton(Texte.t("abbrechen"), null)
             .show()
@@ -1541,9 +1667,7 @@ class MainActivity : AppCompatActivity() {
         PalettenDialog(this)
             .setTitle(Texte.t("update"))
             .setMessage(
-                "Diese App ist Fassung " + fassung + ".\n\n" +
-                "Neue Fassungen stehen auf der Veröffentlichungsseite. Die App selbst " +
-                "schickt nichts ins Netz — dieser Knopf öffnet nur den Browser."
+                String.format(Texte.t("update_fassung"), fassung)
             )
             .setPositiveButton(Texte.t("im_browser")) { _, _ ->
                 try {
@@ -1569,38 +1693,23 @@ class MainActivity : AppCompatActivity() {
         } catch (fehler: Exception) {
             "?"
         }
-        val text = """
-            Text schwärzen · Fassung $fassung
-
-            Schwärzt Text in Bildern, PDFs und Textdateien — auf dem Gerät, ohne Netz.
-
-            ERKENNUNG
-            ML Kit mit fünf Schriftsystemen: Lateinisch (deutsch, englisch, romanische
-            Sprachen), Chinesisch, Japanisch, Koreanisch, Devanagari (Hindi u. a.).
-            Kyrillisch, Griechisch, Arabisch, Hebräisch kann ML Kit nicht.
-
-            SCHWÄRZEN
-            · Nur Adressen und Namen — nach Regeln (E-Mail, Telefon, IBAN, Adressen in
-              deutschen, romanischen und englischen Dokumenten, Buchungsnummern)
-            · Alles — jede erkannte Zeile
-            · Bereich ziehen — Rahmen um einen Fleck (z. B. QR-Code)
-            · Zeilen auswählen — bei Textdateien
-            QR- und Strichcodes werden immer mitgeschwärzt.
-
-            NEUE FASSUNGEN
-            Unter „Mehr…" → „Nach Updates sehen" steht der Weg zur Veröffentlichungsseite.
-
-            WAS DIE APP NICHT MACHT
-            Sie löscht keine Bilder und schickt nichts ins Netz. Sie ersetzt keine
-            Beratung: ein Blick auf das Ergebnis bleibt nötig.
-
-            Quelltext: github.com/Suilui1/text-schwaerzen
-        """.trimIndent()
-        PalettenDialog(this)
+        val text = String.format(Texte.t("info_text"), fassung)
+        val dialog = PalettenDialog(this)
             .setTitle(Texte.t("info"))
             .setMessage(text)
             .setPositiveButton("OK", null)
-            .show()
+            .create()
+        dialog.show()
+        // Quelltext-Verweis anklickbar (14.12.2026) — öffnet den Browser nur auf Klick.
+        try {
+            val meldung = dialog.findViewById<android.widget.TextView>(android.R.id.message)
+            if (meldung != null) {
+                android.text.util.Linkify.addLinks(
+                    meldung, android.text.util.Linkify.WEB_URLS)
+                meldung.movementMethod = android.text.method.LinkMovementMethod.getInstance()
+            }
+        } catch (_: Throwable) {
+        }
     }
 
     /** Wie bei PDF und Text: nach dem Laden fragen, was geschwärzt werden soll. */
@@ -1691,15 +1800,15 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 fertig = neu
                 bildAnzeige.setImageBitmap(neu)
-                val teile = if (zaehler.isEmpty()) "nichts Sensibles gefunden"
+                val teile = if (zaehler.isEmpty()) Texte.t("ergebnis_nichts")
                 else zaehler.entries.joinToString(", ") {
                     "${Regeln.bezeichnung(it.key)} ${it.value}"
                 }
                 val text = if (ergebnisBild.woerter == 0)
-                    "Kein Text erkannt (" + ergebnisBild.woerter + " Wörter). " +
-                    "Bitte ein größeres Bild verwenden."
-                else teile + "\n\n" + ergebnisBild.woerter + " Wörter erkannt"
-                bericht.text = text + "\n\nVorschau antippen öffnet die Datei."
+                    String.format(Texte.t("ergebnis_kein_text"), ergebnisBild.woerter)
+                else teile + "\n\n" +
+                    String.format(Texte.t("ergebnis_woerter"), ergebnisBild.woerter)
+                bericht.text = text + "\n\n" + Texte.t("vorschau_hinweis")
                 bildWaehlen.isEnabled = true
                 // Wie beim PDF: sofort speichern und denselben Abschlussdialog zeigen
                 // (Julius: „beim speichern von bildern anders, sollte wie bei pdf sein").
@@ -1725,7 +1834,7 @@ class MainActivity : AppCompatActivity() {
                 speichereBild(bild, meldung, endung)
             }
             .setNegativeButton(Texte.t("abbrechen")) { _, _ ->
-                bericht.text = meldung + "\n\nNicht gespeichert."
+                bericht.text = meldung + "\n\n" + Texte.t("nicht_gespeichert")
             }
             .show()
     }
@@ -1761,18 +1870,21 @@ class MainActivity : AppCompatActivity() {
             }
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                val ordner = if (endung == "pdf") "Dokumente" else "Bilder"
-                val hinweis = if (ziel != null) "$meldung\n\nGespeichert: $ordner/$name"
-                else "$meldung\n\nSpeichern fehlgeschlagen"
+                val ordner = if (endung == "pdf") Texte.t("ordner_dokumente")
+                             else Texte.t("ordner_bilder")
+                val hinweis = if (ziel != null)
+                    "$meldung\n\n" + Texte.t("gespeichert") + ": $ordner/$name"
+                else "$meldung\n\n" + Texte.t("speichern_nein_ohne")
                 bericht.text = hinweis
-                abschlussDialog(if (ziel != null) "Geschwärzt" else Texte.t("fehler"), hinweis)
+                abschlussDialog(if (ziel != null) Texte.t("ergebnis_bild")
+                                else Texte.t("fehler"), hinweis)
             }
         }
     }
 
     private fun speichere() {
         val bild = fertig ?: return
-        speichereUndZeige(bild, "Geschwärzt")
+        speichereUndZeige(bild, Texte.t("ergebnis_bild"))
         if (true) return
         threads.execute {
             val name = "$quelName-bearbeitet.png"

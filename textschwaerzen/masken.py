@@ -26,7 +26,8 @@ def polstern(wort: Wort) -> tuple[int, int, int, int]:
 def schwaeze_datei(quelle: Path, ziel: Path, modus: str = "gezielt",
                    worte: set[str] | None = None,
                    behalten: tuple[int, int, int, int] | None = None,
-                   sprache: str = "de") -> dict[str, int]:
+                   sprache: str = "de",
+                   erlaubt: set[str] | None = None) -> dict[str, int]:
     """Schwärzt eine Bilddatei und schreibt sie nach `ziel`. Gibt die Zahlen zurück."""
     worte = worte or set()
     with Image.open(quelle) as bild:
@@ -49,6 +50,9 @@ def schwaeze_datei(quelle: Path, ziel: Path, modus: str = "gezielt",
                     arten = [] if drin else ["ausserhalb"]
                 else:
                     arten = regeln.treffer(zeile.text, modus)
+                if erlaubt is not None and modus not in ("worte", "bereich"):
+                    # Vorschau: nur die angekreuzten Arten schwärzen (14.12.2026).
+                    arten = [art for art in arten if art in erlaubt]
                 if not arten:
                     continue
                 zeichner.rectangle(polstern(zeile), fill="black")

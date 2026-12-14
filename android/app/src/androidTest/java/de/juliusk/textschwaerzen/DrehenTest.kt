@@ -49,6 +49,7 @@ class DrehenTest {
         geraet.pressHome(); geraet.waitForIdle()
         geraet.executeShellCommand("am start -n $paket/.MainActivity")
         geraet.wait(Until.hasObject(By.pkg(paket).depth(0)), 20_000)
+        TestHelfer.kompatibilitaetSchliessen(geraet)
 
         // Editor öffnen, wie es der Aufrufer jetzt tut: Bild + Pfad
         val absicht = android.content.Intent()
@@ -99,6 +100,7 @@ class DrehenTest {
         geraet.pressHome(); geraet.waitForIdle()
         geraet.executeShellCommand("am start -n $paket/.MainActivity")
         geraet.wait(Until.hasObject(By.pkg(paket).depth(0)), 20_000)
+        TestHelfer.kompatibilitaetSchliessen(geraet)
 
         MarkierActivity.uebergebenesBild = bitmap        // wie der ALTE Aufrufer
         val absicht = android.content.Intent()

@@ -109,9 +109,10 @@ object PdfVerarbeitung {
     fun verarbeite(context: Context, uri: Uri, erkennung: Erkennung, modus: String,
                    name: String = "dokument",
                    bereich: android.graphics.RectF? = null,
+                   worte: Map<Int, Set<String>> = emptyMap(),
                    stand: ((Int, Int) -> Unit)? = null,
                    abgebrochen: (() -> Boolean)? = null): Ergebnis = try {
-        verarbeiteInnen(context, uri, erkennung, modus, name, bereich, stand, abgebrochen)
+        verarbeiteInnen(context, uri, erkennung, modus, name, bereich, worte, stand, abgebrochen)
     } catch (fehler: Throwable) {
         // Statt die App zu beenden: Meldung zurückgeben. Am 24.11.2026 schloß sich die App
         // beim PDF-Schwärzen ohne Meldung — vermutlich Speicher oder ein PDF-Sonderfall.
@@ -120,6 +121,7 @@ object PdfVerarbeitung {
 
     private fun verarbeiteInnen(context: Context, uri: Uri, erkennung: Erkennung, modus: String,
                                 name: String, bereich: android.graphics.RectF?,
+                                worte: Map<Int, Set<String>>,
                                 stand: ((Int, Int) -> Unit)?,
                                 abgebrochen: (() -> Boolean)?): Ergebnis {
         val zwischen = File(context.cacheDir, "quelle.pdf")
@@ -166,12 +168,14 @@ object PdfVerarbeitung {
                 // "nur_rahmen": nur der gezogene Bereich, keine Textregeln — sonst
                 // schwärzt die App zusätzlich Text, obwohl nur der Rahmen gewählt wurde.
                 val textModus = if (modus == "nur_rahmen") "keiner" else modus
-                var ergebnis = schwaerzen(bild, erkennung, textModus)
+                // Wortliste je Seite (14.12.2026): jede Seite bekommt nur ihre Auswahl.
+                val seitenWorte = worte[nummer + 1] ?: emptySet()
+                var ergebnis = schwaerzen(bild, erkennung, textModus, seitenWorte)
                 // Nachbesserung: keine Wörter gefunden → größer rendern und noch einmal.
                 if (ergebnis.woerter == 0 && nummer == 0) {
                     val groesser = Bitmap.createScaledBitmap(bild, bild.width * 13 / 10,
                                                             bild.height * 13 / 10, true)
-                    val zweiter = schwaerzen(groesser, erkennung, modus)
+                    val zweiter = schwaerzen(groesser, erkennung, modus, seitenWorte)
                     groesser.recycle()
                     if (zweiter.woerter > 0) ergebnis = zweiter
                 }
@@ -246,7 +250,7 @@ object PdfVerarbeitung {
         return try {
             context.contentResolver.openInputStream(uri)?.use { quelle ->
                 zwischen.outputStream().use { ziel -> quelle.copyTo(ziel) }
-            } ?: return Ergebnis(0, null, emptyMap(), "PDF nicht lesbar")
+            } ?: return Ergebnis(0, null, emptyMap(), Texte.t("pdf_nicht_lesbar"))
 
             descriptor = ParcelFileDescriptor.open(zwischen, ParcelFileDescriptor.MODE_READ_ONLY)
             renderer = PdfRenderer(descriptor)

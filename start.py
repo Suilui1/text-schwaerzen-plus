@@ -15,4 +15,19 @@ if __name__ == "__main__":
         sys.exit(haupt())
     if len(sys.argv) > 1 and sys.argv[1] in ("--bild", "--pdf", "--text", "--help", "-h"):
         sys.exit(befehlszeile_sicher(sys.argv[1:]))
+    # Systemdialoge (Dateiauswahl) folgen der macOS-Sprache der App — vor dem
+    # Fenster setzen, damit sie zur gewählten Oberflächensprache paßt.
+    from textschwaerzen.einstellungen import (lies_apple_sprache, setze_apple_sprache,
+                                              setze_startsprache, starte_neu)
+    # Die Sprache, mit der dieser Prozeß gestartet ist — AppKit liest sie nur dann.
+    setze_startsprache(lies_apple_sprache())
+    # Weicht die gespeicherte App-Sprache von der macOS-Sprache ab, einmal neu
+    # starten — sonst bliebe der Systemdialog in der alten Sprache (14.12.2026).
+    # Der zweite Start trägt --sprache-gesetzt und startet nicht noch einmal.
+    if (setze_apple_sprache() and "--sprache-gesetzt" not in sys.argv
+            and starte_neu()):
+        # Dem neuen Start einen Moment Zeit geben, bevor dieser Prozeß endet.
+        import time
+        time.sleep(1.0)
+        sys.exit(0)
     sys.exit(starte_oberflaeche())

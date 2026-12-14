@@ -45,6 +45,15 @@ class TestGezielt:
     def test_telefonnummer(self):
         assert "telefon" in regeln.treffer("Tel. 030 1234567", "gezielt")
 
+    def test_ust_id(self):
+        assert "steuernummer" in regeln.treffer("USt-IdNr.: DE123456789", "gezielt")
+
+    def test_steuernummer_mit_schraegstrichen(self):
+        assert "steuernummer" in regeln.treffer("Steuernummer 12/345/67890", "gezielt")
+
+    def test_kurze_de_nummer_ist_keine_steuernummer(self):
+        assert "steuernummer" not in regeln.treffer("DE12345", "gezielt")
+
     def test_strasse_und_hausnummer(self):
         arten = regeln.treffer("Musterweg 12", "gezielt")
         assert any(a in arten for a in ("strasse", "adresse"))

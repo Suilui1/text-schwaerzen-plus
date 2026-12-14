@@ -120,21 +120,13 @@ object Regeln {
         return eindeutig
     }
 
-    fun bezeichnung(schluessel: String): String = when (schluessel) {
-        "mail" -> "E-Mail"
-        "iban" -> "IBAN"
-        "telefon" -> "Telefon"
-        "schluessel" -> "Schlüssel"
-        "kopf" -> "Kopfzeile"
-        "gruss" -> "Grußzeile"
-        "name" -> "Name"
-        "code" -> "Code oder Nummer"
-        "nummer" -> "Nummer"
-        "strasse" -> "Straße"
-        "plz" -> "Postleitzahl"
-        "buchung" -> "Buchungsnummer"
-        "barcode" -> "QR-/Strichcode"
-        "alles" -> "alles"
-        else -> schluessel
+    /** Name einer Fundart in der gewählten Sprache (14.12.2026).
+     *
+     * Anlaß: Im englischen Ergebnis stand »wort 1« — die Namen waren fest deutsch.
+     * Sie stehen jetzt in der Sprachtabelle (art_*).
+     */
+    fun bezeichnung(schluessel: String): String {
+        val text = Texte.t("art_" + schluessel)
+        return if (text == "art_" + schluessel) schluessel else text
     }
 }

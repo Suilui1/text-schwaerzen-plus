@@ -33,7 +33,15 @@ class Erkennung(private val context: android.content.Context) {
         CHINESISCH("Chinesisch"),
         JAPANISCH("Japanisch"),
         KOREANISCH("Koreanisch"),
-        DEVANAGARI("Devanagari (Hindi u.a.)")
+        DEVANAGARI("Devanagari (Hindi u.a.)");
+
+        fun anzeigeText(): String = when (this) {
+            LATEINISCH -> Texte.t("schrift_lateinisch")
+            CHINESISCH -> Texte.t("schrift_chinesisch")
+            JAPANISCH -> Texte.t("schrift_japanisch")
+            KOREANISCH -> Texte.t("schrift_koreanisch")
+            DEVANAGARI -> Texte.t("schrift_devanagari")
+        }
     }
 
     var schrift: Schrift = Schrift.LATEINISCH
@@ -62,7 +70,7 @@ class Erkennung(private val context: android.content.Context) {
         schrift = neu
     }
 
-    var zustand: String = "bereit (ML Kit, Modell im Programm)"
+    var zustand: String = Texte.t("st_zustand_bereit")
         private set
 
     data class Wort(val text: String, val links: Int, val oben: Int, val rechts: Int, val unten: Int)
@@ -95,7 +103,7 @@ class Erkennung(private val context: android.content.Context) {
         val ergebnis = try {
             Tasks.await(erkenner().process(eingabe), 60, TimeUnit.SECONDS)
         } catch (fehler: Throwable) {
-            zustand = "Fehler: " + fehler.javaClass.simpleName + ": " + fehler.message
+            zustand = String.format(Texte.t("st_zustand_fehler"), fehler.javaClass.simpleName, fehler.message)
             return emptyList()
         }
         val liste = mutableListOf<Wort>()
@@ -110,7 +118,7 @@ class Erkennung(private val context: android.content.Context) {
                 }
             }
         }
-        zustand = "bereit (ML Kit) · ${liste.size} Wörter"
+        zustand = String.format(Texte.t("st_zustand_woerter"), liste.size)
         return liste
     }
 

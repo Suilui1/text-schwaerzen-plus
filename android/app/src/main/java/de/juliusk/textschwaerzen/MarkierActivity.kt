@@ -56,7 +56,7 @@ class MarkierActivity : Activity() {
     private var seiteVor: Button? = null
     private lateinit var bericht: TextView
     private var werkzeug = "schwaerzen"
-    private var stempel = "GEPRÜFT"
+    private var stempel = Texte.t("stempel_GEPRUEFT")
     private var pfeilRichtung = "rechts"
     private var pfeilDicke = 0.006f
     // Farbe für Kasten, Markieren, Unter-/Durchstreichen, Linie, Ellipse, Text
@@ -122,7 +122,7 @@ class MarkierActivity : Activity() {
             // schwarzer Bildschirm, und niemand wußte, ob die App oder die Datei schuld ist.
             android.util.Log.e("Textschwaerzen", "Editor: Bild nicht ladbar; datei=" + datei +
                 " pdf=" + pdfText)
-            android.widget.Toast.makeText(this, "Bild konnte nicht geladen werden",
+            android.widget.Toast.makeText(this, Texte.t("bild_nicht_geladen"),
                 android.widget.Toast.LENGTH_LONG).show()
             setResult(RESULT_CANCELED); finish(); return
         }
@@ -414,10 +414,10 @@ class MarkierActivity : Activity() {
             override fun onStopTrackingTouch(sb: SeekBar?) {}
         })
         stapel.addView(regler)
-        farbReihe(stapel, "Farbe", textFarbe) { textFarbe = it }
+        farbReihe(stapel, Texte.t("farbe_kurz"), textFarbe) { textFarbe = it }
 
         PalettenDialog(this@MarkierActivity)
-            .setTitle("Text")
+            .setTitle(Texte.t("art_text"))
             .setView(stapel)
             .setPositiveButton("OK") { _, _ ->
                 val stil = stile[when (stilWahl.checkedRadioButtonId) {
@@ -434,13 +434,15 @@ class MarkierActivity : Activity() {
 
     /** Stempel: Text und Größe in einem Dialog (wie beim Text-Werkzeug). */
     private fun stempelWaehlen() {
-        val liste = arrayOf("GEPRÜFT", "VERTRAULICH", "KOPIE", "ENTWURF",
-                            "UNGÜLTIG", "BEZAHLT", "ERLEDIGT")
+        val liste = arrayOf(Texte.t("stempel_GEPRUEFT"), Texte.t("stempel_VERTRAULICH"),
+                            Texte.t("stempel_KOPIE"), Texte.t("stempel_ENTWURF"),
+                            Texte.t("stempel_UNGUELTIG"), Texte.t("stempel_BEZAHLT"),
+                            Texte.t("stempel_ERLEDIGT"))
         val stapel = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(40, 20, 40, 10)
         }
-        stapel.addView(TextView(this).apply { text = "Stempeltext" })
+        stapel.addView(TextView(this).apply { text = Texte.t("stempeltext") })
         val wahl = RadioGroup(this)
         for (i in liste.indices) {
             wahl.addView(android.widget.RadioButton(this).apply {
@@ -461,7 +463,7 @@ class MarkierActivity : Activity() {
             override fun onStopTrackingTouch(sb: SeekBar?) {}
         })
         stapel.addView(regler)
-        stapel.addView(TextView(this).apply { text = "Schriftstil"; setPadding(0, 16, 0, 0) })
+        stapel.addView(TextView(this).apply { text = Texte.t("schriftstil"); setPadding(0, 16, 0, 0) })
         val stile = arrayOf("normal", "fett", "kursiv", "fettkursiv")
         val stilWahl = RadioGroup(this)
         for (i in stile.indices) {
@@ -472,11 +474,11 @@ class MarkierActivity : Activity() {
             })
         }
         stapel.addView(stilWahl)
-        farbReihe(stapel, "Rahmenfarbe", stempelRahmen) { stempelRahmen = it }
-        farbReihe(stapel, "Schriftfarbe", stempelFarbe) { stempelFarbe = it }
+        farbReihe(stapel, Texte.t("farbe_rahmen"), stempelRahmen) { stempelRahmen = it }
+        farbReihe(stapel, Texte.t("farbe_schrift"), stempelFarbe) { stempelFarbe = it }
 
         PalettenDialog(this@MarkierActivity)
-            .setTitle("Stempel")
+            .setTitle(Texte.t("art_stempel"))
             .setView(stapel)
             .setPositiveButton("OK") { _, _ ->
                 val gewaehlt = wahl.checkedRadioButtonId - 300
@@ -643,7 +645,7 @@ class MarkierAnsicht(kontext: android.content.Context, bild: Bitmap) : View(kont
         return Math.hypot((px - (ax + t * dx)).toDouble(), (py - (ay + t * dy)).toDouble())
     }
     private var werkzeug = "schwaerzen"
-    private var stempelText = "GEPRÜFT"
+    private var stempelText = Texte.t("stempel_GEPRUEFT")
     private var textStil = "normal"
     private var textGroesse = 0.024f
     private var pfeilRichtung = "rechts"
@@ -796,7 +798,7 @@ class MarkierAnsicht(kontext: android.content.Context, bild: Bitmap) : View(kont
                     canvas.drawPath(Formen.spitze(ex, ey, sx, sy, dicke * 6f), voll)
                 }
             }
-            "text" -> canvas.drawText(f.text.ifBlank { "Text" }, links, unten - 4f,
+            "text" -> canvas.drawText(f.text.ifBlank { Texte.t("art_text") }, links, unten - 4f,
                 Paint().apply {
                     color = f.farbe
                     textSize = (if (f.groesse > 0f) f.groesse else 0.03f) * z.height()
@@ -810,7 +812,7 @@ class MarkierAnsicht(kontext: android.content.Context, bild: Bitmap) : View(kont
                 })
                 val stempelGroesse = if (f.groesse > 0f) f.groesse * z.height()
                                      else ((unten - oben) * 0.6f).coerceAtLeast(18f)
-                canvas.drawText(f.text.ifBlank { "GEPRÜFT" }, links + 8f,
+                canvas.drawText(f.text.ifBlank { Texte.t("stempel_GEPRUEFT") }, links + 8f,
                     (oben + unten) / 2f + stempelGroesse / 3f,
                     Paint().apply {
                         color = f.farbe; textSize = stempelGroesse
@@ -946,7 +948,7 @@ class MarkierAnsicht(kontext: android.content.Context, bild: Bitmap) : View(kont
                             .setPositiveButton("OK") { _, _ ->
                                 formen.add(Form("text", nx(r.left), ny(r.top),
                                                 nx(r.right), ny(r.bottom),
-                                                feld.text.toString().ifBlank { "Text" },
+                                                feld.text.toString().ifBlank { Texte.t("art_text") },
                                                 textGroesse, textStil, 0f, "rechts",
                                                 textFarbe, textFarbe))
                                 invalidate()

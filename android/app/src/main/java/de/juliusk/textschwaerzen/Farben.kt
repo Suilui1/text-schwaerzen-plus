@@ -5,9 +5,12 @@ import android.graphics.Color
 /** Farbpalette für Text, Pfeile und Stempel. */
 object Farben {
 
-    val NAMEN = listOf(
-        "Schwarz", "Rot", "Blau", "Grün", "Gelb", "Orange", "Lila", "Weiß"
-    )
+    val NAMEN: List<String>
+        get() = listOf(
+            Texte.t("farbe_schwarz"), Texte.t("farbe_rot"), Texte.t("farbe_blau"),
+            Texte.t("farbe_gruen"), Texte.t("farbe_gelb"), Texte.t("farbe_orange"),
+            Texte.t("farbe_lila"), Texte.t("farbe_weiss")
+        )
 
     val WERTE = listOf(
         Color.BLACK, Color.RED, Color.BLUE, Color.GREEN,
@@ -16,7 +19,7 @@ object Farben {
 
     fun name(farbe: Int): String {
         val i = WERTE.indexOf(farbe)
-        return if (i >= 0) NAMEN[i] else "Farbe"
+        return if (i >= 0) NAMEN[i] else Texte.t("farbe_kurz")
     }
 
     /** Gut lesbare Schrift auf hellem wie dunklem Grund. */

@@ -499,6 +499,18 @@ jobs:
           # Der Name allein genügt also NICHT; die Kennung muß sich unterscheiden.
           /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier de.julius-k.text-schwaerzen-rechner" "$P" 2>/dev/null \
             || /usr/libexec/PlistBuddy -c "Add :CFBundleIdentifier string de.julius-k.text-schwaerzen-rechner" "$P"
+          # SPRACHEN DES BÜNDELS (14.12.2026). Anlaß: Der System-Dateidialog war englisch,
+          # obwohl das System deutsch ist — ohne CFBundleLocalizations fällt AppKit auf
+          # die Entwicklungssprache (en) zurück.
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDevelopmentRegion de" "$P" 2>/dev/null \
+            || /usr/libexec/PlistBuddy -c "Add :CFBundleDevelopmentRegion string de" "$P"
+          /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$P" 2>/dev/null || true
+          /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$P"
+          i=0
+          for sprache in de en fr es it pt ja zh; do
+            /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:$i string $sprache" "$P"
+            i=$((i + 1))
+          done
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$P"
           /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$P"
           # Bündel mit Umlaut benennen (30.11.2026): Julius — »mac noch ohne umlaut«. Er hatte
