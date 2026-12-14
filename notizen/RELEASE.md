@@ -1,19 +1,14 @@
-# Text schwärzen Plus 2.10.96 — batch processing, word list per page, check button
+# Text schwärzen Plus 2.10.97 — help updated
 
-This version extends the desktop and Android builds:
+This version adds no new features. The help (Info) now describes what the app can do since
+2.10.96:
 
-- **Batch:** redact several images, PDFs or text files in one run — one strength for all
-  files and progress per file.
-- **Word list per page:** in PDFs every page has its own word list; ticked words are redacted
-  on that page.
-- **Check button:** after redacting, “Is the text really gone?” inspects the result and reports
-  whether any text is still readable.
-- **Pattern preview:** before redacting, a preview shows which places the rules will hit.
-  Phone numbers, tax numbers and German VAT IDs have been added.
-- **New start window:** image, PDF and text as three cards; “Recently edited” opens the file
-  directly in the app.
-- **Editor and messages in eight languages:** self-test, status and measurement messages, and
-  the info box with links to the source code and julius-k.de follow the chosen language.
-- **Android:** its own start screen with cards, batch and recent files; a word list for every
-  PDF page; the Android 16 16-KB warning is gone. **Android is now supported only on 64-bit
-  devices (arm64)** — 32-bit devices no longer receive this version.
+- **Batch:** redact several files in one run.
+- **Word list per page:** in PDFs every page has its own list of words.
+- **Check:** after redacting, the button reports whether any text is still readable.
+- **Preview:** before redacting, it shows which kinds the rules hit.
+- **Start window:** image, PDF and text as three cards; recently edited files open with one
+  click.
+
+The help also names text recognition correctly: Apple Vision on the Mac, Tesseract on Windows
+and Linux. The help is updated in all eight languages.

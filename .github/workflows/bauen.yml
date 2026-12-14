@@ -801,6 +801,15 @@ jobs:
         # Kotlin-Code. Gegengeprüft: mit dem Fehler schlägt die Prüfung an.
         run: python tests/pruefe_android_texte.py
 
+      - name: Info-Texte nennen die Merkmale der Fassung
+        # Anlaß 14.12.2026: Die App-Hilfe (Info) war in 2.10.96 nicht nachgezogen;
+        # Stapel, Wortliste, Prüfen, Vorschau und Startfenster fehlten. Die Prüfung
+        # hält beide Info-Texte in acht Sprachen gegen die Merkmalsliste; die
+        # Gegenprobe entfernt ein Merkmal absichtlich und muß es dann melden.
+        run: |
+          python tests/pruefe_hilfetexte.py
+          python tests/pruefe_hilfetexte.py --gegenprobe
+
       - name: "PDF-Editor: Seiten, Blättern, Suchen"
         # Anlaß 30.11.2026: »suchen findet in pdf nichts«, »mehrseitiges pdf wird nicht
         # vollständig geöffnet«. Braucht PyMuPDF — in der Bauprüfung vorhanden.
