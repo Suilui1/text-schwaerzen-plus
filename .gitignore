@@ -6,6 +6,8 @@ dist/
 *.spec
 .DS_Store
 probe*.png
+notizen/belege/
+vorschau-test.png
 pruefung/
 tessdata/*.traineddata
 pruefung/*.png
