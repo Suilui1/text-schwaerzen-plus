@@ -123,7 +123,12 @@ jobs:
         # Anlaß 3.12.2026: Die Prüfskripte fahren das ganze Programm; eine stille Änderung
         # einer Regel fällt dabei nicht auf. Die Einzeltests laufen in Sekunden.
         run: |
-          python -m pip install --quiet pytest
+          # Pillow und PyMuPDF für die Tests (14.12.2026): Die neuen Tests
+          # (test_stapel, test_vorschau, test_pdf_seitenworte) importieren die
+          # Programme, und die brauchen Pillow. Der Schritt läuft VOR
+          # »Abhängigkeiten« — im CI-Lauf 49349442042 scheiterte pytest deshalb
+          # auf Windows und Linux mit »No module named PIL«.
+          python -m pip install --quiet pytest pillow "pymupdf<2"
           python -m pytest tests/ -q
       - name: Abhängigkeiten
         run: |
@@ -764,7 +769,9 @@ jobs:
       - name: Tk und virtueller Bildschirm
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-tk xvfb
+          # Tesseract für die Scan-Prüfung des PDF-Editors (14.12.2026): Der
+          # CI-Lauf 49349442042 scheiterte an »Tesseract wurde nicht gefunden«.
+          sudo apt-get install -y python3-tk xvfb tesseract-ocr tesseract-ocr-deu
       - name: Abhängigkeiten
         run: python -m pip install --quiet pillow pymupdf pytesseract certifi
       - name: Gestaltung (Farben, Kontrast)
@@ -1298,7 +1305,9 @@ jobs:
       - name: Tk, Bildschirm und Abhängigkeiten
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-tk xvfb
+          # Tesseract für die Scan-Prüfung des PDF-Editors (14.12.2026): Der
+          # CI-Lauf 49349442042 scheiterte an »Tesseract wurde nicht gefunden«.
+          sudo apt-get install -y python3-tk xvfb tesseract-ocr tesseract-ocr-deu
           python -m pip install --quiet pillow pymupdf certifi
       - name: Update-Probe
         run: xvfb-run -a python tools/text_update_probe.py
