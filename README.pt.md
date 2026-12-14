@@ -23,7 +23,12 @@ O nome diz o que faz: o que é tarjado é o *texto* na imagem, não a imagem.
 
 - **Dirigido automaticamente:** endereços, telefones, IBAN, chaves, cabeçalhos, saudações, nomes, códigos e números de cliente
 - **Tudo:** cada linha de texto reconhecida
-- **Escolha de palavras:** as palavras reconhecidas como lista com caixas; as marcadas são tarjadas — no lugar exato na imagem, em todas as páginas do PDF
+- **Escolha de palavras:** as palavras reconhecidas como lista com caixas; as marcadas são tarjadas — no lugar exato na imagem, página por página no PDF
+- **Lotes:** vários arquivos numa passada — uma intensidade para todos, progresso arquivo por arquivo
+- **Conferir:** depois de tarjar, «O texto realmente sumiu?» indica se ainda há texto legível
+- **Pré-visualização:** antes de tarjar, ver que tipos as regras atingem — números de telefone, números fiscais e identificadores de IVA alemães incluídos
+- **Janela inicial:** imagem, PDF e texto em três cartões; «Editados recentemente» abre o arquivo no aplicativo
+- **Informações:** dois links — código-fonte no GitHub e julius-k.de
 - **Marcar à mão:** retângulo, realce, sublinhado, tachado, linha, seta, elipse, texto, carimbo, desfoque — cor e espessura escolhidas, objetos movíveis e giratórios por uma alça
 - **Buscar no PDF:** encontra uma palavra em **todas** as páginas e tarja cada ocorrência
 - **Ver e buscar arquivos de texto:** janela própria, ocorrências marcadas e contadas
@@ -37,6 +42,7 @@ Pintar retângulos sobre o texto parece bom, mas o texto continua embaixo e pode
 
 - Sempre é preciso olhar o resultado: nomes sem endereço ou número não são reconhecidos com segurança.
 - A versão Android ainda não tem todas as ferramentas da versão de computador.
+- O Android funciona apenas em dispositivos de 64 bits (arm64); dispositivos de 32 bits não são mais aceitos.
 - A versão macOS não é assinada nem notarizada (sem conta de desenvolvedor) — clique direito → Abrir na primeira vez.
 
 ## Compilar e testar
@@ -52,7 +58,7 @@ Um único caminho de compilação para os quatro sistemas: `.github/workflows/ba
 
 Cada verificação se nomeia e falha em voz alta — nenhuma apenas imprime.
 - Computador (macOS, Windows 10, Ubuntu 26.04): doze séries verdes — cada botão, cada diálogo, busca em PDF por todas as páginas, visualizador de texto com busca, oito idiomas, rotação a 100/25/8/7 %, conjuntos de cores, resultados idênticos byte a byte e pixel a pixel.
-- Android: cinco testes instrumentados (UIAutomator) num emulador — janela inicial e menu, seis conjuntos de cores, os oito idiomas, as sete ferramentas, desenho, desfazer e fim.
+- Android: 14 testes instrumentados (UIAutomator) num Galaxy S10 (Android 16) e num emulador — todos verdes.
 
 ## Código e licença
 

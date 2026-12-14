@@ -23,7 +23,12 @@ Der Name sagt, was es tut: geschwärzt wird der *Text* im Bild, nicht das Bild.
 
 - **Automatisch gezielt:** Adressen, Telefonnummern, IBANs, Schlüssel, Kopfzeilen, Grußzeilen, Namen, Codes und Kundennummern
 - **Alles:** jede erkannte Textzeile
-- **Wortauswahl:** die erkannten Wörter als Liste mit Kästchen; angekreuzte Wörter werden geschwärzt — im Bild an genau ihrer Stelle, im PDF auf allen Seiten
+- **Wortauswahl:** die erkannten Wörter als Liste mit Kästchen; angekreuzte Wörter werden geschwärzt — im Bild an genau ihrer Stelle, im PDF je Seite
+- **Stapel:** mehrere Dateien in einem Lauf — eine Stärke für alle, Fortschritt je Datei
+- **Prüfen:** nach dem Schwärzen sagt »Ist der Text wirklich weg?«, ob noch Text lesbar ist
+- **Vorschau:** vor dem Schwärzen sehen, welche Arten die Regeln treffen — Telefonnummern, Steuernummern und deutsche USt-IdNr. inbegriffen
+- **Startfenster:** Bild, PDF und Text als drei Karten; »Zuletzt bearbeitet« öffnet die Datei im Programm
+- **Info:** zwei Links — Quelltext auf GitHub und julius-k.de
 - **Markieren von Hand:** Kasten, Markieren, Unterstreichen, Durchstreichen, Linie, Pfeil, Ellipse, Text, Stempel, Verwischen — Farbe und Dicke wählbar, Objekte verschieben und am Griff drehen
 - **Suchen im PDF:** findet ein Wort auf **allen** Seiten und schwärzt jeden Treffer
 - **Durchsuchbares PDF (auf Wunsch):** ergänzt eine unsichtbare Textebene — das geschwärzte PDF bleibt durchsuchbar, der entfernte Text bleibt draußen
@@ -52,6 +57,7 @@ Kästen über den Text zu malen sieht gut aus, aber der Text steht weiter darunt
 
 - Ein Blick auf das Ergebnis bleibt nötig: Namen ohne Adresse oder Nummer erkennt die Automatik nicht sicher.
 - Die Android-Fassung hat noch nicht alle Werkzeuge der Rechner-Fassung.
+- Android läuft nur noch auf 64-Bit-Geräten (arm64); 32-Bit-Geräte werden nicht mehr unterstützt.
 - Die Mac-Fassung ist nicht signiert und nicht notarisiert (kein Entwicklerkonto) — beim ersten Start Rechtsklick → Öffnen.
 
 ## Bauen und prüfen
@@ -67,7 +73,7 @@ Ein Bauweg für alle vier Systeme: `.github/workflows/bauen.yml`.
 
 Jede Prüfung nennt sich selbst und bricht ab — keine druckt nur.
 - Rechner (macOS, Windows 10, Ubuntu 26.04): zwölf Prüfreihen grün — jeder Knopf, jeder Dialog, PDF-Suche über alle Seiten, Textansicht mit Suche, acht Sprachen, Drehen bei 100/25/8/7 %, Farbsätze, byte- und pixelgleiche Ergebnisse über alle Systeme.
-- Android: fünf Gerätetests (UIAutomator) auf einem Emulator — Startfenster und Menü, sechs Farbsätze, alle acht Sprachen, alle sieben Werkzeuge, Zeichnen, Rückgängig und Fertig.
+- Android: 14 Gerätetests (UIAutomator) auf einem Galaxy S10 (Android 16) und auf einem Emulator — alle grün.
 
 ## Aufbau
 

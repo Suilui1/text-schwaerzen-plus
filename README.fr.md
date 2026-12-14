@@ -23,7 +23,12 @@ Le nom dit ce qu'elle fait : c'est le *texte* dans l'image qui est masqué, pas 
 
 - **Ciblé automatiquement :** adresses, téléphones, IBAN, clés, en-têtes, formules de politesse, noms, codes et numéros de client
 - **Tout :** chaque ligne de texte reconnue
-- **Choix des mots :** les mots reconnus sous forme de liste à cocher ; les mots cochés sont masqués — à leur place exacte dans l'image, sur toutes les pages d'un PDF
+- **Choix des mots :** les mots reconnus sous forme de liste à cocher ; les mots cochés sont masqués — à leur place exacte dans l'image, page par page dans un PDF
+- **Traitement par lots :** plusieurs fichiers en un seul passage — une intensité pour tous, progression fichier par fichier
+- **Contrôle :** après le masquage, « Le texte a-t-il vraiment disparu ? » indique si un texte reste lisible
+- **Aperçu :** avant le masquage, voir les types que les règles touchent — numéros de téléphone, numéros fiscaux et identifiants de TVA allemands compris
+- **Fenêtre de départ :** image, PDF et texte en trois cartes ; « Récemment modifiés » ouvre le fichier dans l'application
+- **Infos :** deux liens — code source sur GitHub et julius-k.de
 - **Marquage à la main :** rectangle, surlignage, soulignement, barré, ligne, flèche, ellipse, texte, tampon, flou — couleur et épaisseur au choix, objets déplaçables et rotatifs par une poignée
 - **Recherche dans un PDF :** trouve un mot sur **toutes** les pages et masque chaque occurrence
 - **Lire et chercher dans les fichiers texte :** fenêtre propre, occurrences marquées et comptées
@@ -37,6 +42,7 @@ Peindre des rectangles sur le texte paraît correct, mais le texte reste dessous
 
 - Un coup d'œil sur le résultat reste nécessaire : les noms sans adresse ni numéro ne sont pas reconnus avec certitude.
 - La version Android n'a pas encore tous les outils de la version bureau.
+- Android ne fonctionne que sur des appareils 64 bits (arm64) ; les appareils 32 bits ne sont plus pris en charge.
 - La version macOS n'est ni signée ni notariée (pas de compte développeur) — clic droit → Ouvrir au premier démarrage.
 
 ## Compiler et tester
@@ -52,7 +58,7 @@ Un seul chemin de compilation pour les quatre systèmes : `.github/workflows/bau
 
 Chaque contrôle se nomme et échoue bruyamment — aucun ne se contente d'afficher.
 - Bureau (macOS, Windows 10, Ubuntu 26.04) : douze séries vertes — chaque bouton, chaque dialogue, recherche PDF sur toutes les pages, visionneuse de texte avec recherche, huit langues, rotation à 100/25/8/7 %, jeux de couleurs, résultats identiques octet par octet et pixel par pixel.
-- Android : cinq tests instrumentés (UIAutomator) sur un émulateur — fenêtre de départ et menu, six jeux de couleurs, les huit langues, les sept outils, dessin, annulation et fin.
+- Android : 14 tests instrumentés (UIAutomator) sur un Galaxy S10 (Android 16) et sur un émulateur — tous verts.
 
 ## Code source et licence
 

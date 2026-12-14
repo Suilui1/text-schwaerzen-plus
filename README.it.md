@@ -23,7 +23,12 @@ Il nome dice cosa fa: si oscura il *testo* nell'immagine, non l'immagine.
 
 - **Mirato automaticamente:** indirizzi, telefoni, IBAN, chiavi, intestazioni, formule di saluto, nomi, codici e numeri cliente
 - **Tutto:** ogni riga di testo riconosciuta
-- **Scelta delle parole:** le parole riconosciute come elenco con caselle; quelle spuntate vengono oscurate — al loro posto esatto nell'immagine, su tutte le pagine del PDF
+- **Scelta delle parole:** le parole riconosciute come elenco con caselle; quelle spuntate vengono oscurate — al loro posto esatto nell'immagine, pagina per pagina nel PDF
+- **Lotti:** più file in un solo passaggio — un'intensità per tutti, avanzamento file per file
+- **Controllo:** dopo l'oscuramento, «Il testo è davvero sparito?» indica se resta testo leggibile
+- **Anteprima:** prima dell'oscuramento, vedere quali tipi colpiscono le regole — numeri di telefono, numeri fiscali e partite IVA tedesche comprese
+- **Finestra iniziale:** immagine, PDF e testo in tre schede; «Modificati di recente» apre il file nell'applicazione
+- **Info:** due link — codice sorgente su GitHub e julius-k.de
 - **Segnare a mano:** riquadro, evidenzia, sottolinea, barrato, linea, freccia, ellisse, testo, timbro, sfocatura — colore e spessore scelti, oggetti spostabili e ruotabili con una maniglia
 - **Cerca nel PDF:** trova una parola su **tutte** le pagine e oscura ogni occorrenza
 - **Leggere e cercare file di testo:** finestra propria, occorrenze segnate e contate
@@ -37,6 +42,7 @@ Dipingere riquadri sopra il testo sembra a posto, ma il testo resta sotto e si p
 
 - Un controllo del risultato resta necessario: i nomi senza indirizzo o numero non vengono riconosciuti con certezza.
 - La versione Android non ha ancora tutti gli strumenti della versione desktop.
+- Android funziona solo su dispositivi a 64 bit (arm64); i dispositivi a 32 bit non sono più supportati.
 - La versione macOS non è firmata né notarizzata (nessun account sviluppatore) — clic destro → Apri al primo avvio.
 
 ## Compilare e provare
@@ -52,7 +58,7 @@ Un solo percorso di compilazione per i quattro sistemi: `.github/workflows/bauen
 
 Ogni controllo si nomina e fallisce a voce alta — nessuno stampa soltanto.
 - Desktop (macOS, Windows 10, Ubuntu 26.04): dodici serie verdi — ogni pulsante, ogni dialogo, ricerca PDF su tutte le pagine, visore di testo con ricerca, otto lingue, rotazione a 100/25/8/7 %, serie di colori, risultati identici byte per byte e pixel per pixel.
-- Android: cinque test strumentati (UIAutomator) su un emulatore — finestra iniziale e menu, sei serie di colori, le otto lingue, i sette strumenti, disegno, annulla e fine.
+- Android: 14 test strumentati (UIAutomator) su un Galaxy S10 (Android 16) e su un emulatore — tutti verdi.
 
 ## Codice e licenza
 

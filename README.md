@@ -23,7 +23,12 @@ The name says what it does: what gets redacted is the *text* inside the picture,
 
 - **Targeted:** addresses, phone numbers, IBANs, keys, header lines, salutations, names, codes and customer numbers
 - **Everything:** every recognised line of text
-- **Word selection:** recognised words as a list with checkboxes; ticked words are redacted — at their exact spot in an image, on every page of a PDF
+- **Word selection:** recognised words as a list with checkboxes; ticked words are redacted — at their exact spot in an image, page by page in a PDF
+- **Batch:** several files in one run — one strength for all, progress per file
+- **Check:** after redacting, “Is the text really gone?” reports whether text is still readable
+- **Preview:** before redacting, see which kinds the rules hit — phone numbers, tax numbers and German VAT IDs included
+- **Start window:** image, PDF and text as three cards; “Recently edited” opens the file in the app
+- **Info:** two links — source code on GitHub and julius-k.de
 - **Marking by hand:** box, highlight, underline, strike-through, line, arrow, ellipse, text, stamp, blur — colour and width selectable, objects movable and rotatable by a handle
 - **Search in a PDF:** finds a word on **all** pages and redacts every hit
 - **Searchable PDF (optional):** adds an invisible text layer, so the redacted PDF can still be searched — while the redacted text stays gone
@@ -52,6 +57,7 @@ Painting boxes over text looks fine, but the text is still underneath and can be
 
 - Always look at the result: names without an address or a number are not reliably detected.
 - The Android version does not yet have every tool of the desktop version.
+- Android runs only on 64-bit devices (arm64); 32-bit devices are no longer supported.
 - The macOS build is neither signed nor notarised (no developer account) — right-click → Open on first start.
 - The searchable PDF depends on text recognition; the safe image PDF stays the default.
 
@@ -68,7 +74,7 @@ One build path for all four systems: `.github/workflows/bauen.yml`.
 
 Every check names itself and fails loudly — none of them just prints.
 - Desktop (macOS, Windows 10, Ubuntu 26.04): twelve suites, all green — every button, every dialog, PDF search across pages, text viewer with search, eight languages, rotation at 100/25/8/7 %, colour sets, byte- and pixel-identical results across systems.
-- Android: five instrumented tests (UIAutomator) on an emulator — start window and menu, six colour sets, all eight languages, all seven tools, drawing, undo and done.
+- Android: 14 instrumented tests (UIAutomator) on a Galaxy S10 (Android 16) and on an emulator — all green.
 
 ## Layout
 

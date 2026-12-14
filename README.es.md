@@ -23,7 +23,12 @@ El nombre dice lo que hace: se oculta el *texto* de la imagen, no la imagen.
 
 - **Dirigido automáticamente:** direcciones, teléfonos, IBAN, claves, cabeceras, saludos, nombres, códigos y números de cliente
 - **Todo:** cada línea de texto reconocida
-- **Selección de palabras:** las palabras reconocidas como lista con casillas; las marcadas se ocultan — en su lugar exacto en la imagen, en todas las páginas del PDF
+- **Selección de palabras:** las palabras reconocidas como lista con casillas; las marcadas se ocultan — en su lugar exacto en la imagen, página por página en el PDF
+- **Lotes:** varios archivos en una pasada — una intensidad para todos, progreso archivo por archivo
+- **Comprobar:** después de ocultar, «¿El texto ya no está?» indica si queda texto legible
+- **Vista previa:** antes de ocultar, ver qué tipos tocan las reglas — números de teléfono, números fiscales e identificadores de IVA alemanes incluidos
+- **Ventana inicial:** imagen, PDF y texto en tres tarjetas; «Editados recientemente» abre el archivo en la aplicación
+- **Información:** dos enlaces — código fuente en GitHub y julius-k.de
 - **Marcar a mano:** recuadro, resaltar, subrayar, tachar, línea, flecha, elipse, texto, sello, desenfoque — color y grosor elegibles, objetos movibles y giratorios por un tirador
 - **Buscar en PDF:** encuentra una palabra en **todas** las páginas y oculta cada aparición
 - **Ver y buscar archivos de texto:** ventana propia, apariciones marcadas y contadas
@@ -37,6 +42,7 @@ Pintar recuadros sobre el texto se ve bien, pero el texto sigue debajo y se pued
 
 - Siempre hay que mirar el resultado: los nombres sin dirección ni número no se reconocen con seguridad.
 - La versión de Android aún no tiene todas las herramientas de la de escritorio.
+- Android funciona solo en dispositivos de 64 bits (arm64); los dispositivos de 32 bits ya no son compatibles.
 - La versión de macOS no está firmada ni notarizada (sin cuenta de desarrollador) — clic derecho → Abrir la primera vez.
 
 ## Compilar y probar
@@ -52,7 +58,7 @@ Una sola vía de compilación para los cuatro sistemas: `.github/workflows/bauen
 
 Cada comprobación se nombra y falla en voz alta — ninguna solo imprime.
 - Escritorio (macOS, Windows 10, Ubuntu 26.04): doce series en verde — cada botón, cada diálogo, búsqueda en PDF por todas las páginas, visor de texto con búsqueda, ocho idiomas, giro a 100/25/8/7 %, juegos de color, resultados idénticos byte a byte y píxel a píxel.
-- Android: cinco pruebas instrumentadas (UIAutomator) en un emulador — ventana inicial y menú, seis juegos de color, los ocho idiomas, las siete herramientas, dibujo, deshacer y fin.
+- Android: 14 pruebas instrumentadas (UIAutomator) en un Galaxy S10 (Android 16) y en un emulador — todas verdes.
 
 ## Código y licencia
 
