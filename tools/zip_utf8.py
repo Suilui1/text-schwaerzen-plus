@@ -7,10 +7,18 @@ setzte aber das UTF-8-Kennzeichen im ZIP nicht. Am Paket gemessen: der Eintrag h
 »Text schwÃ¤rzen.exe« — beim Entpacken unter Windows also wieder kaputt.
 Python schreibt UTF-8-Namen MIT Kennzeichen (Bit 11); Entpacker zeigen dann »Text schwärzen«.
 
+Anlaß 15.12.2026: Die macOS-ZIPs der 2.10.99 ließen sich nicht starten (»No module named
+'_struct'«). `zipfile.write()` folgt Symlinks: Aus `python3.12 -> python3__dot__12` wurde
+nichts, aus `Python -> Python.framework/Versions/3.12/Python` eine gewöhnliche Datei. Im
+ZIP fehlten damit die Symlinks, die die App beim Start braucht. Symlinks werden jetzt als
+Symlinks gespeichert.
+
 Aufruf:  python3 tools/zip_utf8.py QUELLORDNER ZIELDATEI
 """
 from __future__ import annotations
 
+import os
+import stat
 import sys
 import zipfile
 from pathlib import Path
@@ -25,6 +33,13 @@ def packen(quelle: Path, ziel: Path) -> int:
     ziel.unlink(missing_ok=True)
     with zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for datei in sorted(quelle.rglob("*")):
+            if datei.is_symlink():
+                # Nicht dem Ziel folgen: Die App braucht den Link im Bündel.
+                info = zipfile.ZipInfo(datei.relative_to(quelle).as_posix())
+                info.create_system = 3          # Unix, damit Entpacker den Link erkennen
+                info.external_attr = (stat.S_IFLNK | 0o777) << 16
+                z.writestr(info, os.readlink(datei))
+                continue
             if datei.is_dir():
                 continue
             z.write(datei, datei.relative_to(quelle).as_posix())

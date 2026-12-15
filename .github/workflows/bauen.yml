@@ -581,10 +581,26 @@ jobs:
           # »Text schw├ñrzen.app«, beim Entpacken also wieder kaputt. Dieselbe Lehre wie
           # beim Windows-ZIP (Compress-Archive).
           python3 tools/zip_utf8.py paket "${{ matrix.paket }}"
+          # Das ZIP ist das, was der Nutzer herunterlädt. Es muß als App starten:
+          # ein früherer Fehler (15.12.2026, 2.10.99) ließ beim Packen die Symlinks
+          # weg; die App brach dann mit »No module named '_struct'« ab.
           # DMG und PKG entstehen NICHT hier, sondern im Auftrag »macos_paket«: Dort
           # werden beide Apps (Apple Silicon und Intel) zu EINEM Image gepackt
           # (6.12.2026 — vorher lag nur eine App im DMG, und Intel-Macs gingen leer aus).
           echo "App gebaut: $(ls -d dist/*.app)"
+
+      - name: macOS-ZIP entpacken und die App daraus starten
+        if: startsWith(matrix.system, 'macos')
+        run: |
+          set -e
+          rm -rf /tmp/zip-probe && mkdir -p /tmp/zip-probe
+          unzip -q "${{ matrix.paket }}" -d /tmp/zip-probe
+          APP="$(ls -d /tmp/zip-probe/*.app | head -1)"
+          test -d "$APP" || { echo "Keine App im ZIP"; exit 1; }
+          "$APP/Contents/MacOS/Text-schwaerzen-Plus" --bild vorlage/test.png \
+            --modus alles --aus /tmp/zip-alles.png
+          python3 tools/pruefe_schwaerzung.py vorlage/test.png /tmp/zip-alles.png --mindest 5000
+          echo "macOS-ZIP: App startet aus dem entpackten ZIP und schwärzt"
 
       # Linux wird hier auch AUSGEFÜHRT, nicht nur gebaut (24.11.2026). Bisher galt die
       # Fassung als „gebaut, aber nie gelaufen" — Julius fragte zu Recht nach Win und Linux.
