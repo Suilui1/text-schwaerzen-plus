@@ -289,7 +289,16 @@ jobs:
           if [ "$(uname -s)" = "Darwin" ] && [ -f vorlage/vision-ocr ]; then
             EXTRA="--add-binary vorlage/vision-ocr:."
           fi
-          pyinstaller --noconfirm --onefile --windowed --name "Text-schwaerzen-Plus" \
+          # macOS als onedir (15.12.2026): Die alte Fassung startet die neue beim Update
+          # über `open -n` und vererbt ihre _MEI-Umgebung. Die onefile-Fassung versuchte
+          # dann, Python aus dem alten, gerade verschwindenden _MEI-Ordner zu laden und
+          # startete nicht (M4, 2.10.97 -> 2.10.98). onedir entpackt nicht und startet
+          # deshalb auch mit dieser geerbten Umgebung. Windows/Linux bleiben onefile.
+          MODUS="--onefile"
+          if [ "$(uname -s)" = "Darwin" ]; then
+            MODUS="--onedir"
+          fi
+          pyinstaller --noconfirm $MODUS --windowed --name "Text-schwaerzen-Plus" \
             --icon "$SYMBOL" \
             --add-data "vorlage/icon.png:." \
             --hidden-import ssl --hidden-import _ssl --hidden-import http.client \

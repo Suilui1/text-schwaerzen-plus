@@ -397,7 +397,7 @@ class RunderKnopf:
         c.create_image(0, 0, image=bild, anchor="nw")
         c._bild = bild                       # Referenz halten, sonst verschwindet es
         c.create_text(breite / 2, hoehe / 2, text=self._text, fill=self.schrift,
-                      justify="center")
+                      font=schrift(11), justify="center")
         # Fokus wird über die STÄRKE des Rahmens gezeigt, nicht über ein Rechteck
         # (30.11.2026): Hier stand ein `create_line` über die vier Ecken der Fläche — ein
         # eckiger Rahmen um einen runden Knopf. Julius sah das als „kaputte Knöpfe":
@@ -622,9 +622,11 @@ class RundeAuswahl:
         if not self.werte or self._state == "disabled":
             return
         menue = tk.Menu(self.leinwand, tearoff=0, bg=FARBE_KARTE, fg=FARBE_SCHRIFT,
-                        activebackground=FARBE_AUSWAHL, activeforeground=FARBE_SCHRIFT)
+                        activebackground=FARBE_AUSWAHL, activeforeground=FARBE_SCHRIFT,
+                        font=schrift(11))
         for wert in self.werte:
             menue.add_command(label=str(self._anzeige.get(wert, wert)),
+                              font=schrift(11),
                               command=lambda w=wert: self._waehle(w))
         try:
             menue.tk_popup(self.leinwand.winfo_rootx(),
@@ -704,7 +706,7 @@ class RundeAuswahl:
             if self._state == "disabled" else FARBE_LEISE
         sichtbar = self._anzeige.get(self.variable.get(), self.variable.get())
         c.create_text(12, hoehe / 2, text=sichtbar, fill=schriftfarbe,
-                      anchor="w")
+                      font=schrift(11), anchor="w")
         c.create_polygon(breite - 16, hoehe / 2 - 2, breite - 8, hoehe / 2 - 2,
                          breite - 12, hoehe / 2 + 3, fill=pfeilfarbe,
                          outline=pfeilfarbe)

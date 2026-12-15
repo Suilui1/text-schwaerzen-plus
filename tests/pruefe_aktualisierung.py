@@ -144,6 +144,88 @@ def main() -> int:
             pruefe((ziel_app / "Contents" / "MacOS" / "Text-schwaerzen-Plus").exists(),
                    "App aus dem ZIP liegt im Ziel")
 
+        # 8. Neustart-Umgebung (15.12.2026, M4 nach Update 2.10.97)
+        # Die neue Instanz erbte `_PYI_APPLICATION_HOME_DIR` der alten und versuchte,
+        # Python aus deren _MEI-Ordner zu laden — der beim Beenden verschwand.
+        import os
+        merker = {k: os.environ.get(k) for k in ("_PYI_APPLICATION_HOME_DIR",
+                                                 "_PYI_ARCHIVE_FILE",
+                                                 "_PYI_PARENT_PROCESS_LEVEL",
+                                                 "_MEIPASS")}
+        try:
+            os.environ["_PYI_APPLICATION_HOME_DIR"] = "/tmp/alt/_MEIalt"
+            os.environ["_PYI_ARCHIVE_FILE"] = "/tmp/alt/app"
+            os.environ["_PYI_PARENT_PROCESS_LEVEL"] = "0"
+            os.environ["_MEIPASS"] = "/tmp/alt/_MEIalt"
+            umgebung = a.umgebung_ohne_pyinstaller()
+            pruefe(not any(k.startswith("_PYI_") or k.startswith("_MEI")
+                           for k in umgebung) and "PATH" in umgebung,
+                   "Neustart-Umgebung ohne PyInstaller-Pfade")
+        finally:
+            for k, v in merker.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+        # 9. starte_neu gibt die bereinigte Umgebung an `open` weiter.
+        import subprocess
+        import threading
+        alt_popen, alt_timer, alt_platform = (subprocess.Popen, threading.Timer,
+                                              sys.platform)
+        gerufen: dict = {}
+
+        class SofortTimer:
+            def __init__(self, _verzoegerung, funktion):
+                self.funktion = funktion
+
+            def start(self):
+                self.funktion()
+
+        def fake_popen(args, **kw):
+            gerufen["args"] = args
+            gerufen["env"] = kw.get("env")
+            return None
+
+        try:
+            sys.platform = "darwin"
+            subprocess.Popen = fake_popen
+            threading.Timer = SofortTimer
+            os.environ["_PYI_APPLICATION_HOME_DIR"] = "/tmp/alt/_MEIalt"
+            a.starte_neu("/tmp/probe.app")
+            pruefe(gerufen.get("args", [])[:2] == ["open", "-n"]
+                   and "_PYI_APPLICATION_HOME_DIR" not in (gerufen.get("env") or {}),
+                   "starte_neu reicht keine _PYI-Umgebung an open weiter")
+        finally:
+            subprocess.Popen, threading.Timer, sys.platform = (alt_popen, alt_timer,
+                                                               alt_platform)
+            for k, v in merker.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+        # 10. Zertifikate beim Start (15.12.2026, 2.10.95: Update-Prüfung meldete
+        # einen fehlenden _MEI-Ordner als GitHub-Fehler).
+        import ssl
+        import importlib.util
+        hat_certifi = importlib.util.find_spec("certifi") is not None
+        a.zertifikate_beim_start_laden()
+        if hat_certifi:
+            pruefe(bool(a._ZERTIFIKAT) and len(a._ZERTIFIKAT) > 1000,
+                   "Zertifikatsliste beim Start geladen")
+        else:
+            print("  --    certifi nicht installiert — Systemzertifikate, Vorratsprüfung "
+                  "übersprungen")
+        pruefe(isinstance(a.zertifikats_kontext(), ssl.SSLContext),
+               "SSL-Kontext aus dem Vorrat")
+        gui_quelle = (WURZEL / "textschwaerzen" / "gui.py").read_text(encoding="utf-8")
+        start_quelle = (WURZEL / "start.py").read_text(encoding="utf-8")
+        pruefe("import certifi" not in gui_quelle,
+               "Update-Prüfung importiert certifi nicht erst beim Klick")
+        pruefe("zertifikate_beim_start_laden" in start_quelle,
+               "Programmstart lädt die Zertifikatsliste")
+
     print()
     if befunde:
         print("%d Befund(e):" % len(befunde))

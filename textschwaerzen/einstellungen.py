@@ -169,15 +169,18 @@ def starte_neu(verzoegert: bool = False) -> bool:
         buendel = Path(sys.executable).resolve().parents[2]
         if buendel.suffix != ".app":
             return False
+        from .aktualisierung import umgebung_ohne_pyinstaller
+        umgebung = umgebung_ohne_pyinstaller()
         # --sprache-gesetzt verhindert eine Schleife, falls das Schreiben scheitert.
         # Beim Sprachwechsel läuft die alte Instanz noch (Instanzsperre) — dann erst
         # nach einer Sekunde starten. Beim Start gibt es keine Sperre, direkt starten.
         if verzoegert:
             subprocess.Popen(["sh", "-c", "sleep 1; open -n " + shlex.quote(str(buendel))
-                              + " --args --sprache-gesetzt"], start_new_session=True)
+                              + " --args --sprache-gesetzt"], start_new_session=True,
+                             env=umgebung)
         else:
             subprocess.Popen(["open", "-n", str(buendel), "--args", "--sprache-gesetzt"],
-                             start_new_session=True)
+                             start_new_session=True, env=umgebung)
         return True
     except Exception:
         return False

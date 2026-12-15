@@ -1,14 +1,12 @@
-# Text schwärzen Plus 2.10.97 — help updated
+# Text schwärzen Plus 2.10.98 — update and display fixes
 
-This version adds no new features. The help (Info) now describes what the app can do since
-2.10.96:
+- **The program restarts by itself after an update (macOS).** The new version no longer
+  inherits the old program's temporary folder.
+- **Buttons and labels stay readable on small screens.** On a 1280×800 display the button
+  labels were cut off and “Language” and “Appearance” were much too small. Both now use
+  the same scaled font as the rest of the window.
+- **The update check no longer blames GitHub for a missing temporary folder.** The
+  certificate list is loaded at startup, so a temporary folder that has been cleaned up
+  does not break the first update check.
 
-- **Batch:** redact several files in one run.
-- **Word list per page:** in PDFs every page has its own list of words.
-- **Check:** after redacting, the button reports whether any text is still readable.
-- **Preview:** before redacting, it shows which kinds the rules hit.
-- **Start window:** image, PDF and text as three cards; recently edited files open with one
-  click.
-
-The help also names text recognition correctly: Apple Vision on the Mac, Tesseract on Windows
-and Linux. The help is updated in all eight languages.
+Android: only the version number was updated; the app is unchanged.

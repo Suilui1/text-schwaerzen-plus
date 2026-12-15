@@ -27,6 +27,59 @@ from pathlib import Path
 SEITE = "https://github.com/Suilui1/text-schwaerzen-plus/releases"
 
 
+_ZERTIFIKAT: bytes | None = None
+
+
+def zertifikate_beim_start_laden() -> None:
+    """Die mitgelieferte Zertifikatsliste früh in den Speicher holen.
+
+    Anlaß 14.12.2026 (2.10.95 auf Julius' Rechner): Der PyInstaller-Ordner `_MEI…`
+    war später verschwunden; beim Klick auf »Auf Update prüfen« scheiterte der erst
+    dann geladene certifi-Import mit einer fehlenden `base_library.zip` — und die
+    Meldung schob es auf GitHub. Jetzt werden die Zertifikate beim Start gelesen und
+    liegen als Bytes bereit; die Update-Prüfung braucht dann certifi nicht mehr zu
+    importieren.
+    """
+    global _ZERTIFIKAT
+    try:
+        import certifi
+        _ZERTIFIKAT = Path(certifi.where()).read_bytes()
+    except Exception:
+        _ZERTIFIKAT = None
+
+
+def zertifikats_kontext():
+    """SSL-Kontext mit den beim Start gelesenen Zertifikaten (Rückfall: System)."""
+    import ssl
+    if _ZERTIFIKAT:
+        try:
+            return ssl.create_default_context(cadata=_ZERTIFIKAT.decode("ascii", "ignore"))
+        except Exception:
+            pass
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+
+
+def umgebung_ohne_pyinstaller() -> dict:
+    """Umgebung für einen Neustart — ohne die Extraktionspfade des laufenden Pakets.
+
+    Anlaß 15.12.2026 (Julius' M4, Text 2.10.97): Die alte App startet die neue über
+    `open -n`; dabei wird ihre Umgebung vererbt, auch `_PYI_APPLICATION_HOME_DIR`.
+    Die neue Instanz versucht dann, Python aus dem `_MEI`-Ordner der alten zu laden,
+    der beim Beenden verschwindet — der Neustart scheitert mit »Failed to load Python
+    shared library«. Deshalb die PyInstaller-Variablen entfernen; die neue Instanz
+    entpackt sich ihren eigenen `_MEI`-Ordner.
+    """
+    umgebung = dict(os.environ)
+    for name in list(umgebung):
+        if name.startswith("_PYI_") or name.startswith("_MEI"):
+            umgebung.pop(name, None)
+    return umgebung
+
+
 def plattform() -> str:
     """windows · macos · linux — die Namen, die auch in den Dateinamen vorkommen."""
     system = platform.system().lower()
@@ -101,14 +154,9 @@ def _oeffner():
     Systems, deshalb scheiterte der Download. Geprüft wird weiter streng: es wird nur ein
     anderer Speicher benutzt, keine Prüfung abgeschaltet.
     """
-    import ssl
     import urllib.request
-    try:
-        import certifi
-        kontext = ssl.create_default_context(cafile=certifi.where())
-    except Exception:  # ohne certifi gilt der System-Speicher
-        kontext = ssl.create_default_context()
-    return urllib.request.build_opener(urllib.request.HTTPSHandler(context=kontext))
+    return urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=zertifikats_kontext()))
 
 
 def lade(url: str, ziel: Path, fortschritt=None) -> Path:
@@ -434,13 +482,16 @@ def starte_neu(pfad: str, verzoegerung: float = 1.2) -> bool:
                     # 13.12.2026: -n erzwingt eine NEUE Instanz. Ohne -n aktivierte open
                     # die noch laufende alte App (der Neustart kommt 1,2 s vor dem
                     # Schließen) — danach lief nichts.
-                    subprocess.Popen(["open", "-n", str(pfad)])
+                    subprocess.Popen(["open", "-n", str(pfad)],
+                                     env=umgebung_ohne_pyinstaller())
                 else:
-                    subprocess.Popen([sys.executable, str(pfad)])
+                    subprocess.Popen([sys.executable, str(pfad)],
+                                     env=umgebung_ohne_pyinstaller())
             elif sys.platform.startswith("win"):
                 os.startfile(pfad)          # startet dieselbe Datei wie ein Doppelklick
             else:
-                subprocess.Popen([sys.executable, pfad])
+                subprocess.Popen([sys.executable, pfad],
+                                 env=umgebung_ohne_pyinstaller())
         except OSError:
             pass
 

@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import json
 import queue
-import ssl
 import threading
 import tkinter as tk
 import urllib.request
@@ -800,17 +799,12 @@ def update_abfrage(adresse: str = "", zeitgrenze: float = 10.0) -> tuple[str, st
     adresse = adresse or ("https://api.github.com/repos/Suilui1/text-schwaerzen-plus/releases")
     anfrage = urllib.request.Request(adresse, headers={
         "User-Agent": "text-schwaerzen", "Accept": "application/vnd.github+json"})
-    # Zertifikatsliste mitgeben: Im gepackten Windows-Programm (PyInstaller) fehlt sie,
-    # dann scheitert JEDE HTTPS-Abfrage mit CERTIFICATE_VERIFY_FAILED — auf Julius'
-    # Windows-Rechner am 26.11.2026 genau so passiert. certifi bringt die Liste mit.
-    kontext = None
-    try:
-        import certifi
-        kontext = ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        kontext = None
-    oeffner = (urllib.request.build_opener(urllib.request.HTTPSHandler(context=kontext))
-               if kontext is not None else urllib.request.build_opener())
+    # Zertifikatsliste mitgeben. Sie wird beim Start gelesen (15.12.2026): Im
+    # gepackten Programm fehlt der Systemspeicher, und ein erst beim Klick geladener
+    # certifi-Import scheiterte, wenn der PyInstaller-Ordner inzwischen weg war.
+    from .aktualisierung import zertifikats_kontext
+    oeffner = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=zertifikats_kontext()))
     try:
         with oeffner.open(anfrage, timeout=zeitgrenze) as antwort:
             roh = antwort.read()
@@ -838,13 +832,9 @@ def update_assets(adresse: str = "", zeitgrenze: float = 15.0) -> list[dict]:
     adresse = adresse or ("https://api.github.com/repos/Suilui1/text-schwaerzen-plus/releases")
     anfrage = urllib.request.Request(adresse, headers={
         "User-Agent": "text-schwaerzen", "Accept": "application/vnd.github+json"})
-    try:
-        import certifi
-        kontext = ssl.create_default_context(cafile=certifi.where())
-    except Exception:
-        kontext = None
-    oeffner = (urllib.request.build_opener(urllib.request.HTTPSHandler(context=kontext))
-               if kontext is not None else urllib.request.build_opener())
+    from .aktualisierung import zertifikats_kontext
+    oeffner = urllib.request.build_opener(
+        urllib.request.HTTPSHandler(context=zertifikats_kontext()))
     with oeffner.open(anfrage, timeout=zeitgrenze) as antwort:
         liste = json.loads(antwort.read().decode("utf-8", "replace"))
     if not isinstance(liste, list) or not liste:

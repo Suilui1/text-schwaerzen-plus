@@ -149,8 +149,16 @@ if [ -n "$VOL" ] && [ -d "$VOL" ]; then
 else
   echo "   FEHLER: DMG ließ sich nicht einhängen"; exit 1
 fi
-pkgutil --payload-files "$ZIEL/$NAME.pkg" | grep -q "Applications/$ARM_ASCII" \
-  && pkgutil --payload-files "$ZIEL/$NAME.pkg" | grep -q "Applications/$INTEL_ASCII" \
-  && echo "   PKG: beide Apps unter Applications/" \
-  || { echo "   FEHLER: PKG ohne beide Apps"; exit 1; }
+# Inhalt EINMAL holen (15.12.2026): Mit `pkgutil | grep -q` und `pipefail` brach die
+# Prüfung bei der großen onedir-App ab — grep schloß zu früh, pkgutil bekam SIGPIPE.
+PAKETINHALT="$(pkgutil --payload-files "$ZIEL/$NAME.pkg")"
+case "$PAKETINHALT" in
+  *"$ARM_ASCII"*) ;;
+  *) echo "   FEHLER: PKG ohne Apple-Silicon-App"; exit 1 ;;
+esac
+case "$PAKETINHALT" in
+  *"$INTEL_ASCII"*) ;;
+  *) echo "   FEHLER: PKG ohne Intel-App"; exit 1 ;;
+esac
+echo "   PKG: beide Apps unter Applications/"
 echo "   fertig"

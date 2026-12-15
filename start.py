@@ -15,6 +15,10 @@ if __name__ == "__main__":
         sys.exit(haupt())
     if len(sys.argv) > 1 and sys.argv[1] in ("--bild", "--pdf", "--text", "--help", "-h"):
         sys.exit(befehlszeile_sicher(sys.argv[1:]))
+    # Zertifikatsliste früh in den Speicher lesen (15.12.2026): Die Update-Prüfung
+    # scheiterte sonst, wenn der PyInstaller-Ordner (_MEI) beim Klick nicht mehr da war.
+    from textschwaerzen.aktualisierung import zertifikate_beim_start_laden
+    zertifikate_beim_start_laden()
     # Systemdialoge (Dateiauswahl) folgen der macOS-Sprache der App — vor dem
     # Fenster setzen, damit sie zur gewählten Oberflächensprache paßt.
     from textschwaerzen.einstellungen import (lies_apple_sprache, setze_apple_sprache,

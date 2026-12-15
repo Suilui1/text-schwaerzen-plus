@@ -116,6 +116,34 @@ def main() -> int:
     pruefe(getattr(aw, "ist_auswahl", False), "Auswahl trägt ist_auswahl")
     r.destroy()
 
+    print("7. Canvas-Texte folgen der Skala (15.12.2026, Intel-Mac 1280x800)")
+    r3 = tk.Tk()
+    r3.withdraw()
+    g.SKALA = 0.78
+
+    def text_schrift(objekt):
+        """Die erste Text-Schrift einer Zeichenfläche (leer, wenn keine gesetzt ist)."""
+        for nummer in objekt.leinwand.find_all():
+            if objekt.leinwand.type(nummer) == "text":
+                return objekt.leinwand.itemcget(nummer, "font")
+        return ""
+
+    knopf_lang = g.RunderKnopf(r3, text="Mehrere Dateien wählen… (Stapel)")
+    r3.update_idletasks()
+    schrift_knopf = text_schrift(knopf_lang)
+    pruefe(bool(schrift_knopf), "Knopftext hat eine gesetzte Schrift", schrift_knopf or "keine")
+    if schrift_knopf:
+        gemessen = tkfont.Font(font=schrift_knopf).measure("Mehrere Dateien wählen… (Stapel)")
+        pruefe(gemessen <= knopf_lang._breite, "Knopftext paßt in den Knopf",
+               "%d px in %d px" % (gemessen, knopf_lang._breite))
+    auswahl_knapp = g.RundeAuswahl(r3, tk.StringVar(value="Deutsch"),
+                                   "Deutsch", "English")
+    r3.update_idletasks()
+    pruefe(bool(text_schrift(auswahl_knapp)), "Auswahltext hat eine gesetzte Schrift",
+           text_schrift(auswahl_knapp) or "keine")
+    g.SKALA = 1.0
+    r3.destroy()
+
     print()
     if befunde:
         print("%d Befund(e):" % len(befunde))
