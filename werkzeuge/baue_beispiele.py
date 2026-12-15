@@ -11,6 +11,7 @@ Erzeugt (alle ohne fremde Daten — erfundene Firma, erfundene Nummern):
   notizen/bilder/beispiel-vorher.png    das Blatt, ungeschwärzt
   notizen/bilder/beispiel-nachher.png   dasselbe Blatt, automatisch geschwärzt
   notizen/bilder/werkzeuge.png          alle zehn Werkzeuge, je ein Feld mit Namen
+  notizen/bilder/werkzeuge-en.png       dasselbe auf Englisch (15.12.2026)
 """
 from __future__ import annotations
 
@@ -22,7 +23,8 @@ from PIL import Image, ImageDraw, ImageFont
 HIER = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HIER))
 
-from textschwaerzen.markieren import Form, zeichne_formen  # noqa: E402
+from textschwaerzen.editor_texte import TEXTE as EDITOR_TEXTE  # noqa: E402
+from textschwaerzen.markieren import ARTEN, Form, zeichne_formen  # noqa: E402
 
 BILDER = HIER / "notizen" / "bilder"
 
@@ -44,6 +46,38 @@ ZEILEN = [
     ("Beispiel Handel GmbH", 30, False),
 ]
 
+# Englische Fassung derselben erfundenen Beispielangaben (15.12.2026).
+ZEILEN_EN = [
+    ("Example Trading Ltd", 46, True),
+    ("Sample Road 1, 12345 Sampletown", 30, False),
+    ("Phone 0123 456789 · info@example-trading.com", 30, False),
+    ("IBAN DE00 1234 5678 9012 3456 78 · BIC EXAMPLEXXX", 30, False),
+    ("", 20, False),
+    ("Invoice 2026-0815 dated 1 December 2026", 30, False),
+    ("Customer number 4711 · Order 90210", 30, False),
+    ("", 20, False),
+    ("Dear Ms Example,", 30, False),
+    ("Thank you for your order. We deliver on 3 December.", 30, False),
+    ("The amount of 1,234.56 EUR will be debited on 10 December.", 30, False),
+    ("", 20, False),
+    ("Kind regards", 30, False),
+    ("Example Trading Ltd", 30, False),
+]
+
+# Textstellen, an denen die Ausschnitte gesucht werden.
+SUCHWOERTER = {
+    "de": {"kasten": "Kundennummer", "markieren": "Betrag von",
+           "unterstreichen": "vielen Dank", "durchstreichen": "Sehr geehrte",
+           "pfeil": "Rechnung 2026", "ellipse": "Mit freundlichen",
+           "text": "Telefon 0123", "stempel": "Mit freundlichen",
+           "verwischen": "IBAN"},
+    "en": {"kasten": "Customer number", "markieren": "amount of",
+           "unterstreichen": "Thank you", "durchstreichen": "Dear Ms",
+           "pfeil": "Invoice 2026", "ellipse": "Kind regards",
+           "text": "Phone 0123", "stempel": "Kind regards",
+           "verwischen": "IBAN"},
+}
+
 
 def schrift(groesse: int):
     for pfad in ("/System/Library/Fonts/Supplemental/Arial.ttf",
@@ -57,17 +91,18 @@ def schrift(groesse: int):
     return ImageFont.load_default()
 
 
-def blatt(breite: int = 1000, hoehe: int = 1320):
+def blatt(breite: int = 1000, hoehe: int = 1320, zeilen=None):
     """Ein weißes Blatt mit erfundenen Angaben.
 
     Gibt das Bild UND die Lage jeder Zeile zurück (y, Höhe, Breite) — die Ausschnitte für
     die Werkzeug-Beispiele werden daraus gerechnet und nicht geraten.
     """
+    zeilen = zeilen or ZEILEN
     bild = Image.new("RGB", (breite, hoehe), (255, 255, 255))
     stift = ImageDraw.Draw(bild)
     lage = []
     y = 90
-    for text, groesse, fett in ZEILEN:
+    for text, groesse, fett in zeilen:
         if not text:
             y += groesse
             continue
@@ -80,9 +115,9 @@ def blatt(breite: int = 1000, hoehe: int = 1320):
     return bild, lage
 
 
-def automatisch_geschwaerzt() -> Image.Image:
+def automatisch_geschwaerzt(zeilen=None) -> Image.Image:
     """Dasselbe Blatt mit den Kästen, die die Regeln der App setzen würden."""
-    bild, lage = blatt()
+    bild, lage = blatt(zeilen=zeilen)
     stift = ImageDraw.Draw(bild)
     for zeile in lage:
         if any(marke in zeile["text"] for marke in ("Musterweg", "0123", "IBAN",
@@ -93,13 +128,16 @@ def automatisch_geschwaerzt() -> Image.Image:
     return bild
 
 
-def werkzeug_beispiele():
+def werkzeug_beispiele(zeilen=None, sprache: str = "de", notiz: str = "geprüft am 1.12."):
     """Je Werkzeug ein Ausschnitt, gezeichnet von zeichne_formen.
 
     Die Zeilen werden über ihren TEXT gesucht — so bleibt der Ausschnitt richtig, auch
     wenn sich die Reihenfolge im Blatt einmal ändert.
     """
-    grund, lage = blatt()
+    zeilen = zeilen or ZEILEN
+    grund, lage = blatt(zeilen=zeilen)
+    suche = SUCHWOERTER[sprache]
+    namen = {k: EDITOR_TEXTE[sprache]["art_" + k] for k in ARTEN}
 
     def zeile(wort: str) -> dict:
         for eintrag in lage:
@@ -126,65 +164,66 @@ def werkzeug_beispiele():
         bild = zeichne_formen(grund.copy(), formen)
         beispiele.append((name, name, bild.crop(kasten)))
 
-    kasten_zeile = zeile("Kundennummer")
-    einer("Kasten",
+    kasten_zeile = zeile(suche["kasten"])
+    einer(namen["kasten"],
           [Form("kasten", kasten_zeile["x1"] - 6, kasten_zeile["y"] - 4,
                 int(kasten_zeile["x2"]) + 6, kasten_zeile["y"] + kasten_zeile["hoehe"] + 6,
                 farbe=(0, 0, 0), dicke=4)],
           ausschnitt_um(kasten_zeile))
 
-    markier_zeile = zeile("Betrag von")
-    einer("Markieren",
+    markier_zeile = zeile(suche["markieren"])
+    einer(namen["markieren"],
           [Form("markieren", markier_zeile["x1"] - 6, markier_zeile["y"] - 2,
                 int(markier_zeile["x2"]) + 6, markier_zeile["y"] + markier_zeile["hoehe"] + 4,
                 farbe=(255, 235, 0), dicke=18)],
           ausschnitt_um(markier_zeile))
 
-    unter_zeile = zeile("vielen Dank")
-    einer("Unterstreichen",
+    unter_zeile = zeile(suche["unterstreichen"])
+    einer(namen["unterstreichen"],
           [Form("unterstreichen", unter_zeile["x1"], unter_zeile["y"],
                 int(unter_zeile["x2"]), unter_zeile["y"] + unter_zeile["hoehe"],
                 farbe=(30, 90, 200), dicke=4)],
           ausschnitt_um(unter_zeile))
 
-    durch_zeile = zeile("Sehr geehrte")
-    einer("Durchstreichen",
+    durch_zeile = zeile(suche["durchstreichen"])
+    einer(namen["durchstreichen"],
           [Form("durchstreichen", durch_zeile["x1"], durch_zeile["y"],
                 int(durch_zeile["x2"]), durch_zeile["y"] + durch_zeile["hoehe"],
                 farbe=(200, 30, 30), dicke=4)],
           ausschnitt_um(durch_zeile))
 
-    einer("Linie", [Form("linie", 90, 700, 700, 760, farbe=(20, 20, 20), dicke=4)],
+    einer(namen["linie"], [Form("linie", 90, 700, 700, 760, farbe=(20, 20, 20), dicke=4)],
           (60, 670, 760, 790))
 
-    pfeil_zeile = zeile("Rechnung 2026")
-    einer("Pfeil",
+    pfeil_zeile = zeile(suche["pfeil"])
+    einer(namen["pfeil"],
           [Form("pfeil", pfeil_zeile["x1"], pfeil_zeile["y"] + 10,
                 int(pfeil_zeile["x2"]), pfeil_zeile["y"] + pfeil_zeile["hoehe"],
                 farbe=(200, 30, 30), dicke=5, feld={"stil": "rechts"})],
           ausschnitt_um(pfeil_zeile))
 
-    ellipse_zeile = zeile("Mit freundlichen")
-    einer("Ellipse",
+    ellipse_zeile = zeile(suche["ellipse"])
+    einer(namen["ellipse"],
           [Form("ellipse", ellipse_zeile["x1"] - 10, ellipse_zeile["y"] - 10,
                 int(ellipse_zeile["x2"]) + 10, ellipse_zeile["y"] + ellipse_zeile["hoehe"] + 10,
                 farbe=(30, 90, 200), dicke=4)],
           ausschnitt_um(ellipse_zeile, 40))
 
-    text_zeile = zeile("Telefon 0123")
-    einer("Text",
+    text_zeile = zeile(suche["text"])
+    einer(namen["text"],
           [Form("text", int(text_zeile["x2"]) + 30, text_zeile["y"],
-                0, 0, text="geprüft am 1.12.", farbe=(200, 30, 30), dicke=4)],
+                0, 0, text=notiz, farbe=(200, 30, 30), dicke=4)],
           (60, text_zeile["y"] - 30, 1000, text_zeile["y"] + text_zeile["hoehe"] + 40))
 
-    stempel_zeile = zeile("Mit freundlichen")
-    einer("Stempel",
+    stempel_zeile = zeile(suche["stempel"])
+    einer(namen["stempel"],
           [Form("stempel", 520, stempel_zeile["y"] - 40, 960, stempel_zeile["y"] + 80,
-                text="GEPRÜFT", farbe=(200, 30, 30), dicke=5, feld={"groesse": 34})],
+                text=EDITOR_TEXTE[sprache]["stempel_GEPRUEFT"],
+                farbe=(200, 30, 30), dicke=5, feld={"groesse": 34})],
           (480, stempel_zeile["y"] - 70, 1000, stempel_zeile["y"] + 110))
 
-    verwisch_zeile = zeile("IBAN")
-    einer("Verwischen",
+    verwisch_zeile = zeile(suche["verwischen"])
+    einer(namen["verwischen"],
           [Form("verwischen", verwisch_zeile["x1"] - 6, verwisch_zeile["y"] - 4,
                 int(verwisch_zeile["x2"]) + 6, verwisch_zeile["y"] + verwisch_zeile["hoehe"] + 6,
                 feld={"stil": "mosaik"})],
@@ -224,14 +263,16 @@ def main() -> int:
     vorher.save(BILDER / "beispiel-vorher.png", optimize=True)
     nachher = automatisch_geschwaerzt()
     nachher.save(BILDER / "beispiel-nachher.png", optimize=True)
-    beispiele = werkzeug_beispiele()
-    raster_bild = raster(beispiele)
+    raster_bild = raster(werkzeug_beispiele())
     raster_bild.save(BILDER / "werkzeuge.png", optimize=True)
     raster_bild.save(BILDER / "werkzeuge.webp", "WEBP", quality=88)
+    raster_en = raster(werkzeug_beispiele(ZEILEN_EN, "en", "checked on 1 Dec."))
+    raster_en.save(BILDER / "werkzeuge-en.png", optimize=True)
     for name, pfad in (("vorher", BILDER / "beispiel-vorher.png"),
                        ("nachher", BILDER / "beispiel-nachher.png"),
                        ("Werkzeuge", BILDER / "werkzeuge.png"),
-                       ("Werkzeuge (WebP)", BILDER / "werkzeuge.webp")):
+                       ("Werkzeuge (WebP)", BILDER / "werkzeuge.webp"),
+                       ("Werkzeuge engl.", BILDER / "werkzeuge-en.png")):
         groesse = pfad.stat().st_size
         print("%-18s %4d×%-4d %7.1f KB" % (name, *Image.open(pfad).size, groesse / 1024))
     return 0
