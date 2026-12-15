@@ -1749,12 +1749,23 @@ class App:
         # Der ganze Name bleibt sichtbar: Tk bricht an der angegebenen Breite um.
         # Vorher wurde bei 34 Zeichen mit »…« abgeschnitten; bei schmalem Feld wurde
         # der zentrierte Text zusätzlich an beiden Seiten beschnitten (15.12.2026).
-        tk.Label(zeile, text=pfad.name, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
-                 font=g.schrift(11, wichtig=True), cursor="hand2",
-                 anchor="w", justify="left", wraplength=280).pack(side="left", anchor="n")
+        # Das Datum wird ZUERST rechts gepackt, damit es seine Breite behält; der Name
+        # bekommt den Rest und setzt seine Umbruchbreite auf die eigene Breite. Sonst
+        # schnitt das Datum in der gebauten App ab (15.12.2026, Tk 8.6, 960 px breit).
         tk.Label(zeile, text=self._zuletzt_wann(pfad), bg=g.FARBE_KARTE,
                  fg=g.FARBE_LEISE, font=g.schrift(9), cursor="hand2",
                  anchor="e").pack(side="right", anchor="n", padx=(8, 0))
+        name = tk.Label(zeile, text=pfad.name, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
+                        font=g.schrift(11, wichtig=True), cursor="hand2",
+                        anchor="w", justify="left", wraplength=280)
+        name.pack(side="left", fill="x", expand=True, anchor="n")
+
+        def breite_setzen(ereignis) -> None:
+            neu = max(80, ereignis.width - 4)
+            if int(name.cget("wraplength")) != neu:
+                name.configure(wraplength=neu)
+
+        name.bind("<Configure>", breite_setzen)
         for kind in (zeile, *zeile.winfo_children()):
             kind.bind("<Button-1>", lambda e, p=pfad: self.in_app_oeffnen(p))
 

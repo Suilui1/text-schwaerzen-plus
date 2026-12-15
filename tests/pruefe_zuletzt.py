@@ -31,6 +31,9 @@ def pruefe_lange_namen() -> list[str]:
         name = "Beispiel-Rechnung-2026-0815-Dezember-Endfassung.pdf"
         datei = basis / name
         datei.write_text("Inhalt", encoding="utf-8")
+        # Ein älteres Datum ergibt „TT.MM. HH:MM“ — länger als „HH:MM“ und der
+        # schwierigere Fall für die Datumsbreite.
+        os.utime(datei, (1_700_000_000, 1_700_000_000))
         letzte = basis / ".config" / "text-schwaerzen" / "letzte.json"
         letzte.parent.mkdir(parents=True, exist_ok=True)
         letzte.write_text(json.dumps([str(datei)], ensure_ascii=False), encoding="utf-8")
@@ -66,6 +69,11 @@ def pruefe_lange_namen() -> list[str]:
                 andere = [k for k in zeile.winfo_children() if k is not label]
                 if andere and label.winfo_x() + label.winfo_width() > andere[0].winfo_x():
                     befunde.append("Name und Datum überlappen")
+                if andere:
+                    datum = andere[0]
+                    if datum.winfo_width() < datum.winfo_reqwidth():
+                        befunde.append("Datum wird abgeschnitten (Breite %d, benötigt %d)"
+                                       % (datum.winfo_width(), datum.winfo_reqwidth()))
         finally:
             if app is not None:
                 app.wurzel.destroy()
