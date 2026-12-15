@@ -75,6 +75,11 @@ def main() -> int:
             if any(wendung in text for wendung in ERLAUBT):
                 continue
             geprueft += 1
+            if datei.name != "Texte.kt" and text.startswith(
+                    ("Klassisch (", "Weich (", "Farbig (")):
+                befunde.append("%s: Stilname fest auf Deutsch: %r"
+                               % (datei.name, text[:70]))
+                continue
             for wort in VERDACHT:
                 if wort in text:
                     befunde.append("%s: %r" % (datei.name, text[:70]))

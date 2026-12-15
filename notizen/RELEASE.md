@@ -1,12 +1,9 @@
-# Text schwärzen Plus 2.10.98 — update and display fixes
+# Text schwärzen Plus 2.10.99 — larger type and translated style names
 
-- **The program restarts by itself after an update (macOS).** The new version no longer
-  inherits the old program's temporary folder.
-- **Buttons and labels stay readable on small screens.** On a 1280×800 display the button
-  labels were cut off and “Language” and “Appearance” were much too small. Both now use
-  the same scaled font as the rest of the window.
-- **The update check no longer blames GitHub for a missing temporary folder.** The
-  certificate list is loaded at startup, so a temporary folder that has been cleaned up
-  does not break the first update check.
-
-Android: only the version number was updated; the app is unchanged.
+- **The whole interface is easier to read.** The type scale now matches the JamMan Card
+  Tool: titles and headings in Helvetica, body text, lists and buttons in Menlo
+  (Windows: Consolas, Linux: DejaVu Sans Mono), with minimum sizes and the Tk 8.6
+  adjustment. Everything still fits on a 1280×800 screen.
+- **Android: the style names are translated.** “Klassisch (ruhig)”, “Weich (stark
+  gerundet)” and “Farbig (Akzentflächen, kräftige Knöpfe)” now appear in the chosen
+  language in all eight instead of always in German.

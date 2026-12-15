@@ -12,6 +12,7 @@ Die Rechnung für die Flächen ist dieselbe wie im JamMan-Werkzeug (signierter A
 """
 from __future__ import annotations
 
+import sys
 import tkinter as tk
 import tkinter.font as tkfont
 import tkinter.ttk as ttk
@@ -72,7 +73,8 @@ FARBE_HINWEIS = FARBSAETZE[FARBSATZ]["hinweis"]
 FARBE_HINWEIS_FLAECHE = FARBSAETZE[FARBSATZ]["hinweis_flaeche"]
 
 _FLAECHEN_CACHE: dict = {}
-_FEST = "Helvetica"
+MAC = sys.platform == "darwin"
+WINDOWS = sys.platform.startswith("win")
 
 
 def farbsatz_setzen(schluessel: str) -> str:
@@ -110,14 +112,35 @@ def farbsatz_nach_uhrzeit() -> str:
     return "nacht"
 
 
-def schrift(groesse: int, fest: bool = False, titel: bool = False):
-    """Schriftstaffel: feste Breite für Listen, sonst Helvetica; Größe nach SKALA.
+def tk_fassung() -> float:
+    """Tk-Fassung als Zahl — für den Ausgleich unter Tk 8.6 auf dem Mac."""
+    try:
+        import tkinter as _tk
+        return float(_tk.TkVersion)
+    except Exception:          # ohne Tk bleibt die gewohnte Größe
+        return 0.0
 
-    Gibt IMMER drei Elemente zurück (8.12.2026, CodeQL-Befund »mixed tuple returns«):
-    vorher zwei oder drei, je nach »fest«. Tk versteht für den Stil auch »normal«.
+
+def schrift(groesse: int, fest: bool = False, titel: bool = False,
+            wichtig: bool = False):
+    """Schriftstaffel wie im JamMan-Werkzeug (Familie, Mindestgrößen, Tk-Ausgleich).
+
+    Titel in Helvetica (Windows: Segoe UI, Linux: DejaVu Sans), sonst die feste
+    Schrift der Listen (Menlo/Consolas/DejaVu Sans Mono). Mindestens 10 Punkte,
+    für Listen 11. Unter Tk 8.6 auf dem Mac derselbe 18/13-Ausgleich wie im
+    JamMan-Werkzeug; ohne ihn sah die Textoberfläche dort ein Viertel kleiner aus.
+
+    Gibt IMMER drei Elemente zurück (8.12.2026, CodeQL-Befund »mixed tuple returns«).
     """
-    name = _FEST
-    groesse = max(7, round(groesse * SKALA))
+    if MAC:
+        name = "Helvetica" if titel else "Menlo"
+    elif WINDOWS:
+        name = "Segoe UI" if titel else "Consolas"
+    else:
+        name = "DejaVu Sans" if titel else "DejaVu Sans Mono"
+    groesse = max(11 if wichtig else 10, round(groesse * SKALA))
+    if MAC and tk_fassung() < 9.0:
+        groesse = round(groesse * 18 / 13)
     return (name, groesse, "bold" if fest else "normal")
 
 

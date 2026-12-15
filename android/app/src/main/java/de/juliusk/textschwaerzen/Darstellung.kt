@@ -74,10 +74,14 @@ object Darstellung {
     }
 
     /** Formensprache der Oberflaeche - bewusst nur drei, sonst wird es Spielerei. */
-    enum class Stil(val anzeige: String) {
-        KLASSISCH("Klassisch (ruhig)"),
-        WEICH("Weich (stark gerundet)"),
-        FARBIG("Farbig (Akzentflächen, kräftige Knöpfe)")
+    enum class Stil(val schluessel: String) {
+        KLASSISCH("stil_klassisch"),
+        WEICH("stil_weich"),
+        FARBIG("stil_farbig");
+
+        /** Anzeigename in der Sprache des Geräts. */
+        val anzeige: String
+            get() = Texte.t(schluessel)
     }
 
 

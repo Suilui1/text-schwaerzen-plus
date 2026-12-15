@@ -144,6 +144,25 @@ def main() -> int:
     g.SKALA = 1.0
     r3.destroy()
 
+    print("8. Schriftstaffel wie im JamMan-Werkzeug")
+    alt_skala, alt_mac, alt_tk = g.SKALA, g.MAC, g.tk_fassung
+    try:
+        g.SKALA = 0.78
+        pruefe(g.schrift(9)[1] >= 10, "kleine Schrift mindestens 10 pt",
+               "%d pt" % g.schrift(9)[1])
+        pruefe(g.schrift(10, wichtig=True)[1] >= 11, "Listenschrift mindestens 11 pt",
+               "%d pt" % g.schrift(10, wichtig=True)[1])
+        g.MAC = True
+        g.tk_fassung = lambda: 8.6
+        pruefe(g.schrift(10)[1] == 14, "Tk-8.6-Ausgleich 10 → 14",
+               "%d pt" % g.schrift(10)[1])
+        pruefe(g.schrift(11, titel=True)[0] == "Helvetica", "Titel in Helvetica",
+               g.schrift(11, titel=True)[0])
+        pruefe(g.schrift(11)[0] == "Menlo", "Fließtext und Listen in Menlo",
+               g.schrift(11)[0])
+    finally:
+        g.SKALA, g.MAC, g.tk_fassung = alt_skala, alt_mac, alt_tk
+
     print()
     if befunde:
         print("%d Befund(e):" % len(befunde))

@@ -1052,7 +1052,7 @@ class App:
         links = tk.Frame(koerper, bg=g.FARBE_HINTERGRUND)
         links.pack(side="left", fill="both", expand=True, padx=(0, 14))
         tk.Label(links, text=self.t["start_frage"], bg=g.FARBE_HINTERGRUND,
-                 fg=g.FARBE_SCHRIFT, font=g.schrift(14, fest=True)).pack(anchor="w")
+                 fg=g.FARBE_SCHRIFT, font=g.schrift(14, fest=True, titel=True)).pack(anchor="w")
         tk.Label(links, text=self.t.get("start_text", ""), bg=g.FARBE_HINTERGRUND,
                  fg=g.FARBE_LEISE, font=g.schrift(11), wraplength=560,
                  justify="left").pack(anchor="w", pady=(2, 10))
@@ -1079,7 +1079,7 @@ class App:
         rechts = tk.Frame(koerper, bg=g.FARBE_KARTE)
         rechts.pack(side="right", fill="y")
         tk.Label(rechts, text=self.t["k_ergebnisse"], bg=g.FARBE_KARTE,
-                 fg=g.FARBE_SCHRIFT, font=g.schrift(12, fest=True)).pack(
+                 fg=g.FARBE_SCHRIFT, font=g.schrift(12, fest=True, titel=True)).pack(
                      anchor="w", padx=14, pady=(12, 6))
         self._zuletzt_liste(rechts)
 
@@ -1193,7 +1193,7 @@ class App:
         from . import gestaltung as g
         return tk.Label(rahmen, text=text, bg=g.FARBE_HINTERGRUND,
                         fg=g.FARBE_LEISE if leise else g.FARBE_SCHRIFT,
-                        font=g.schrift(15, fest=True) if gross else g.schrift(11),
+                        font=g.schrift(15, fest=True, titel=True) if gross else g.schrift(11),
                         justify="left", wraplength=460)
 
     def _knopf(self, rahmen, text: str, befehl, haupt: bool = False, breite=None):
@@ -1686,7 +1686,7 @@ class App:
         karte = tk.Frame(eltern, bg=g.FARBE_KARTE, cursor="hand2")
         tk.Frame(karte, bg=g.FARBE_KARTE).pack(expand=True)
         tk.Label(karte, text=titel, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
-                 font=g.schrift(16, fest=True), cursor="hand2").pack(pady=(20, 2))
+                 font=g.schrift(16, fest=True, titel=True), cursor="hand2").pack(pady=(20, 2))
         tk.Label(karte, text=unten, bg=g.FARBE_KARTE, fg=g.FARBE_LEISE,
                  font=g.schrift(10), cursor="hand2").pack()
         g.RunderKnopf(karte, text=self.t.get("k_oeffnen", "Öffnen…"),
@@ -1750,7 +1750,7 @@ class App:
         if len(name) > 34:
             name = name[:31] + "…"
         tk.Label(zeile, text=name, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
-                 font=g.schrift(11), cursor="hand2").pack(side="left")
+                 font=g.schrift(11, wichtig=True), cursor="hand2").pack(side="left")
         tk.Label(zeile, text=self._zuletzt_wann(pfad), bg=g.FARBE_KARTE,
                  fg=g.FARBE_LEISE, font=g.schrift(9), cursor="hand2").pack(side="right")
         for kind in (zeile, *zeile.winfo_children()):
@@ -1909,7 +1909,7 @@ class App:
             zeile.pack(fill="x", pady=2)
             tk.Label(zeile, text=datei.name, width=42, anchor="w",
                      bg=g.FARBE_HINTERGRUND, fg=g.FARBE_SCHRIFT,
-                     font=g.schrift(11)).pack(side="left")
+                     font=g.schrift(11, wichtig=True)).pack(side="left")
             # „In der App öffnen" statt einer fremden Anwendung (Julius, 27.11.2026:
             # „öffnen öffnet nicht in der app"). Bei Bildern und PDFs ist das der Editor.
             self._knopf(zeile, self.t.get("k_app", "In der App öffnen"),

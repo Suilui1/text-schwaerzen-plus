@@ -1,6 +1,7 @@
 package de.juliusk.textschwaerzen
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -53,5 +54,23 @@ class TexteTest {
     fun sprachenListeIstVollstaendig() {
         assertEquals(8, Texte.SPRACHEN.size)
         assertEquals(Texte.SPRACHEN.toSet(), Texte.schluesselJeSprache().keys)
+    }
+
+    @Test
+    fun stilnamenSindInAllenSprachenUebersetzt() {
+        val alt = Texte.gewaehlt
+        try {
+            for (sprache in Texte.SPRACHEN.filter { it != "de" }) {
+                Texte.gewaehlt = sprache
+                assertNotEquals("$sprache: Klassisch (ruhig)",
+                    "Klassisch (ruhig)", Darstellung.Stil.KLASSISCH.anzeige)
+                assertNotEquals("$sprache: Weich (stark gerundet)",
+                    "Weich (stark gerundet)", Darstellung.Stil.WEICH.anzeige)
+                assertNotEquals("$sprache: Farbig (Akzentflächen, kräftige Knöpfe)",
+                    "Farbig (Akzentflächen, kräftige Knöpfe)", Darstellung.Stil.FARBIG.anzeige)
+            }
+        } finally {
+            Texte.gewaehlt = alt
+        }
     }
 }
