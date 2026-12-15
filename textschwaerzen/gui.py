@@ -1745,14 +1745,16 @@ class App:
         """
         from . import gestaltung as g
         zeile = tk.Frame(eltern, bg=g.FARBE_KARTE, cursor="hand2")
-        zeile.pack(fill="x", padx=12, pady=1)
-        name = pfad.name
-        if len(name) > 34:
-            name = name[:31] + "…"
-        tk.Label(zeile, text=name, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
-                 font=g.schrift(11, wichtig=True), cursor="hand2").pack(side="left")
+        zeile.pack(fill="x", padx=12, pady=2)
+        # Der ganze Name bleibt sichtbar: Tk bricht an der angegebenen Breite um.
+        # Vorher wurde bei 34 Zeichen mit »…« abgeschnitten; bei schmalem Feld wurde
+        # der zentrierte Text zusätzlich an beiden Seiten beschnitten (15.12.2026).
+        tk.Label(zeile, text=pfad.name, bg=g.FARBE_KARTE, fg=g.FARBE_SCHRIFT,
+                 font=g.schrift(11, wichtig=True), cursor="hand2",
+                 anchor="w", justify="left", wraplength=280).pack(side="left", anchor="n")
         tk.Label(zeile, text=self._zuletzt_wann(pfad), bg=g.FARBE_KARTE,
-                 fg=g.FARBE_LEISE, font=g.schrift(9), cursor="hand2").pack(side="right")
+                 fg=g.FARBE_LEISE, font=g.schrift(9), cursor="hand2",
+                 anchor="e").pack(side="right", anchor="n", padx=(8, 0))
         for kind in (zeile, *zeile.winfo_children()):
             kind.bind("<Button-1>", lambda e, p=pfad: self.in_app_oeffnen(p))
 

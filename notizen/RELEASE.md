@@ -1,6 +1,7 @@
-# Text schwärzen Plus 2.10.100 — Mac ZIPs start again
+# Text schwärzen Plus 2.10.101 — file names fully visible
 
-- **The macOS ZIP downloads start again.** A packaging error in 2.10.99 had removed
-  internal links from the app inside the two ZIP files, so it stopped at startup with
-  “No module named '_struct'”. The DMG and PKG files were not affected. If you installed
-  from a ZIP, please download this version.
+- **“Recently edited” shows the complete file names.** Long names now wrap instead of
+  being shortened with “…”; they remain readable in a narrow window as well. The date
+  stays on the right.
+- **The macOS ZIP downloads start again.** This version includes the 2.10.100 fix; if you
+  installed from a ZIP, please download this one.

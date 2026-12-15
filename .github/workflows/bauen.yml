@@ -845,6 +845,10 @@ jobs:
       - name: Text-Ansicht mit Suche
         # Anlaß 30.11.2026: Julius — »txt … kein betrachten und suchen im text möglich«.
         run: xvfb-run -a python tests/pruefe_text_ansicht.py
+      - name: Startfenster — Zuletzt-Liste mit langen Dateinamen
+        # Anlaß 15.12.2026: Die Liste schnitt Dateinamen ab; der volle Name muß sichtbar
+        # sein und bei schmaler Breite umbrechen.
+        run: xvfb-run -a python tests/pruefe_zuletzt.py
       - name: Fassungen stimmen überein (Rechner, Android, Ankündigung)
         # Anlaß 30.11.2026: Im gebauten DMG stand 2.10.1, in build.gradle.kts 2.10.2 —
         # keine Prüfung verglich die Stellen, das Erhöhen lief ins Leere.
