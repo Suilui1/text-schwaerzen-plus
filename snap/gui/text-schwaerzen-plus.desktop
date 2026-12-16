@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Text schwärzen Plus
+Comment=Text in Bildern, PDFs und Textdateien unkenntlich machen
+Exec=text-schwaerzen-plus
+Icon=${SNAP}/meta/gui/text-schwaerzen-plus.png
+Terminal=false
+Categories=Graphics;

@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+
+export PATH="$SNAP/bin:$SNAP/usr/bin:$PATH"
+export PYTHONPATH="$SNAP/lib:$SNAP/usr/lib/python3/dist-packages:$SNAP/usr/lib/python3.12:$SNAP/usr/lib/python3.12/lib-dynload${PYTHONPATH:+:$PYTHONPATH}"
+export LD_LIBRARY_PATH="$SNAP/usr/lib/$(uname -m)-linux-gnu:$SNAP/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+if [ -d "$SNAP/usr/share/tcltk/tcl8.6" ]; then
+  export TCL_LIBRARY="$SNAP/usr/share/tcltk/tcl8.6"
+fi
+if [ -d "$SNAP/usr/share/tcltk/tk8.6" ]; then
+  export TK_LIBRARY="$SNAP/usr/share/tcltk/tk8.6"
+fi
+for d in "$SNAP"/usr/share/tesseract-ocr/*/tessdata "$SNAP"/usr/share/tessdata; do
+  if [ -d "$d" ]; then
+    export TESSDATA_PREFIX="$d"
+    break
+  fi
+done
+if [ -f "$SNAP/etc/fonts/fonts.conf" ]; then
+  export FONTCONFIG_FILE="$SNAP/etc/fonts/fonts.conf"
+fi
+
+REAL_HOME="$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6 || true)"
+if [ -n "$REAL_HOME" ] && [ -d "$REAL_HOME" ]; then
+  cd "$REAL_HOME"
+fi
+
+exec /usr/bin/python3 -m textschwaerzen "$@"

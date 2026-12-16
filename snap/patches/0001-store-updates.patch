@@ -1,0 +1,31 @@
+--- a/textschwaerzen/gui.py
++++ b/textschwaerzen/gui.py
+@@ -6,6 +6,7 @@
+ from __future__ import annotations
+ 
+ import json
++import os
+ import queue
+ import threading
+ import tkinter as tk
+@@ -1294,8 +1295,9 @@
+         # Veröffentlichungen, weil /releases/latest bei Vorab-Fassungen 404 liefert.
+         self._knopf(knoepfe, self.t.get("k_fertig", "Fertig") if "k_fertig" in self.t
+                     else "OK", fenster.destroy, haupt=True).pack(side="right")
+-        self._knopf(knoepfe, self.t.get("k_update", "Auf Update prüfen"),
+-                    self.update_pruefen).pack(side="right", padx=(0, 8))
++        if not (os.environ.get("SNAP") or os.environ.get("FLATPAK_ID")):
++            self._knopf(knoepfe, self.t.get("k_update", "Auf Update prüfen"),
++                        self.update_pruefen).pack(side="right", padx=(0, 8))
+         # Spendenknopf wie im JamMan-Werkzeug (Julius, 29.11.2026) — gleicher Link.
+         self._knopf(knoepfe, self.t.get("k_spenden", "Spenden"),
+                     self.spenden_oeffnen).pack(side="right", padx=(0, 8))
+@@ -1518,6 +1520,8 @@
+         und setzt die Fassung ein (seit 2.10.74 still: DMG einhängen, kopieren, neu
+         starten). Ohne Klick wird nichts ersetzt.
+         """
++        if os.environ.get("SNAP") or os.environ.get("FLATPAK_ID"):
++            return
+         try:
+             import datetime
+ 

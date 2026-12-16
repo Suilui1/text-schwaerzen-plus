@@ -1,0 +1,20 @@
+name: Snap
+
+on:
+  workflow_dispatch:
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Snap bauen
+        id: build
+        uses: snapcore/action-build@v1
+
+      - name: Snap als Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: text-schwaerzen-plus-snap
+          path: ${{ steps.build.outputs.snap }}

@@ -1,0 +1,62 @@
+name: text-schwaerzen-plus
+title: Text schwärzen Plus
+base: core24
+version: '2.10.102'
+icon: snap/gui/text-schwaerzen-plus.png
+
+summary: Text in Bildern, PDFs und Textdateien unkenntlich machen
+description: |
+  Schwärzt erkannten Text auf dem Gerät — ohne Netz, ohne Konto.
+  Aus einem Foto, einem Bildschirmfoto, einer PDF oder einer Textdatei
+  wird an den markierten Stellen ein Balken; der Rest bleibt lesbar.
+  Die Texterkennung und das Schwärzen laufen vollständig auf dem Rechner.
+
+license: MIT
+website: https://www.julius-k.de/text/
+contact: https://www.julius-k.de/text/
+source-code: https://github.com/Suilui1/text-schwaerzen-plus
+issues: https://github.com/Suilui1/text-schwaerzen-plus/issues
+
+grade: stable
+confinement: strict
+
+apps:
+  text-schwaerzen-plus:
+    command: bin/text-schwaerzen-plus
+    plugs:
+      - home
+      - x11
+      - wayland
+      - desktop
+      - desktop-legacy
+      - removable-media
+
+parts:
+  text-schwaerzen:
+    plugin: nil
+    source: textschwaerzen
+    build-packages:
+      - patch
+    override-build: |
+      install -d "$SNAPCRAFT_PART_INSTALL/lib"
+      cp -a . "$SNAPCRAFT_PART_INSTALL/lib/textschwaerzen"
+      sed -i 's/^__kennung__ = .*/__kennung__ = "v2.10.102"/' "$SNAPCRAFT_PART_INSTALL/lib/textschwaerzen/__init__.py"
+      patch -p1 -d "$SNAPCRAFT_PART_INSTALL/lib" < "$SNAPCRAFT_PROJECT_DIR/snap/patches/0001-store-updates.patch"
+    stage-packages:
+      - python3
+      - python3-tk
+      - python3-pil
+      - python3-pil.imagetk
+      - python3-fitz
+      - tesseract-ocr
+      - tesseract-ocr-eng
+      - tesseract-ocr-deu
+      - fonts-dejavu-core
+      - fontconfig-config
+
+  launcher:
+    plugin: nil
+    source: snap/local
+    override-build: |
+      install -Dm755 text-schwaerzen-plus "$SNAPCRAFT_PART_INSTALL/bin/text-schwaerzen-plus"
+      install -Dm755 tesseract "$SNAPCRAFT_PART_INSTALL/bin/tesseract"
