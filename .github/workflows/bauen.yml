@@ -1224,6 +1224,33 @@ jobs:
             BEHALTEN="$BEHALTEN,$VORIGE"
             echo "Vorige Fassung bleibt: $VORIGE"
           fi
+          # WINGET-SCHUTZ (16.12.2026, Anlaß #495481): Der Winget-Bot prüft die
+          # Installer-URL. Wird die Fassung vorher beim Aufräumen gelöscht, gibt
+          # es 404 und der Antrag wird geschlossen. Darum bleibt jede Fassung,
+          # auf die ein offener winget-pkgs-PR von Suilui1 zeigt.
+          if ! WINGET_LISTE=$(gh api -X GET search/issues \
+                -f q='repo:microsoft/winget-pkgs is:pr is:open author:Suilui1' \
+                --paginate --jq '.items[] | "\(.number)\t\(.title)"' 2>/dev/null); then
+            echo "Winget-Schutz nicht abfragbar — ich lösche diesmal nichts."
+            exit 0
+          fi
+          while IFS=$'\t' read -r nr titel; do
+            [ -n "$nr" ] || continue
+            body=$(gh api "repos/microsoft/winget-pkgs/pulls/$nr" --jq '.body // ""' 2>/dev/null || true)
+            tags=$(printf '%s\n' "$body" | grep -oE 'releases/download/v[^/ )]+' | sed 's#.*/download/##' | sort -u || true)
+            if [ -z "$tags" ]; then
+              tags=$(printf '%s' "$titel" | sed -nE 's/.* version (v?[0-9][^ ]*).*/v\1/p' | sed -E 's/^v?/v/')
+            fi
+            for tag in $tags; do
+              if echo ",${BEHALTEN}," | grep -q ",${tag},"; then
+                continue
+              fi
+              if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+                BEHALTEN="$BEHALTEN,$tag"
+                echo "Winget-PR #$nr hält $tag: $titel"
+              fi
+            done
+          done <<< "$WINGET_LISTE"
           gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
               --json tagName,isLatest --jq '.[] | .tagName' | while read -r tag; do
             fall=${BEHALTEN}
