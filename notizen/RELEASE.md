@@ -1,8 +1,9 @@
-# Text schwärzen Plus 2.10.103 — Linux .deb package fixed
+# Text schwärzen Plus 2.10.104 — Windows update restarts cleanly
 
-- **The Linux .deb package now installs its Tk image component.** It now depends on
-  `python3-pil.imagetk`, which was missing before; a fresh .deb installation could
-  therefore fail to start.
-- **The Snap Store package was not affected.**
-- The application itself and the other operating systems are unchanged; this is a
-  maintenance release.
+- **Windows: after an update, the program starts again by itself.** Previously a window
+  reading “Failed to load Python DLL” could appear after the new version was installed,
+  and the app had to be started by hand. The automatic restart now works.
+- **Windows package:** the setup still installs everything and creates the shortcuts.
+  If you use the ZIP without installation, unpack it as before and keep its files
+  together (the `_internal` folder is new).
+- The interface is unchanged; the other systems do not need this update.

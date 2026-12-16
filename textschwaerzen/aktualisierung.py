@@ -72,6 +72,12 @@ def umgebung_ohne_pyinstaller() -> dict:
     der beim Beenden verschwindet — der Neustart scheitert mit »Failed to load Python
     shared library«. Deshalb die PyInstaller-Variablen entfernen; die neue Instanz
     entpackt sich ihren eigenen `_MEI`-Ordner.
+
+    Windows (16.12.2026, Text 2.10.103): Derselbe Fehler beim Selbstupdate. Die alte
+    App gab die Umgebung über das Warteskript an Installer und neue EXE weiter; die
+    onefile-Neufassung lud Python aus dem alten _MEI-Ordner — »Failed to load Python
+    DLL«. Deshalb bekommt auch das Warteskript (und der Rückfallweg) diese bereinigte
+    Umgebung; seit 2.10.104 ist die Windows-Fassung außerdem onedir.
     """
     umgebung = dict(os.environ)
     for name in list(umgebung):
@@ -295,13 +301,15 @@ def installiere(datei: Path, ziel: Path) -> tuple[bool, str]:
                 encoding="ascii")
             flags, info = _ohne_fenster()
             subprocess.Popen(["cmd", "/c", str(skript)], close_fds=True,
-                             creationflags=flags, startupinfo=info)
+                             creationflags=flags, startupinfo=info,
+                             env=umgebung_ohne_pyinstaller())
             return True, "installer"
         except OSError:
             flags, info = _ohne_fenster()
             subprocess.Popen([str(datei), "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART",
                               "/CLOSEAPPLICATIONS"],
-                             creationflags=flags, startupinfo=info)
+                             creationflags=flags, startupinfo=info,
+                             env=umgebung_ohne_pyinstaller())
             return True, "installer"
     if name.endswith(".zip") and plattform() == "macos":
         # Intel-Fassung (13.12.2026): Die DMG ist arm64; das ZIP trägt die x86_64-App.
@@ -488,7 +496,7 @@ def starte_neu(pfad: str, verzoegerung: float = 1.2) -> bool:
                     subprocess.Popen([sys.executable, str(pfad)],
                                      env=umgebung_ohne_pyinstaller())
             elif sys.platform.startswith("win"):
-                os.startfile(pfad)          # startet dieselbe Datei wie ein Doppelklick
+                subprocess.Popen([str(pfad)], env=umgebung_ohne_pyinstaller())
             else:
                 subprocess.Popen([sys.executable, pfad],
                                  env=umgebung_ohne_pyinstaller())

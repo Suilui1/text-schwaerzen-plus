@@ -258,7 +258,11 @@ jobs:
           # diese Skriptdatei als Windows-1252, ein »ä« im Befehl käme als »Ã¤« an —
           # gemessen am Paket vom 30.11.2026. Deshalb hier ASCII und danach [char]0xE4.
           # Fenstersymbol zusätzlich über --add-data icon.png (Fenster- und Taskleiste).
-          pyinstaller --noconfirm --onefile --windowed --name "Text-schwaerzen-Plus" `
+          # WINDOWS als onedir (16.12.2026): Beim Selbstupdate vererbt die alte App ihre
+          # _PYI-/_MEI-Umgebung an Warteskript, Installer und neue EXE. Die onefile-Fassung
+          # lud dann Python aus dem alten, schon gelöschten _MEI-Ordner (»Failed to load
+          # Python DLL«). onedir entpackt nicht und startet auch mit dieser Umgebung.
+          pyinstaller --noconfirm --onedir --windowed --name "Text-schwaerzen-Plus" `
             --icon "vorlage\icon.ico" `
             --hidden-import ssl --hidden-import _ssl --hidden-import http.client `
             --hidden-import pytesseract `
@@ -293,7 +297,8 @@ jobs:
           # über `open -n` und vererbt ihre _MEI-Umgebung. Die onefile-Fassung versuchte
           # dann, Python aus dem alten, gerade verschwindenden _MEI-Ordner zu laden und
           # startete nicht (M4, 2.10.97 -> 2.10.98). onedir entpackt nicht und startet
-          # deshalb auch mit dieser geerbten Umgebung. Windows/Linux bleiben onefile.
+          # deshalb auch mit dieser geerbten Umgebung. Windows steht seit 16.12.2026
+          # ebenfalls auf onedir (eigener Schritt); Linux bleibt onefile.
           MODUS="--onefile"
           if [ "$(uname -s)" = "Darwin" ]; then
             MODUS="--onedir"
@@ -317,11 +322,14 @@ jobs:
           # Umlaut ohne Literal bilden (PowerShell 5.1 liest die Datei als Windows-1252;
           # ein geschriebenes »ä« käme als »Ã¤« an). [char]0xE4 ist das ä.
           $appName = "Text schw" + [char]0xE4 + "rzen Plus.exe"
-          if (Test-Path "dist\Text-schwaerzen-Plus.exe") {
-            Copy-Item "dist\Text-schwaerzen-Plus.exe" ("paket\" + $appName)
-            Write-Host "App im Paket: $appName"
+          if (Test-Path "dist\Text-schwaerzen-Plus\Text-schwaerzen-Plus.exe") {
+            # onedir (16.12.2026): EXE und _internal gehören zusammen; der Installer kopiert
+            # paket\* ohnehin rekursiv. Nur die EXE bekommt den Umlautnamen.
+            Copy-Item -Recurse "dist\Text-schwaerzen-Plus\*" paket\
+            Rename-Item "paket\Text-schwaerzen-Plus.exe" $appName
+            Write-Host "App im Paket: $appName (onedir)"
           } else {
-            Write-Error "dist\Text-schwaerzen-Plus.exe fehlt"
+            Write-Error "dist\Text-schwaerzen-Plus\Text-schwaerzen-Plus.exe fehlt"
             exit 1
           }
           Copy-Item -Recurse tessdata paket\tessdata
@@ -711,18 +719,34 @@ jobs:
 
           # PROBE: still installieren, Programmdatei und Verknüpfung nachsehen
           $ziel = Join-Path $env:TEMP "probe-install"
+          # »Plus« gehört in den Namen (30.11.2026) — die Probe suchte die alte Datei
+          # und meldete deshalb »Programmdatei fehlt nach der Installation«.
+          $name = "Text schw" + [char]0xE4 + "rzen Plus.exe"
+          # GEGENPROBE (16.12.2026): Die alte onefile-App vererbt beim Selbstupdate ihre
+          # _PYI-/_MEI-Umgebung an Installer und neue App. Hier wird sie gesetzt; die
+          # onedir-Fassung muß trotzdem starten (sonst »Failed to load Python DLL«).
+          # Drei Werte wie beim alten Paket: alter _MEI-Ordner, eigene EXE, Stufe 1 (MAIN).
+          $env:_PYI_APPLICATION_HOME_DIR = Join-Path $env:TEMP "gibt-es-nicht-onedir"
+          $env:_PYI_ARCHIVE_FILE = Join-Path $ziel $name
+          $env:_PYI_PARENT_PROCESS_LEVEL = "1"
           # KEIN -Wait: PowerShell wartet dabei auf den ganzen Prozeßbaum — und der
           # Installer startet seit 6.12.2026 das Programm ([Run] ohne skipifsilent),
           # das dann läuft und wartet. Also nur auf den Installer selbst warten.
           $proc = Start-Process -FilePath "dist-installer\Text-schwaerzen-Plus-windows-setup.exe" `
             -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$ziel","/TASKS=desktopicon" -PassThru
           if (-not $proc.WaitForExit(180000)) { Write-Host "Hinweis: Installer lief länger als 3 Minuten" }
-          # »Plus« gehört in den Namen (30.11.2026) — die Probe suchte die alte Datei
-          # und meldete deshalb »Programmdatei fehlt nach der Installation«.
-          $name = "Text schw" + [char]0xE4 + "rzen Plus.exe"
           if (-not (Test-Path (Join-Path $ziel $name))) { throw "Programmdatei fehlt nach der Installation: $name" }
           if (-not (Test-Path (Join-Path $ziel "tessdata\deu.traineddata"))) { throw "Sprachdatei fehlt im Installationsordner" }
           Write-Host "Probe: Programm und Sprachdatei installiert"
+          # Der Installer startet die App selbst; mit onedir muß sie auch mit geerbter
+          # PyInstaller-Umgebung laufen (Gegenprobe für den Selbstupdate-Neustart).
+          $laeuft = $false
+          for ($i = 0; $i -lt 30; $i++) {
+            if (Get-Process | Where-Object { $_.ProcessName -like "Text schw*" }) { $laeuft = $true; break }
+            Start-Sleep -Seconds 1
+          }
+          if (-not $laeuft) { throw "Programm startet mit geerbter PyInstaller-Umgebung nicht" }
+          Write-Host "Probe: Programm startet auch mit geerbter PyInstaller-Umgebung"
           $verkn = Join-Path ([Environment]::GetFolderPath("Desktop")) "Text schwärzen Plus.lnk"
           if (Test-Path $verkn) { Write-Host "Probe: Desktop-Verknüpfung vorhanden" } else { Write-Host "Hinweis: keine Desktop-Verknüpfung (Aufgabe evtl. nicht gesetzt)" }
           # Aufräumen: wieder deinstallieren — VORHER das Programm beenden.

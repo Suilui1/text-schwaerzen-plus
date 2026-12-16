@@ -196,9 +196,45 @@ def main() -> int:
             pruefe(gerufen.get("args", [])[:2] == ["open", "-n"]
                    and "_PYI_APPLICATION_HOME_DIR" not in (gerufen.get("env") or {}),
                    "starte_neu reicht keine _PYI-Umgebung an open weiter")
+            gerufen.clear()
+            sys.platform = "win32"
+            os.environ["_PYI_APPLICATION_HOME_DIR"] = "/tmp/alt/_MEIalt"
+            a.starte_neu("C:/probe/Text.exe")
+            pruefe(gerufen.get("args") == ["C:/probe/Text.exe"]
+                   and "_PYI_APPLICATION_HOME_DIR" not in (gerufen.get("env") or {}),
+                   "starte_neu (Windows) reicht keine _PYI-Umgebung weiter")
         finally:
             subprocess.Popen, threading.Timer, sys.platform = (alt_popen, alt_timer,
                                                                alt_platform)
+            for k, v in merker.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
+
+        # 9b. Windows: Das Warteskript bekommt keine _PYI-Umgebung (16.12.2026).
+        # Die alte App gab sie über cmd an Installer und neue EXE weiter; die onefile-
+        # Fassung suchte dann Python im alten, gelöschten _MEI-Ordner.
+        gerufen.clear()
+        skript = Path(tempfile.gettempdir()) / "text-schwaerzen-neustart.bat"
+        vorher_da = skript.exists()
+        vorher_inhalt = skript.read_bytes() if vorher_da else b""
+        try:
+            sys.platform = "win32"
+            subprocess.Popen = fake_popen
+            os.environ["_PYI_APPLICATION_HOME_DIR"] = "/tmp/alt/_MEIalt"
+            ok, weg = a.installiere(ordner / "probe-setup.exe", ordner / "ziel")
+            pruefe(ok and weg == "installer",
+                   "Windows-Setup wird über das Warteskript gestartet")
+            pruefe("_PYI_APPLICATION_HOME_DIR" not in (gerufen.get("env") or {}),
+                   "Warteskript bekommt keine _PYI-Umgebung")
+        finally:
+            if vorher_da:
+                skript.write_bytes(vorher_inhalt)
+            else:
+                skript.unlink(missing_ok=True)
+            subprocess.Popen = alt_popen
+            sys.platform = alt_platform
             for k, v in merker.items():
                 if v is None:
                     os.environ.pop(k, None)
