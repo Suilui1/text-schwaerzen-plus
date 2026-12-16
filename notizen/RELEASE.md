@@ -1,6 +1,8 @@
-# Text schwärzen Plus 2.10.102 — file names and date fully visible
+# Text schwärzen Plus 2.10.103 — Linux .deb package fixed
 
-- **“Recently edited” shows each entry in full.** Long file names wrap, and the date
-  remains fully visible on the right. Nothing is cut off in a narrow window any more.
-- **The macOS ZIP downloads start again.** This version includes the 2.10.100 fix; if you
-  installed from a ZIP, please download this one.
+- **The Linux .deb package now installs its Tk image component.** It now depends on
+  `python3-pil.imagetk`, which was missing before; a fresh .deb installation could
+  therefore fail to start.
+- **The Snap Store package was not affected.**
+- The application itself and the other operating systems are unchanged; this is a
+  maintenance release.

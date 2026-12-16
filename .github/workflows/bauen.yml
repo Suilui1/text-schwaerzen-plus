@@ -421,7 +421,7 @@ jobs:
           Section: utils
           Priority: optional
           Architecture: all
-          Depends: python3 (>= 3.10), python3-tk, python3-pil, tesseract-ocr
+          Depends: python3 (>= 3.10), python3-tk, python3-pil, python3-pil.imagetk, tesseract-ocr
           Recommends: python3-pymupdf, tesseract-ocr-deu
           Maintainer: Julius Krause <suilui@julius-k.de>
           Description: Text in Bildern, PDFs und Textdateien unkenntlich machen

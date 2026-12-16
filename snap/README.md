@@ -43,5 +43,5 @@ Lokal gebaut mit Snapcraft 8.14.5 im Container `ghcr.io/canonical/snapcraft:8_co
 - Flathub: Die Flathub-Regeln verbieten KI-erzeugte Manifeste und KI-Agenten für
   Einreichungen. Ein Flathub-Manifest und die Einreichung müssen von einem Menschen
   kommen; hier liegt dazu bewusst keine Datei.
-- Die `.deb`-Abhängigkeiten sollten ebenfalls `python3-pil.imagetk` nennen; im Snap
+- Die `.deb`-Abhängigkeiten nennen seit 2.10.103 `python3-pil.imagetk`; im Snap
   fehlte ImageTk ohne dieses Paket (Selbsttest rot).
