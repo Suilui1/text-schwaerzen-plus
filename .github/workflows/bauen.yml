@@ -1383,6 +1383,43 @@ jobs:
             gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" >/dev/null || true
           done
 
+      # AUTOMATISCHER WINGET-ANTRAG (16.12.2026, Julius: »es soll nicht mit jedem
+      # release ein neuer winget pr nötig sein«). Der Release-Lauf selbst öffnet den
+      # Antrag; ein Tag-Push aus GITHUB_TOKEN löst keinen separaten release-Workflow aus.
+      # Erst wenn eine Fassung in winget-pkgs angenommen ist, kann die Action darauf
+      # aufsetzen. Bis dahin wird mit klarer Meldung übersprungen. Ein fehlendes
+      # WINGET_TOKEN führt nicht zum roten Lauf. Alpha-/Beta-Tags bleiben außen vor.
+      - name: Winget-Bereitschaft prüfen
+        id: winget_bereit
+        if: ${{ !contains(github.ref_name, 'beta') && !contains(github.ref_name, 'alpha') }}
+        env:
+          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
+        run: |
+          bereit=false
+          if [ -z "$WINGET_TOKEN" ]; then
+            echo "WINGET_TOKEN fehlt — der automatische Winget-PR wird übersprungen."
+          else
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+              -H 'Accept: application/vnd.github+json' -H 'User-Agent: winget-automation' \
+              'https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/j/JuliusKrause/TextSchwaerzenPlus')
+            if [ "$code" = "200" ]; then
+              bereit=true
+            else
+              echo "Noch keine angenommene Winget-Fassung (HTTP $code) — automatischer Winget-PR übersprungen."
+              echo "Der erste Antrag muss durch die Moderation; danach übernimmt dieser Schritt."
+            fi
+          fi
+          echo "bereit=$bereit" >> "$GITHUB_OUTPUT"
+
+      - name: Winget-PR für neue Fassung
+        if: ${{ steps.winget_bereit.outputs.bereit == 'true' }}
+        uses: vedantmgoyal9/winget-releaser@b7370d4d152efdce803a26cc6ca9eee58cb2ad54  # v2
+        with:
+          identifier: JuliusKrause.TextSchwaerzenPlus
+          installers-regex: 'Text-schwaerzen-Plus-windows-setup\.exe$'
+          release-tag: ${{ github.ref_name }}
+          token: ${{ secrets.WINGET_TOKEN }}
+
   update_probe:
     name: Update-Probe (Text schwärzen)
     # 9.12.2026 (D2): Kein Anhängen an die Veröffentlichung ohne grüne
