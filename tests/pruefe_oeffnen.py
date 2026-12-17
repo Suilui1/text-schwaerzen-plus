@@ -68,7 +68,7 @@ def main() -> int:
         Image.new("RGB", (60, 40), "white").save(bild)
         import textschwaerzen.editor as ed
         alt = ed.oeffne
-        ed.oeffne = lambda datei, sprache="de": gerufen.__setitem__("bild", True)
+        ed.oeffne = lambda datei, sprache="de", bei_gespeichert=None: gerufen.__setitem__("bild", True)
         try:
             app.in_app_oeffnen(bild)
         finally:

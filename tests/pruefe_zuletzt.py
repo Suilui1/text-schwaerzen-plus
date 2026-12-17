@@ -85,6 +85,99 @@ def pruefe_lange_namen() -> list[str]:
     return befunde
 
 
+def _label_texte(widget) -> list[str]:
+    gefunden: list[str] = []
+    for kind in widget.winfo_children():
+        if isinstance(kind, tk.Label):
+            try:
+                gefunden.append(str(kind.cget("text")))
+            except Exception:
+                pass
+        gefunden += _label_texte(kind)
+    return gefunden
+
+
+def pruefe_auffrischung() -> list[str]:
+    """Nach dem Speichern muß die Liste im laufenden Fenster neu gezeichnet werden."""
+    import datetime
+    import time
+
+    befunde: list[str] = []
+    with tempfile.TemporaryDirectory() as ordner:
+        basis = Path(ordner)
+        alt = basis / "alt.png"
+        neu = basis / "neu.png"
+        quelle = basis / "quelle.png"
+        for p in (alt, neu, quelle):
+            p.write_bytes(b"x")
+        os.utime(alt, (1_600_000_000, 1_600_000_000))
+        letzte = basis / ".config" / "text-schwaerzen" / "letzte.json"
+        letzte.parent.mkdir(parents=True, exist_ok=True)
+        letzte.write_text(json.dumps([str(alt)], ensure_ascii=False), encoding="utf-8")
+        alt_home, alt_profil = os.environ.get("HOME"), os.environ.get("USERPROFILE")
+        os.environ["HOME"] = os.environ["USERPROFILE"] = ordner
+        app = None
+        try:
+            app = gui.App("de")
+            app.wurzel.update()
+            vorher = _label_texte(app.wurzel)
+            if "neu.png" in vorher:
+                befunde.append("neu.png stand schon vor dem Speichern in der Liste")
+            if "alt.png" not in vorher:
+                befunde.append("alt.png fehlt vor dem Speichern")
+
+            app.merke_datei(neu)
+            app.wurzel.update()
+            nachher = _label_texte(app.wurzel)
+            if "neu.png" not in nachher:
+                befunde.append("neu.png erscheint nach merke_datei nicht in der Liste")
+            if nachher.count("alt.png") != 1 or nachher.count("neu.png") != 1:
+                befunde.append("Die aktualisierte Liste hat doppelte Einträge")
+
+            # Eine geänderte Dateizeit muß nach dem Auffrischen sofort neu erscheinen.
+            zeit = time.time()
+            os.utime(alt, (zeit, zeit))
+            app.merke_datei(alt)
+            app.wurzel.update()
+            jetzt = datetime.datetime.fromtimestamp(zeit).strftime("%H:%M")
+            if jetzt not in _label_texte(app.wurzel):
+                befunde.append("Die neue Uhrzeit von alt.png (%s) steht nicht in der Liste" % jetzt)
+
+            # Und der Editor muß nach erfolgreichem Speichern den Callback rufen.
+            from PIL import Image
+
+            from textschwaerzen import editor as ed
+
+            Image.new("RGB", (200, 120), "white").save(quelle)
+            gerufen: list[Path] = []
+            orig_wait = tk.Toplevel.wait_window
+            orig_dialog = ed.filedialog.asksaveasfilename
+            orig_info = ed.messagebox.showinfo
+            ziel = basis / "gespeichert.png"
+            try:
+                tk.Toplevel.wait_window = lambda self, *a, **k: None
+                ed.filedialog.asksaveasfilename = lambda *a, **k: str(ziel)
+                ed.messagebox.showinfo = lambda *a, **k: None
+                e = ed.Editor(quelle, "de", bei_gespeichert=lambda p: gerufen.append(Path(p)))
+                e.speichern()
+                if gerufen != [ziel] or not ziel.exists():
+                    befunde.append("Editor.speichern meldet die gespeicherte Datei nicht")
+                e.fenster.destroy()
+            finally:
+                tk.Toplevel.wait_window = orig_wait
+                ed.filedialog.asksaveasfilename = orig_dialog
+                ed.messagebox.showinfo = orig_info
+        finally:
+            if app is not None:
+                app.wurzel.destroy()
+            for schluessel, wert in (("HOME", alt_home), ("USERPROFILE", alt_profil)):
+                if wert is None:
+                    os.environ.pop(schluessel, None)
+                else:
+                    os.environ[schluessel] = wert
+    return befunde
+
+
 def main() -> int:
     befunde: list[str] = []
     app = gui.App("de")
@@ -109,9 +202,13 @@ def main() -> int:
     for befund in pruefe_lange_namen():
         befunde.append(befund)
         print("  FEHL  " + befund)
+    for befund in pruefe_auffrischung():
+        befunde.append(befund)
+        print("  FEHL  " + befund)
     if befunde:
         return 1
     print("  ok    Lange Dateinamen bleiben vollständig sichtbar")
+    print("  ok    Zuletzt-Liste wird nach dem Speichern im laufenden Fenster neu gezeichnet")
     print("Alles in Ordnung.")
     return 0
 

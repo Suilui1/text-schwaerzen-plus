@@ -102,6 +102,53 @@ def _pfeilspitze(zeichner: ImageDraw.ImageDraw, form: Form) -> None:
                           width=max(1, form.dicke))
 
 
+def _strich_geglaettet(ebene: Image.Image, form: Form, faktor: int = 4) -> None:
+    """Zeichnet eine Linie oder einen Pfeil mit geglätteten Kanten.
+
+    ImageDraw.line zeichnet ohne Kantenglättung (17.12.2026: Julius sah bei 58 %
+    deutliche Treppenstufen, auch im gespeicherten PDF). Deshalb wird nur der
+    kleine Ausschnitt um den Strich in ``faktor``-facher Größe gezeichnet und
+    danach mit LANCZOS auf die Zielgröße heruntergerechnet. Die transparente
+    Fläche trägt schon die Strichfarbe, sonst entstünde beim Verkleinern ein
+    dunkler Saum aus den transparenten schwarzen Randpixeln.
+
+    Die Form selbst bleibt unverändert; das Ergebnis wird in ``ebene``
+    eingerechnet. Pfeilspitzenlänge und Strichdicke wachsen mit dem Faktor.
+    """
+    import math
+
+    if form.art not in ("linie", "pfeil"):
+        return
+    spitze = max(8, form.dicke * 4) if form.art == "pfeil" else 0
+    rand = math.ceil(spitze + form.dicke + 3)
+    links = max(0, math.floor(min(form.x1, form.x2)) - rand)
+    oben = max(0, math.floor(min(form.y1, form.y2)) - rand)
+    rechts = min(ebene.width - 1, math.ceil(max(form.x1, form.x2)) + rand)
+    unten = min(ebene.height - 1, math.ceil(max(form.y1, form.y2)) + rand)
+    if rechts < links or unten < oben:
+        return
+    breite, hoehe = rechts - links + 1, unten - oben + 1
+    gross = Image.new("RGBA", (breite * faktor, hoehe * faktor), (*form.farbe, 0))
+    zeichner = ImageDraw.Draw(gross)
+    skaliert = Form(
+        form.art,
+        (form.x1 - links) * faktor,
+        (form.y1 - oben) * faktor,
+        (form.x2 - links) * faktor,
+        (form.y2 - oben) * faktor,
+        text=form.text,
+        farbe=form.farbe,
+        dicke=max(1, round(form.dicke * faktor)),
+        feld=dict(form.feld),
+    )
+    zeichner.line((skaliert.x1, skaliert.y1, skaliert.x2, skaliert.y2),
+                  fill=(*form.farbe, 255), width=skaliert.dicke)
+    if form.art == "pfeil":
+        _pfeilspitze(zeichner, skaliert)
+    klein = gross.resize((breite, hoehe), Image.LANCZOS)
+    ebene.alpha_composite(klein, (links, oben))
+
+
 def _verwischen(bild: Image.Image, form: Form) -> Image.Image:
     """Bereich unkenntlich machen — nach Stil: weichzeichnen, Mosaik oder verpixeln.
 
@@ -161,15 +208,14 @@ def zeichne_formen(bild: Image.Image, formen: list[Form]) -> Image.Image:
         elif form.art == "markieren":
             zeichner.rectangle((links, oben, rechts, unten), fill=(*form.farbe, 110))
         elif form.art == "linie":
-            zeichner.line((form.x1, form.y1, form.x2, form.y2), fill=farbe, width=max(1, form.dicke))
+            _strich_geglaettet(ebene, form)
         elif form.art == "unterstreichen":
             zeichner.line((links, unten, rechts, unten), fill=farbe, width=max(2, form.dicke))
         elif form.art == "durchstreichen":
             mitte = (oben + unten) // 2
             zeichner.line((links, mitte, rechts, mitte), fill=farbe, width=max(2, form.dicke))
         elif form.art == "pfeil":
-            zeichner.line((form.x1, form.y1, form.x2, form.y2), fill=farbe, width=max(1, form.dicke))
-            _pfeilspitze(zeichner, form)
+            _strich_geglaettet(ebene, form)
         elif form.art == "ellipse":
             zeichner.ellipse((links, oben, rechts, unten), outline=farbe, width=max(2, form.dicke))
         elif form.art in ("text", "stempel"):

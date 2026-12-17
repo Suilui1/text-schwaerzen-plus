@@ -12,6 +12,7 @@ from __future__ import annotations
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, simpledialog, ttk
+from typing import Callable
 
 from PIL import Image, ImageTk
 
@@ -79,13 +80,15 @@ class Dokument:
 
 class Editor:
     """Der Bild- und PDF-Editor: Seiten, Formen, Werkzeuge und Auswahl."""
-    def __init__(self, pfad: Path, sprache: str = "de"):
+    def __init__(self, pfad: Path, sprache: str = "de",
+                 bei_gespeichert: Callable[[Path], None] | None = None):
         # Die Sprache wird für den Dateinamen gebraucht (-bearbeitet / -edited).
         # Sie fehlte hier (27.11.2026): der Speichern-Knopf warf eine Ausnahme, und im
         # Windows-Paket ohne Konsole blieb „kein Speicherdialog sichtbar" — ohne Meldung,
         # weil stderr ins Leere schreibt.
         """Lädt das Bild oder PDF und baut das Fenster."""
         self.sprache = sprache
+        self.bei_gespeichert = bei_gespeichert
         from .editor_texte import TEXTE as _ED
         self.t = _ED.get(sprache, _ED["de"])
         self.dokument = Dokument(pfad)
@@ -820,6 +823,8 @@ class Editor:
                         for f in self.dokument.formen[0]]
             fertig = zeichne_formen(seite, begrenzt)
             speichere(fertig, Path(ziel))
+        if self.bei_gespeichert is not None:
+            self.bei_gespeichert(Path(ziel))
         messagebox.showinfo(self.t["msg_gespeichert"], str(ziel), parent=self.fenster)
 
     def speichere_pdf(self, ziel: Path) -> None:
@@ -827,9 +832,10 @@ class Editor:
         baue_pdf(self.dokument.seiten, self.dokument.formen, self.dokument.seiten_masse, ziel)
 
 
-def oeffne(pfad: Path, sprache: str = "de") -> None:
+def oeffne(pfad: Path, sprache: str = "de",
+           bei_gespeichert: Callable[[Path], None] | None = None) -> None:
     """Öffnet den Editor für eine Datei (Bild oder PDF)."""
-    Editor(pfad, sprache)
+    Editor(pfad, sprache, bei_gespeichert)
 
 
 def selbsttest() -> int:

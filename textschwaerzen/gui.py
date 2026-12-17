@@ -1081,7 +1081,9 @@ class App:
         tk.Label(rechts, text=self.t["k_ergebnisse"], bg=g.FARBE_KARTE,
                  fg=g.FARBE_SCHRIFT, font=g.schrift(12, fest=True, titel=True)).pack(
                      anchor="w", padx=14, pady=(12, 6))
-        self._zuletzt_liste(rechts)
+        self._zuletzt_buehne = tk.Frame(rechts, bg=g.FARBE_KARTE)
+        self._zuletzt_buehne.pack(fill="both", expand=True)
+        self._zuletzt_liste(self._zuletzt_buehne)
 
         # ---- Fuß
         fuss = tk.Frame(self.wurzel, bg=g.FARBE_HINTERGRUND)
@@ -1769,6 +1771,26 @@ class App:
         for kind in (zeile, *zeile.winfo_children()):
             kind.bind("<Button-1>", lambda e, p=pfad: self.in_app_oeffnen(p))
 
+    def _zuletzt_auffrischen(self) -> None:
+        """Baut die Zuletzt-Liste im laufenden Fenster neu.
+
+        Anlaß 17.12.2026: Nach dem Speichern im Editor blieb die Liste stehen,
+        weil sie nur beim ersten Aufbau gelesen wurde. Der Editor meldet eine
+        erfolgreiche Speicherung über merke_datei; außerdem rufen die übrigen
+        Speicherwege merke_datei auf.
+        """
+        buehne = getattr(self, "_zuletzt_buehne", None)
+        if buehne is None:
+            return
+        try:
+            if not buehne.winfo_exists():
+                return
+            for kind in buehne.winfo_children():
+                kind.destroy()
+        except tk.TclError:
+            return
+        self._zuletzt_liste(buehne)
+
     @staticmethod
     def _zuletzt_wann(pfad: Path) -> str:
         """Uhrzeit von heute, sonst Datum und Uhrzeit."""
@@ -1801,6 +1823,7 @@ class App:
             ziel.write_text(json.dumps(liste[-8:], ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
             pass
+        self._zuletzt_auffrischen()
 
     def letzte_zeigen(self) -> None:
         """Zeigt die zuletzt geöffneten Dateien; ein Klick öffnet sie."""
@@ -1972,7 +1995,7 @@ class App:
             return
         from .editor import oeffne
         try:
-            oeffne(datei, self.sprache)
+            oeffne(datei, self.sprache, self.merke_datei)
         except Exception as fehler:
             messagebox.showerror(self.t.get("k_oeffnen", "Öffnen"), str(fehler))
 
@@ -2595,7 +2618,7 @@ class App:
         """
         try:
             from .editor import oeffne
-            oeffne(Path(quelle), self.sprache)
+            oeffne(Path(quelle), self.sprache, self.merke_datei)
         except ImportError as fehler:
             messagebox.showerror(self.t["k_selbst"],
                                  "PyMuPDF fehlt — PDFs lassen sich nicht öffnen.\n"
