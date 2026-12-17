@@ -1,0 +1,96 @@
+name: prüfen
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  pruefen:
+    name: Prüfungen (Rechner-Fassung)
+    # Anlaß 29.11.2026: Die Prüfskripte lagen nur im Website-Repo und liefen NUR lokal.
+    # Die CI baute Pakete, ohne den Code zu prüfen. Jetzt liegen sie unter tests/ und
+    # laufen bei jeder Änderung — mit virtuellem Bildschirm, weil Tk ein Fenster braucht.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tk und virtueller Bildschirm
+        run: |
+          sudo apt-get update
+          # Tesseract für die Scan-Prüfung des PDF-Editors (14.12.2026): Der
+          # CI-Lauf 49349442042 scheiterte an »Tesseract wurde nicht gefunden«.
+          sudo apt-get install -y python3-tk xvfb tesseract-ocr tesseract-ocr-deu
+      - name: Abhängigkeiten
+        run: python -m pip install --quiet pillow pymupdf pytesseract certifi
+      - name: Gestaltung (Farben, Kontrast)
+        run: xvfb-run -a python tests/pruefe_gestaltung.py
+      - name: Ablauf der Oberfläche
+        run: xvfb-run -a python tests/pruefe_tk_ablauf.py
+      - name: Dialoge (78 Prüfungen)
+        run: xvfb-run -a python tests/pruefe_dialoge.py
+
+      - name: "Oberfläche — alles im Fenster, jeder Knopf verdrahtet"
+        # 6.12.2026: Der Update-Knopf war 4 px hoch (nicht klickbar), und der Info-Knopf
+        # öffnete nur den Browser. Beides hat keine Prüfung gesehen — jetzt diese.
+        run: xvfb-run -a python tests/pruefe_oberflaeche.py
+
+      - name: Alle Knöpfe drücken (Ausnahmen finden)
+        # Anlaß 1.12.2026 (Julius): »teste du alle versionen mit allen … tools auf
+        # fehler«. Der Fehler vom 30.11.2026 (RundesFeld ohne get) blieb unsichtbar, weil
+        # niemand den Knopf mit gefülltem Feld gedrückt hat. Diese Prüfung drückt jeden.
+        run: timeout 180 xvfb-run -a python tests/pruefe_alle_knoepfe.py
+
+      - name: Android-Texte ohne Ersatzschreibweise
+        # Anlaß 1.12.2026: »Text geschwaerzt« und »Woerter erkannt« standen fest im
+        # Kotlin-Code. Gegengeprüft: mit dem Fehler schlägt die Prüfung an.
+        run: python tests/pruefe_android_texte.py
+
+      - name: Info-Texte nennen die Merkmale der Fassung
+        # Anlaß 14.12.2026: Die App-Hilfe (Info) war in 2.10.96 nicht nachgezogen;
+        # Stapel, Wortliste, Prüfen, Vorschau und Startfenster fehlten. Die Prüfung
+        # hält beide Info-Texte in acht Sprachen gegen die Merkmalsliste; die
+        # Gegenprobe entfernt ein Merkmal absichtlich und muß es dann melden.
+        run: |
+          python tests/pruefe_hilfetexte.py
+          python tests/pruefe_hilfetexte.py --gegenprobe
+
+      - name: "PDF-Editor: Seiten, Blättern, Suchen"
+        # Anlaß 30.11.2026: »suchen findet in pdf nichts«, »mehrseitiges pdf wird nicht
+        # vollständig geöffnet«. Braucht PyMuPDF — in der Bauprüfung vorhanden.
+        # Zeitbegrenzung: der Lauf hing einmal 15 Minuten an einer Meldung, die niemand
+        # wegklickt. Lieber nach 3 Minuten abbrechen als den Lauf blockieren.
+        run: timeout 180 xvfb-run -s "-screen 0 1366x768x24" python tests/pruefe_pdf_editor.py
+
+      - name: Text-Ansicht mit Suche
+        # Anlaß 30.11.2026: Julius — »txt … kein betrachten und suchen im text möglich«.
+        run: xvfb-run -a python tests/pruefe_text_ansicht.py
+      - name: Startfenster — Zuletzt-Liste mit langen Dateinamen
+        # Anlaß 15.12.2026: Die Liste schnitt Dateinamen ab; der volle Name muß sichtbar
+        # sein und bei schmaler Breite umbrechen.
+        run: xvfb-run -a python tests/pruefe_zuletzt.py
+      - name: Fassungen stimmen überein (Rechner, Android, Ankündigung)
+        # Anlaß 30.11.2026: Im gebauten DMG stand 2.10.1, in build.gradle.kts 2.10.2 —
+        # keine Prüfung verglich die Stellen, das Erhöhen lief ins Leere.
+        run: python tests/pruefe_fassungen.py
+      - name: Herunterladen und Ablegen (4b)
+        run: python tests/pruefe_aktualisierung.py
+      - name: Editor-Fenster auf einem kleinen Bildschirm (1366x768)
+        # Anlaß 29.11.2026: Das Editor-Fenster war auf einem 1366x768-Rechner oben und unten
+        # abgeschnitten und trug Systemfarben. Die alte Prüfung zählte nur bedienbare Felder.
+        run: xvfb-run -s "-screen 0 1366x768x24" python tests/pruefe_editor_fenster.py
+      - name: Endpunkte greifen und drehen (auch bei 7 % Anzeige)
+        # Anlaß 30.11.2026: „pfeil ist nicht mehr drehbar" — die Trefferfläche stand in
+        # Bildpixeln fest; bei 7 % Anzeige war sie kleiner als ein Bildschirmpunkt.
+        run: xvfb-run -a python tests/pruefe_drehen.py
+      - name: Öffnen aus der Liste und Fenstersymbol
+        # Anlaß 30.11.2026: »in der app oeffnen funktioniert nicht mit txt« und
+        # »kein app symbol sichtbar«.
+        run: xvfb-run -a python tests/pruefe_oeffnen.py
+      - name: Sprachwahl (acht Sprachen, gespeichert)
+        # Anlaß 30.11.2026: Auf dem Rechner gab es keine Sprachwahl, nur die Systemsprache.
+        run: xvfb-run -a python tests/pruefe_sprache.py
