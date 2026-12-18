@@ -1,7 +1,7 @@
 # Text schwärzen Plus — Snap
 
-Stand 16.12.2026. Der Snap ist lokal gebaut und getestet, aber **nicht im Store** und
-**nicht mit `snap install` unter snapd installiert**.
+Stand 18.12.2026: Quellstand 2.10.105. Der Snap ist im Store (latest/stable
+2.10.102, Revision 1 vom 16.12.2026).
 
 ## Bauen
 
@@ -9,7 +9,7 @@ Die GitHub-Aktion `.github/workflows/snap.yml` wird von Hand gestartet
 (`workflow_dispatch`) und legt die `.snap` als Artefakt ab.
 
 Lokal gebaut mit Snapcraft 8.14.5 im Container `ghcr.io/canonical/snapcraft:8_core24`
-(amd64). Ergebnis: `text-schwaerzen-plus_2.10.102_amd64.snap`, 56 MB.
+(amd64). Ergebnis des neuen Baus: `text-schwaerzen-plus_2.10.105_amd64.snap`.
 
 ## Was der Snap macht
 
@@ -22,12 +22,12 @@ Lokal gebaut mit Snapcraft 8.14.5 im Container `ghcr.io/canonical/snapcraft:8_co
 - Das Startskript setzt `PYTHONPATH`, Tcl/Tk- und Tesseract-Pfade und wechselt für die
   Dateidialoge ins echte Home. `HOME` bleibt im Snap `$SNAP_USER_DATA`; die
   Einstellungsdatei `.text-schwaerzen.json` liegt dort.
-- Die App-Kennung wird beim Bau auf `v2.10.102` gesetzt.
+- Die App-Kennung wird beim Bau auf `v2.10.105` gesetzt.
 - Der eingebaute Update-Hinweis und der Update-Knopf im Info-Dialog werden über
   `snap/patches/0001-store-updates.patch` abgeschaltet, wenn `SNAP` oder `FLATPAK_ID`
   gesetzt ist. Im Store aktualisiert snapd; das Programm lädt kein TAR mehr von GitHub.
 
-## Geprüft
+## Geprüft (16.12.2026, 2.10.102)
 
 - Selbsttest unter Xvfb auf Ubuntu 26.04 mit dem core24-Python 3.12.3: grün — Fassung
   2.10.102 (v2.10.102), Linux x86_64, Tesseract, Bildschwärzung, Bildbibliothek,
