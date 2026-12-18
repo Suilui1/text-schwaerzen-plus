@@ -1,7 +1,7 @@
 # Text schwärzen Plus — Snap
 
-Stand 18.12.2026: Quellstand 2.10.105. Der Snap ist im Store (latest/stable
-2.10.102, Revision 1 vom 16.12.2026).
+Stand 18.12.2026: Quellstand 2.10.105. Der Snap ist im Store: latest/stable
+2.10.105, Revision 2 (18.12.2026).
 
 ## Bauen
 
@@ -35,10 +35,10 @@ Lokal gebaut mit Snapcraft 8.14.5 im Container `ghcr.io/canonical/snapcraft:8_co
 - Testbild: Textfläche 4 % → 43 % schwarz.
 - GUI-Fenster „Text schwärzen Plus“ startet unter Xvfb (1022×600).
 
-## Geprüft (18.12.2026, 2.10.105, Revision x1)
+## Geprüft (18.12.2026, 2.10.105)
 
-- Im CI gebaut (Lauf 50234795458), SHA-256
-  `f87229280b73e3292a0d42987572b740b56c20bb6b55d1d222e61486eeddab3d`.
+- Im CI auf `master` gebaut (Lauf 50236336668), SHA-256
+  `a31a1e414d669dcc97d1057eaa46a468c0f909ae2d38b00c5403034deeda5865`.
 - Auf Ubuntu 26.04 unter snapd installiert und unter Xvfb selbstgetestet:
   Fassung 2.10.105 (v2.10.105), Linux x86_64, Python 3.12.3; Texterkennung,
   Textfläche 4 % → 43 % schwarz, Bildbibliothek, PDF (PyMuPDF), Zertifikate und alle
@@ -46,7 +46,7 @@ Lokal gebaut mit Snapcraft 8.14.5 im Container `ghcr.io/canonical/snapcraft:8_co
 
 ## Store
 
-- latest/stable: 2.10.102, Revision 1 (16.12.2026).
+- latest/stable: 2.10.105, Revision 2 (18.12.2026).
 - Flathub: Die Flathub-Regeln verbieten KI-erzeugte Manifeste und KI-Agenten für
   Einreichungen. Ein Flathub-Manifest und die Einreichung müssen von einem Menschen
   kommen; hier liegt dazu bewusst keine Datei.
