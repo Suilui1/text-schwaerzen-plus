@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**公式リポジトリ。** これは Suilui1 による Text schwärzen Plus のオリジナルリポジトリです。
+最新リリースは [v2.10.105（2026年12月17日）](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest)です。
+他のコピーやフォークは古い場合があります。
+
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · 日本語 · [中文](README.zh.md)
 
 画像・PDF・テキストファイルの**文字**を黒塗りします — Windows・Linux・macOS・Android で動作。

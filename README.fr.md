@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**Dépôt officiel.** Voici le dépôt d’origine de Text schwärzen Plus, par Suilui1.
+La dernière version est [v2.10.105 (17 décembre 2026)](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest).
+Les autres copies ou forks peuvent être plus anciens.
+
 [English](README.md) · [Deutsch](README.de.md) · Français · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [日本語](README.ja.md) · [中文](README.zh.md)
 
 Masque le **texte** dans les images, les PDF et les fichiers texte — sous Windows, Linux, macOS et Android.

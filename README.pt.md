@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**Repositório oficial.** Este é o repositório original de Text schwärzen Plus, de Suilui1.
+A versão mais recente é [v2.10.105 (17 de dezembro de 2026)](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest).
+Outras cópias ou forks podem ser mais antigos.
+
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · Português · [日本語](README.ja.md) · [中文](README.zh.md)
 
 Tarja o **texto** em imagens, PDFs e arquivos de texto — no Windows, Linux, macOS e Android.
