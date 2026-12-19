@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**Official repository.** This is the original Text schwärzen Plus repository by Suilui1.
+The latest release is [v2.10.105 (17 December 2026)](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest).
+Other copies or forks can be older.
+
 English · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [日本語](README.ja.md) · [中文](README.zh.md)
 
 Redacts **text** in images, PDFs and plain text files — on Windows, Linux, macOS and Android.

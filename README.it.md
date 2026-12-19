@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**Repository ufficiale.** Questo è il repository originale di Text schwärzen Plus, di Suilui1.
+L'ultima versione è [v2.10.105 (17 dicembre 2026)](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest).
+Altre copie o fork potrebbero essere più vecchi.
+
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · Italiano · [Português](README.pt.md) · [日本語](README.ja.md) · [中文](README.zh.md)
 
 Oscura il **testo** in immagini, PDF e file di testo — su Windows, Linux, macOS e Android.

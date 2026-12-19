@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**官方仓库。** 这是 Suilui1 的 Text schwärzen Plus 原始仓库。
+最新版本是 [v2.10.105（2026年12月17日）](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest)。
+其他副本或分支可能已经过时。
+
 [English](README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [日本語](README.ja.md) · 中文
 
 遮蔽图片、PDF 和文本文件中的**文字** — 支持 Windows、Linux、macOS 和 Android。

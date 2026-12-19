@@ -1,5 +1,9 @@
 # Text schwärzen Plus
 
+**Offizielles Repository.** Dies ist das ursprüngliche Repository von Text schwärzen Plus (Suilui1).
+Die neueste Fassung ist [v2.10.105 (17.12.2026)](https://github.com/Suilui1/text-schwaerzen-plus/releases/latest).
+Andere Kopien oder Forks können älter sein.
+
 [English](README.md) · Deutsch · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [日本語](README.ja.md) · [中文](README.zh.md)
 
 Schwärzt **Text** in Bildern, PDFs und Textdateien — auf Windows, Linux, macOS und Android.
